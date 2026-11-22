@@ -2,8 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Models\AkunAdmin;
 use App\Models\LaporanKehilangan;
-use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -11,10 +11,9 @@ class LaporanKehilanganTest extends TestCase
 {
     use RefreshDatabase;
 
-    private function admin(): User
+    private function admin(): AkunAdmin
     {
-        // make() tanpa simpan: tabel users sudah diganti akun_admin di fondasi, login belum disesuaikan
-        return User::factory()->make();
+        return AkunAdmin::factory()->create();
     }
 
     private function dataValid(array $ubah = []): array
@@ -40,10 +39,7 @@ class LaporanKehilanganTest extends TestCase
             ->post('/laporan-kehilangan', $this->dataValid())
             ->assertRedirect(route('laporan-kehilangan.index'));
 
-        $this->assertDatabaseHas('laporan_kehilangan', [
-            'nama_pelapor' => 'Budi',
-            'tanggal_lapor' => now()->toDateString(),
-        ]);
+        $this->assertTrue(LaporanKehilangan::where('nama_pelapor', 'Budi')->first()->tanggal_lapor->isToday());
     }
 
     public function test_laporan_dengan_waktu_masa_depan_ditolak(): void
