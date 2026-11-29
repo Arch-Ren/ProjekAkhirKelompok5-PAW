@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Controller;
 use App\Http\Requests\LaporanKehilanganRequest;
 use App\Models\LaporanKehilangan;
 use Illuminate\Http\RedirectResponse;
@@ -18,19 +19,19 @@ class LaporanKehilanganController extends Controller
                 ->where('deskripsi_barang_hilang', 'like', "%{$q}%")
                 ->orWhere('nama_pelapor', 'like', "%{$q}%")))
             ->latest()
+            ->orderByDesc('id_laporan')
             ->paginate(10)
             ->withQueryString();
 
-        return Inertia::render('LaporanKehilangan/Index', [
+        return Inertia::render('Admin/LaporanKehilangan/Index', [
             'laporan' => $laporan,
             'filters' => $request->only('q'),
-            'success' => session('success'),
         ]);
     }
 
     public function create(): Response
     {
-        return Inertia::render('LaporanKehilangan/Create');
+        return Inertia::render('Admin/LaporanKehilangan/Create');
     }
 
     public function store(LaporanKehilanganRequest $request): RedirectResponse
@@ -40,23 +41,25 @@ class LaporanKehilanganController extends Controller
             'tanggal_lapor' => now()->toDateString(),
         ]);
 
-        return redirect()->route('laporan-kehilangan.index')
+        return redirect()->route('admin.laporan-kehilangan.index')
             ->with('success', 'Laporan kehilangan berhasil ditambahkan.');
     }
 
     public function show(LaporanKehilangan $laporanKehilangan): Response
     {
         // shortcut: daftar barang temuan yang mirip belum ditampilkan, tambahkan setelah model BarangTemuan (BNA) masuk
-        return Inertia::render('LaporanKehilangan/Show', [
+        return Inertia::render('Admin/LaporanKehilangan/Show', [
             'laporan' => $laporanKehilangan,
-            'success' => session('success'),
         ]);
     }
 
     public function edit(LaporanKehilangan $laporanKehilangan): Response
     {
-        return Inertia::render('LaporanKehilangan/Edit', [
-            'laporan' => $laporanKehilangan,
+        return Inertia::render('Admin/LaporanKehilangan/Edit', [
+            'laporan' => [
+                ...$laporanKehilangan->toArray(),
+                'perkiraan_waktu_input' => $laporanKehilangan->perkiraan_waktu?->format('Y-m-d\TH:i') ?? '',
+            ],
         ]);
     }
 
@@ -64,7 +67,7 @@ class LaporanKehilanganController extends Controller
     {
         $laporanKehilangan->update($request->validated());
 
-        return redirect()->route('laporan-kehilangan.show', $laporanKehilangan)
+        return redirect()->route('admin.laporan-kehilangan.show', $laporanKehilangan)
             ->with('success', 'Laporan kehilangan berhasil diperbarui.');
     }
 
@@ -72,7 +75,7 @@ class LaporanKehilanganController extends Controller
     {
         $laporanKehilangan->delete();
 
-        return redirect()->route('laporan-kehilangan.index')
+        return redirect()->route('admin.laporan-kehilangan.index')
             ->with('success', 'Laporan kehilangan berhasil dihapus.');
     }
 }
