@@ -30,14 +30,14 @@ class LaporanKehilanganTest extends TestCase
 
     public function test_tamu_diarahkan_ke_login(): void
     {
-        $this->get('/laporan-kehilangan')->assertRedirect('/login');
+        $this->get('/admin/laporan-kehilangan')->assertRedirect('/login');
     }
 
     public function test_admin_bisa_menambah_laporan(): void
     {
         $this->actingAs($this->admin())
-            ->post('/laporan-kehilangan', $this->dataValid())
-            ->assertRedirect(route('laporan-kehilangan.index'));
+            ->post('/admin/laporan-kehilangan', $this->dataValid())
+            ->assertRedirect(route('admin.laporan-kehilangan.index'));
 
         $this->assertTrue(LaporanKehilangan::where('nama_pelapor', 'Budi')->first()->tanggal_lapor->isToday());
     }
@@ -45,7 +45,7 @@ class LaporanKehilanganTest extends TestCase
     public function test_laporan_dengan_waktu_masa_depan_ditolak(): void
     {
         $this->actingAs($this->admin())
-            ->post('/laporan-kehilangan', $this->dataValid(['perkiraan_waktu' => now()->addDay()->toDateTimeString()]))
+            ->post('/admin/laporan-kehilangan', $this->dataValid(['perkiraan_waktu' => now()->addDay()->toDateTimeString()]))
             ->assertSessionHasErrors('perkiraan_waktu');
 
         $this->assertDatabaseCount('laporan_kehilangan', 0);
@@ -56,14 +56,14 @@ class LaporanKehilanganTest extends TestCase
         $laporan = LaporanKehilangan::create([...$this->dataValid(), 'tanggal_lapor' => now()->toDateString()]);
 
         $this->actingAs($this->admin())
-            ->patch("/laporan-kehilangan/{$laporan->id_laporan}", $this->dataValid(['perkiraan_lokasi' => 'Kantin']))
-            ->assertRedirect(route('laporan-kehilangan.show', $laporan));
+            ->patch("/admin/laporan-kehilangan/{$laporan->id_laporan}", $this->dataValid(['perkiraan_lokasi' => 'Kantin']))
+            ->assertRedirect(route('admin.laporan-kehilangan.show', $laporan));
 
         $this->assertSame('Kantin', $laporan->fresh()->perkiraan_lokasi);
 
         $this->actingAs($this->admin())
-            ->delete("/laporan-kehilangan/{$laporan->id_laporan}")
-            ->assertRedirect(route('laporan-kehilangan.index'));
+            ->delete("/admin/laporan-kehilangan/{$laporan->id_laporan}")
+            ->assertRedirect(route('admin.laporan-kehilangan.index'));
 
         $this->assertDatabaseCount('laporan_kehilangan', 0);
     }
