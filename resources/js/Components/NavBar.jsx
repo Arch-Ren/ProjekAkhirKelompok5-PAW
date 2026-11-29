@@ -1,12 +1,20 @@
-import { useState } from 'react';
-import { Link, usePage } from '@inertiajs/react';
-import { Transition } from '@headlessui/react';
+import { Fragment, useState } from 'react';
+import { Link, router, usePage } from '@inertiajs/react';
+import {
+    Dialog,
+    DialogPanel,
+    DialogTitle,
+    Transition,
+    TransitionChild,
+} from '@headlessui/react';
 import LaravelLogo from '@/Components/LaravelLogo';
 
 export default function Navbar() {
     const { url, props } = usePage();
     const isLoggedIn = Boolean(props.auth?.user);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+    const [showLogoutModal, setShowLogoutModal] = useState(false);
+    const [loggingOut, setLoggingOut] = useState(false);
 
     const isDashboard = isLoggedIn
         ? url.startsWith('/dashboard')
@@ -45,6 +53,31 @@ export default function Navbar() {
         }`;
 
     const closeMobileMenu = () => setMobileMenuOpen(false);
+
+    const openLogoutModal = () => {
+        setMobileMenuOpen(false);
+        setShowLogoutModal(true);
+    };
+
+    const closeLogoutModal = () => {
+        if (!loggingOut) {
+            setShowLogoutModal(false);
+        }
+    };
+
+    const confirmLogout = () => {
+        setLoggingOut(true);
+        router.post(
+            route('logout'),
+            {},
+            {
+                onFinish: () => {
+                    setLoggingOut(false);
+                    setShowLogoutModal(false);
+                },
+            },
+        );
+    };
 
     return (
         <>
@@ -121,14 +154,13 @@ export default function Navbar() {
                                 >
                                     Register
                                 </Link>
-                                <Link
-                                    href={route('logout')}
-                                    method="post"
-                                    as="button"
+                                <button
+                                    type="button"
+                                    onClick={openLogoutModal}
                                     className="whitespace-nowrap rounded-lg border border-[#45475a] px-3.5 py-2 text-sm font-medium text-[#f38ba8] transition hover:bg-[#313244]"
                                 >
                                     Log out
-                                </Link>
+                                </button>
                             </div>
 
                             {/* Layar < lg: tombol hamburger */}
@@ -235,20 +267,82 @@ export default function Navbar() {
                                 >
                                     Register
                                 </Link>
-                                <Link
-                                    href={route('logout')}
-                                    method="post"
-                                    as="button"
-                                    onClick={closeMobileMenu}
+                                <button
+                                    type="button"
+                                    onClick={openLogoutModal}
                                     className="rounded-lg border border-[#45475a] px-3.5 py-2 text-sm font-medium text-[#f38ba8] transition hover:bg-[#313244]"
                                 >
                                     Log out
-                                </Link>
+                                </button>
                             </div>
                         </div>
                     </Transition>
                 )}
             </header>
+
+            {/* Modal Konfirmasi Log Out */}
+            <Transition show={showLogoutModal} as={Fragment}>
+                <Dialog
+                    as="div"
+                    className="relative z-50"
+                    onClose={closeLogoutModal}
+                >
+                    <TransitionChild
+                        as={Fragment}
+                        enter="ease-out duration-200"
+                        enterFrom="opacity-0"
+                        enterTo="opacity-100"
+                        leave="ease-in duration-150"
+                        leaveFrom="opacity-100"
+                        leaveTo="opacity-0"
+                    >
+                        <div className="fixed inset-0 bg-[#11111b]/75 backdrop-blur-sm" />
+                    </TransitionChild>
+
+                    <div className="fixed inset-0 overflow-y-auto p-4">
+                        <div className="flex min-h-full items-center justify-center">
+                            <TransitionChild
+                                as={Fragment}
+                                enter="ease-out duration-200"
+                                enterFrom="opacity-0 translate-y-3 scale-95"
+                                enterTo="opacity-100 translate-y-0 scale-100"
+                                leave="ease-in duration-150"
+                                leaveFrom="opacity-100 translate-y-0 scale-100"
+                                leaveTo="opacity-0 translate-y-3 scale-95"
+                            >
+                                <DialogPanel className="w-full max-w-sm rounded-2xl border border-[#313244] bg-[#181825] p-6 text-[#cdd6f4] shadow-2xl shadow-[#11111b]/70">
+                                    <DialogTitle className="text-lg font-semibold text-[#cdd6f4]">
+                                        Log out
+                                    </DialogTitle>
+
+                                    <p className="mt-2 text-sm text-[#a6adc8]">
+                                        Are you sure want to log out?
+                                    </p>
+
+                                    <div className="mt-6 flex items-center justify-end gap-3">
+                                        <button
+                                            type="button"
+                                            onClick={closeLogoutModal}
+                                            disabled={loggingOut}
+                                            className="rounded-lg border border-[#45475a] px-4 py-2 text-sm font-medium text-[#cdd6f4] transition hover:bg-[#313244] disabled:opacity-50"
+                                        >
+                                            Batal
+                                        </button>
+                                        <button
+                                            type="button"
+                                            onClick={confirmLogout}
+                                            disabled={loggingOut}
+                                            className="rounded-lg bg-[#f38ba8] px-4 py-2 text-sm font-semibold text-[#11111b] transition hover:bg-[#eba0ac] disabled:opacity-50"
+                                        >
+                                            {loggingOut ? 'Keluar...' : 'Log out'}
+                                        </button>
+                                    </div>
+                                </DialogPanel>
+                            </TransitionChild>
+                        </div>
+                    </div>
+                </Dialog>
+            </Transition>
         </>
     );
 }
