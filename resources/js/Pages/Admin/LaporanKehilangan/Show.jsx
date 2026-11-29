@@ -75,7 +75,7 @@ export default function Show({ laporan }) {
                     <div>
                         <Link
                             href={route('admin.laporan-kehilangan.index')}
-                            className="inline-flex items-center gap-2 rounded-lg border border-[#45475a] bg-[#181825] px-3.5 py-2 text-sm font-medium text-[#cdd6f4] shadow-sm transition hover:border-[#cba6f7]/60 hover:bg-[#313244] hover:text-[#cba6f7] focus:outline-none focus:ring-2 focus:ring-[#cba6f7]/40"
+                            className="inline-flex items-center gap-2 rounded-lg border border-[#ccd0da] bg-white px-3.5 py-2 text-sm font-medium text-[#1e1e2e] shadow-sm transition hover:border-[#8839ef]/50 hover:bg-[#ede9fe] hover:text-[#7c3aed] focus:outline-none focus:ring-2 focus:ring-[#8839ef]/40 dark:border-[#45475a] dark:bg-[#181825] dark:text-[#cdd6f4] dark:hover:border-[#cba6f7]/60 dark:hover:bg-[#313244] dark:hover:text-[#cba6f7] dark:focus:ring-[#cba6f7]/40"
                         >
                             <svg
                                 className="h-4 w-4 shrink-0"
@@ -94,10 +94,10 @@ export default function Show({ laporan }) {
                             <span>Kembali ke Daftar Laporan</span>
                         </Link>
 
-                        <h1 className="mt-4 text-xl font-bold tracking-tight text-[#cdd6f4] sm:text-2xl">
+                        <h1 className="mt-4 text-xl font-bold tracking-tight text-[#1e1e2e] sm:text-2xl dark:text-[#cdd6f4]">
                             Detail Laporan Kehilangan
                         </h1>
-                        <p className="mt-1 text-xs text-[#a6adc8]">
+                        <p className="mt-1 text-xs text-[#5c5f77] dark:text-[#a6adc8]">
                             ID Laporan #{laporan.id_laporan} • Dilaporkan pada{' '}
                             {formatTanggal(laporan.tanggal_lapor)}
                         </p>
@@ -109,14 +109,14 @@ export default function Show({ laporan }) {
                                 'admin.laporan-kehilangan.edit',
                                 laporan.id_laporan,
                             )}
-                            className="rounded-lg border border-[#45475a] bg-[#313244] px-4 py-2 text-sm font-medium text-[#f9e2af] transition hover:border-[#f9e2af]/50"
+                            className="rounded-lg border border-[#ccd0da] bg-white px-4 py-2 text-sm font-medium text-amber-700 transition hover:border-amber-500/40 hover:bg-amber-50 dark:border-[#45475a] dark:bg-[#313244] dark:text-[#f9e2af] dark:hover:border-[#f9e2af]/50 dark:hover:bg-[#313244]"
                         >
                             Edit
                         </Link>
                         <button
                             type="button"
                             onClick={() => setShowDeleteModal(true)}
-                            className="rounded-lg border border-[#45475a] px-4 py-2 text-sm font-medium text-[#f38ba8] transition hover:bg-[#313244]"
+                            className="rounded-lg border border-[#ccd0da] bg-white px-4 py-2 text-sm font-medium text-[#e11d48] transition hover:border-[#e11d48]/40 hover:bg-[#ffe4e6]/70 dark:border-[#45475a] dark:bg-transparent dark:text-[#f38ba8] dark:hover:border-[#45475a] dark:hover:bg-[#313244]"
                         >
                             Hapus
                         </button>
@@ -124,49 +124,49 @@ export default function Show({ laporan }) {
                 </div>
 
                 {/* Card Detail */}
-                <div className="rounded-2xl border border-[#313244] bg-[#181825] p-5 shadow-xl shadow-[#11111b]/40 sm:p-6">
+                <div className="rounded-2xl border border-[#ccd0da] bg-white p-5 shadow-xl shadow-slate-900/5 transition-colors duration-200 sm:p-6 dark:border-[#313244] dark:bg-[#181825] dark:shadow-[#11111b]/40">
                     <dl className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                         <div>
-                            <dt className="text-xs font-semibold uppercase tracking-wider text-[#a6adc8]">
+                            <dt className="text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:text-[#a6adc8]">
                                 Nama Pelapor
                             </dt>
-                            <dd className="mt-1 text-sm font-medium text-[#cdd6f4]">
+                            <dd className="mt-1 text-sm font-medium text-[#1e1e2e] dark:text-[#cdd6f4]">
                                 {laporan.nama_pelapor || '-'}
                             </dd>
                         </div>
 
                         <div>
-                            <dt className="text-xs font-semibold uppercase tracking-wider text-[#a6adc8]">
+                            <dt className="text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:text-[#a6adc8]">
                                 Kontak Pelapor
                             </dt>
-                            <dd className="mt-1 text-sm font-medium text-[#cdd6f4]">
+                            <dd className="mt-1 text-sm font-medium text-[#1e1e2e] dark:text-[#cdd6f4]">
                                 {laporan.kontak_pelapor || '-'}
                             </dd>
                         </div>
 
                         <div>
-                            <dt className="text-xs font-semibold uppercase tracking-wider text-[#a6adc8]">
+                            <dt className="text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:text-[#a6adc8]">
                                 Perkiraan Lokasi
                             </dt>
-                            <dd className="mt-1 text-sm text-[#cdd6f4]">
+                            <dd className="mt-1 text-sm text-[#1e1e2e] dark:text-[#cdd6f4]">
                                 {laporan.perkiraan_lokasi || '-'}
                             </dd>
                         </div>
 
                         <div>
-                            <dt className="text-xs font-semibold uppercase tracking-wider text-[#a6adc8]">
+                            <dt className="text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:text-[#a6adc8]">
                                 Perkiraan Waktu Hilang
                             </dt>
-                            <dd className="mt-1 text-sm text-[#cdd6f4]">
+                            <dd className="mt-1 text-sm text-[#1e1e2e] dark:text-[#cdd6f4]">
                                 {formatWaktu(laporan.perkiraan_waktu)}
                             </dd>
                         </div>
 
                         <div className="sm:col-span-2">
-                            <dt className="text-xs font-semibold uppercase tracking-wider text-[#a6adc8]">
+                            <dt className="text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:text-[#a6adc8]">
                                 Deskripsi Barang Hilang
                             </dt>
-                            <dd className="mt-2 whitespace-pre-line rounded-xl border border-[#313244] bg-[#1e1e2e]/70 p-4 text-sm leading-relaxed text-[#cdd6f4]">
+                            <dd className="mt-2 whitespace-pre-line rounded-xl border border-[#e6e9ef] bg-[#f8fafc] p-4 text-sm leading-relaxed text-[#1e1e2e] dark:border-[#313244] dark:bg-[#1e1e2e]/70 dark:text-[#cdd6f4]">
                                 {laporan.deskripsi_barang_hilang || '-'}
                             </dd>
                         </div>
@@ -174,9 +174,9 @@ export default function Show({ laporan }) {
                 </div>
 
                 {/* Catatan integrasi Barang Temuan */}
-                <div className="rounded-xl border border-dashed border-[#45475a] bg-[#181825]/60 px-4 py-3 text-xs text-[#a6adc8]">
+                <div className="rounded-xl border border-dashed border-[#ccd0da] bg-white/70 px-4 py-3 text-xs text-[#5c5f77] dark:border-[#45475a] dark:bg-[#181825]/60 dark:text-[#a6adc8]">
                     Daftar barang temuan yang mirip akan ditampilkan di bawah ini setelah modul{' '}
-                    <span className="font-medium text-[#cdd6f4]">
+                    <span className="font-medium text-[#1e1e2e] dark:text-[#cdd6f4]">
                         Barang Temuan
                     </span>{' '}
                     tersedia.
@@ -199,7 +199,7 @@ export default function Show({ laporan }) {
                         leaveFrom="opacity-100"
                         leaveTo="opacity-0"
                     >
-                        <div className="fixed inset-0 bg-[#11111b]/75 backdrop-blur-sm" />
+                        <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm dark:bg-[#11111b]/75" />
                     </TransitionChild>
 
                     <div className="fixed inset-0 overflow-y-auto p-4">
@@ -213,14 +213,14 @@ export default function Show({ laporan }) {
                                 leaveFrom="opacity-100 translate-y-0 scale-100"
                                 leaveTo="opacity-0 translate-y-3 scale-95"
                             >
-                                <DialogPanel className="w-full max-w-sm rounded-2xl border border-[#313244] bg-[#181825] p-6 text-[#cdd6f4] shadow-2xl shadow-[#11111b]/70">
-                                    <DialogTitle className="text-lg font-semibold text-[#cdd6f4]">
+                                <DialogPanel className="w-full max-w-sm rounded-2xl border border-[#ccd0da] bg-white p-6 text-[#1e1e2e] shadow-2xl shadow-slate-900/20 dark:border-[#313244] dark:bg-[#181825] dark:text-[#cdd6f4] dark:shadow-[#11111b]/70">
+                                    <DialogTitle className="text-lg font-semibold text-[#1e1e2e] dark:text-[#cdd6f4]">
                                         Hapus Laporan Kehilangan
                                     </DialogTitle>
 
-                                    <p className="mt-2 text-sm text-[#a6adc8]">
+                                    <p className="mt-2 text-sm text-[#5c5f77] dark:text-[#a6adc8]">
                                         Yakin ingin menghapus laporan milik{' '}
-                                        <span className="font-semibold text-[#cdd6f4]">
+                                        <span className="font-semibold text-[#1e1e2e] dark:text-[#cdd6f4]">
                                             {laporan.nama_pelapor}
                                         </span>
                                         ? Tindakan ini tidak dapat dibatalkan.
@@ -231,7 +231,7 @@ export default function Show({ laporan }) {
                                             type="button"
                                             onClick={closeDeleteModal}
                                             disabled={deleting}
-                                            className="rounded-lg border border-[#45475a] px-4 py-2 text-sm font-medium text-[#cdd6f4] transition hover:bg-[#313244] disabled:opacity-50"
+                                            className="rounded-lg border border-[#ccd0da] px-4 py-2 text-sm font-medium text-[#1e1e2e] transition hover:bg-[#e6e9ef] disabled:opacity-50 dark:border-[#45475a] dark:text-[#cdd6f4] dark:hover:bg-[#313244]"
                                         >
                                             Batal
                                         </button>
@@ -239,7 +239,7 @@ export default function Show({ laporan }) {
                                             type="button"
                                             onClick={confirmDelete}
                                             disabled={deleting}
-                                            className="rounded-lg bg-[#f38ba8] px-4 py-2 text-sm font-semibold text-[#11111b] transition hover:bg-[#eba0ac] disabled:opacity-50"
+                                            className="rounded-lg bg-[#e11d48] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#be123c] disabled:opacity-50 dark:bg-[#f38ba8] dark:text-[#11111b] dark:hover:bg-[#eba0ac]"
                                         >
                                             {deleting ? 'Menghapus...' : 'Hapus'}
                                         </button>
