@@ -56,6 +56,14 @@ class DashboardController extends Controller
                 });
         }
 
+        $barangTemuanRoute = Route::has('admin.barang-temuan.index')
+            ? route('admin.barang-temuan.index')
+            : (Route::has('barang-temuan.index') ? route('barang-temuan.index') : null);
+
+        $laporanKehilanganRoute = Route::has('admin.laporan-kehilangan.index')
+            ? route('admin.laporan-kehilangan.index')
+            : (Route::has('laporan-kehilangan.index') ? route('laporan-kehilangan.index') : null);
+
         return Inertia::render('Dashboard', [
             'klaimMenunggu'      => $klaimMenunggu,
             'serahTerimaTerbaru' => $serahTerimaTerbaru,
@@ -64,8 +72,8 @@ class DashboardController extends Controller
                 'serahTerima'       => Route::has('serah-terima.index') ? route('serah-terima.index') : null,
                 'serahTerimaCreate' => Route::has('serah-terima.create') ? route('serah-terima.create') : null,
                 'klaim'             => Route::has('admin.klaim.index') ? route('admin.klaim.index') : null,
-                'barangTemuan'      => Route::has('barang-temuan.index') ? route('barang-temuan.index') : null,
-                'laporanKehilangan' => Route::has('laporan-kehilangan.index') ? route('laporan-kehilangan.index') : null,
+                'barangTemuan'      => $barangTemuanRoute,
+                'laporanKehilangan' => $laporanKehilanganRoute,
                 'profil'            => Route::has('profile.edit') ? route('profile.edit') : null,
             ],
         ]);
