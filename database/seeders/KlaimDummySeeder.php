@@ -9,35 +9,54 @@ use Illuminate\Support\Facades\DB;
 class KlaimDummySeeder extends Seeder
 {
     /**
-     * Isi 2 data dummy klaim beserta data induk minimal (mahasiswa, penemu, barang_temuan)
-     * untuk menguji tampilan Read tabel di halaman /admin/klaim.
+     * Isi data dummy klaim (termasuk status Disetujui) beserta data induk minimal
+     * (mahasiswa, penemu, barang_temuan) untuk menguji halaman /admin/klaim
+     * dan sinkronisasi ke /admin/serah-terima.
      */
     public function run(): void
     {
         $now = now();
 
-        // 1. Data induk mahasiswa (FK untuk klaim.nim_pengklaim)
-        DB::table('mahasiswa')->updateOrInsert(
-            ['nim' => '235150200111001'],
+        // 1. Data induk mahasiswa (FK untuk klaim.nim_pengklaim & serah_terima.nim_pengambil)
+        $mahasiswaList = [
             [
+                'nim' => '235150200111001',
                 'nama' => 'Budi Santoso',
                 'email' => 'budi.santoso@student.ub.ac.id',
                 'prodi' => 'Teknik Informatika',
-                'created_at' => $now,
-                'updated_at' => $now,
             ],
-        );
-
-        DB::table('mahasiswa')->updateOrInsert(
-            ['nim' => '235150400111002'],
             [
+                'nim' => '235150400111002',
                 'nama' => 'Siti Rahmawati',
                 'email' => 'siti.rahmawati@student.ub.ac.id',
                 'prodi' => 'Sistem Informasi',
-                'created_at' => $now,
-                'updated_at' => $now,
             ],
-        );
+            [
+                'nim' => '235150600111003',
+                'nama' => 'Andi Pratama',
+                'email' => 'andi.pratama@student.ub.ac.id',
+                'prodi' => 'Teknologi Informasi',
+            ],
+            [
+                'nim' => '235150700111004',
+                'nama' => 'Dewi Lestari',
+                'email' => 'dewi.lestari@student.ub.ac.id',
+                'prodi' => 'Pendidikan Teknologi Informasi',
+            ],
+        ];
+
+        foreach ($mahasiswaList as $mhs) {
+            DB::table('mahasiswa')->updateOrInsert(
+                ['nim' => $mhs['nim']],
+                [
+                    'nama' => $mhs['nama'],
+                    'email' => $mhs['email'],
+                    'prodi' => $mhs['prodi'],
+                    'created_at' => $now,
+                    'updated_at' => $now,
+                ],
+            );
+        }
 
         // 2. Data induk penemu (FK untuk barang_temuan.id_penemu)
         $penemu = DB::table('penemu')
@@ -56,43 +75,61 @@ class KlaimDummySeeder extends Seeder
             ]);
 
         // 3. Data induk barang_temuan (FK untuk klaim.id_barang)
-        $barang1 = DB::table('barang_temuan')
-            ->where('deskripsi_singkat', 'Tumbler hitam stainless 500ml')
-            ->first();
+        $upsertBarang = function (array $item) use ($idPenemu, $now): int {
+            $existing = DB::table('barang_temuan')
+                ->where('deskripsi_singkat', $item['deskripsi_singkat'])
+                ->first();
 
-        $idBarang1 = $barang1
-            ? $barang1->id_barang
-            : DB::table('barang_temuan')->insertGetId([
+            if ($existing) {
+                return (int) $existing->id_barang;
+            }
+
+            return (int) DB::table('barang_temuan')->insertGetId([
                 'id_penemu' => $idPenemu,
-                'foto_barang' => 'barang/dummy-tumbler.jpg',
-                'deskripsi_singkat' => 'Tumbler hitam stainless 500ml',
-                'ciri_khusus' => 'Ada stiker biru FILKOM di bagian bawah',
-                'lokasi_ditemukan' => 'Gedung F Lantai 1',
-                'waktu_ditemukan' => $now->copy()->subDays(2),
+                'foto_barang' => $item['foto_barang'],
+                'deskripsi_singkat' => $item['deskripsi_singkat'],
+                'ciri_khusus' => $item['ciri_khusus'],
+                'lokasi_ditemukan' => $item['lokasi_ditemukan'],
+                'waktu_ditemukan' => $item['waktu_ditemukan'],
                 'status_barang' => 'Tersimpan',
                 'created_at' => $now,
                 'updated_at' => $now,
             ]);
+        };
 
-        $barang2 = DB::table('barang_temuan')
-            ->where('deskripsi_singkat', 'Charger laptop USB-C 65W putih')
-            ->first();
+        $idBarang1 = $upsertBarang([
+            'foto_barang' => 'barang/dummy-tumbler.jpg',
+            'deskripsi_singkat' => 'Tumbler hitam stainless 500ml',
+            'ciri_khusus' => 'Ada stiker biru FILKOM di bagian bawah',
+            'lokasi_ditemukan' => 'Gedung F Lantai 1',
+            'waktu_ditemukan' => $now->copy()->subDays(2),
+        ]);
 
-        $idBarang2 = $barang2
-            ? $barang2->id_barang
-            : DB::table('barang_temuan')->insertGetId([
-                'id_penemu' => $idPenemu,
-                'foto_barang' => 'barang/dummy-charger.jpg',
-                'deskripsi_singkat' => 'Charger laptop USB-C 65W putih',
-                'ciri_khusus' => 'Kabel dililit selotip kuning dekat colokan',
-                'lokasi_ditemukan' => 'Perpustakaan FILKOM',
-                'waktu_ditemukan' => $now->copy()->subDays(1),
-                'status_barang' => 'Tersimpan',
-                'created_at' => $now,
-                'updated_at' => $now,
-            ]);
+        $idBarang2 = $upsertBarang([
+            'foto_barang' => 'barang/dummy-charger.jpg',
+            'deskripsi_singkat' => 'Charger laptop USB-C 65W putih',
+            'ciri_khusus' => 'Kabel dililit selotip kuning dekat colokan',
+            'lokasi_ditemukan' => 'Perpustakaan FILKOM',
+            'waktu_ditemukan' => $now->copy()->subDays(1),
+        ]);
 
-        // 4. Dua data dummy klaim
+        $idBarang3 = $upsertBarang([
+            'foto_barang' => 'barang/dummy-dompet.jpg',
+            'deskripsi_singkat' => 'Dompet kulit coklat berisi KTM',
+            'ciri_khusus' => 'Ada gantungan kecil bertuliskan UB di resleting',
+            'lokasi_ditemukan' => 'Kantin FILKOM',
+            'waktu_ditemukan' => $now->copy()->subDays(3),
+        ]);
+
+        $idBarang4 = $upsertBarang([
+            'foto_barang' => 'barang/dummy-mouse.jpg',
+            'deskripsi_singkat' => 'Mouse wireless Logitech M331 hitam',
+            'ciri_khusus' => 'Stiker angka 7 di bagian bawah tutup baterai',
+            'lokasi_ditemukan' => 'Lab Komputer G1.4',
+            'waktu_ditemukan' => $now->copy()->subDays(2),
+        ]);
+
+        // 4. Data dummy klaim (Diajukan, Ditolak, dan 2 Disetujui siap untuk Serah Terima)
         Klaim::updateOrCreate(
             ['kode_klaim' => 'KLM-000001'],
             [
@@ -116,6 +153,34 @@ class KlaimDummySeeder extends Seeder
                 'tanggal_klaim' => $now->toDateString(),
                 'status_klaim' => Klaim::STATUS_DITOLAK,
                 'alasan_penolakan' => 'Ciri kabel tidak sesuai dengan barang yang ditemukan.',
+            ],
+        );
+
+        // Gunakan firstOrCreate agar jika sudah diproses Serah Terima (status Dikembalikan),
+        // menjalankan seeder ulang tidak menimpa status Dikembalikan menjadi Disetujui lagi.
+        Klaim::firstOrCreate(
+            ['kode_klaim' => 'KLM-000003'],
+            [
+                'id_barang' => $idBarang3,
+                'nim_pengklaim' => '235150600111003',
+                'deskripsi_ciri' => 'Dompet kulit coklat dengan gantungan kecil bertuliskan UB di resleting dan KTM atas nama Andi Pratama.',
+                'foto_bukti' => 'klaim/dummy-bukti-3.jpg',
+                'tanggal_klaim' => $now->copy()->subDays(2)->toDateString(),
+                'status_klaim' => Klaim::STATUS_DISETUJUI,
+                'alasan_penolakan' => null,
+            ],
+        );
+
+        Klaim::firstOrCreate(
+            ['kode_klaim' => 'KLM-000004'],
+            [
+                'id_barang' => $idBarang4,
+                'nim_pengklaim' => '235150700111004',
+                'deskripsi_ciri' => 'Mouse Logitech M331 warna hitam dengan stiker angka 7 di bagian bawah tutup baterai.',
+                'foto_bukti' => 'klaim/dummy-bukti-4.jpg',
+                'tanggal_klaim' => $now->copy()->subDay()->toDateString(),
+                'status_klaim' => Klaim::STATUS_DISETUJUI,
+                'alasan_penolakan' => null,
             ],
         );
     }

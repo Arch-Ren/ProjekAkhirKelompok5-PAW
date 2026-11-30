@@ -54,7 +54,7 @@ class SerahTerimaController extends Controller
      * Tampilkan form input serah terima.
      * Hanya klaim berstatus 'Disetujui' yang belum punya serah terima yang ditampilkan.
      */
-    public function create(): Response
+    public function create(Request $request): Response
     {
         $klaimDisetujui = DB::table('klaim')
             ->join('barang_temuan', 'klaim.id_barang', '=', 'barang_temuan.id_barang')
@@ -74,8 +74,9 @@ class SerahTerimaController extends Controller
             ->get();
 
         return Inertia::render('Admin/SerahTerima/Create', [
-            'klaimDisetujui' => $klaimDisetujui,
-            'metodeOptions'  => SerahTerima::METODE_OPTIONS,
+            'klaimDisetujui'  => $klaimDisetujui,
+            'metodeOptions'   => SerahTerima::METODE_OPTIONS,
+            'selectedKlaimId' => $request->query('klaim'),
         ]);
     }
 

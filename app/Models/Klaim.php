@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Klaim extends Model
 {
@@ -58,5 +59,13 @@ class Klaim extends Model
         return [
             'tanggal_klaim' => 'date:Y-m-d',
         ];
+    }
+
+    /**
+     * Catatan serah terima yang terkait dengan klaim ini (maksimal satu).
+     */
+    public function serahTerima(): HasOne
+    {
+        return $this->hasOne(SerahTerima::class, 'id_klaim', 'id_klaim');
     }
 }
