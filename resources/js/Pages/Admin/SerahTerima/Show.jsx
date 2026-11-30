@@ -1,4 +1,4 @@
-import { Link } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 import MainLayout from '@/Layouts/MainLayout';
 
 function formatWaktuLengkap(value) {
@@ -38,6 +38,9 @@ function labelMetode(metode) {
 }
 
 export default function Show({ serahTerima }) {
+    const { auth } = usePage().props;
+    const namaPetugas =
+        auth?.user?.nama_admin || auth?.user?.name || '_____________________';
     const nomorBukti = String(serahTerima?.id_serah_terima ?? 0).padStart(
         5,
         '0',
@@ -237,8 +240,8 @@ export default function Show({ serahTerima }) {
                                     Petugas Keamanan
                                 </p>
                                 <div className="mt-16 border-t border-[#45475a] pt-2 print:border-gray-400">
-                                    <p className="text-[#cdd6f4] print:text-gray-900">
-                                        ( _____________________ )
+                                    <p className="font-medium text-[#cdd6f4] print:text-gray-900">
+                                        ( {namaPetugas} )
                                     </p>
                                 </div>
                             </div>

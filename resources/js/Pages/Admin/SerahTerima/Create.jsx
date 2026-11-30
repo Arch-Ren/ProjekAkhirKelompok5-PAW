@@ -15,12 +15,29 @@ function labelMetode(metode) {
     return metode;
 }
 
-export default function Create({ klaimDisetujui = [], metodeOptions = [] }) {
+function getDefaultDateTimeLocal() {
+    const now = new Date();
+    const pad = (n) => String(n).padStart(2, '0');
+
+    return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}T${pad(now.getHours())}:${pad(now.getMinutes())}`;
+}
+
+export default function Create({
+    klaimDisetujui = [],
+    metodeOptions = [],
+    selectedKlaimId = null,
+}) {
+    const klaimAwal = selectedKlaimId
+        ? klaimDisetujui.find(
+              (k) => String(k.id_klaim) === String(selectedKlaimId),
+          )
+        : null;
+
     const { data, setData, post, processing, errors } = useForm({
-        id_klaim: '',
-        nim_pengambil: '',
+        id_klaim: klaimAwal ? String(klaimAwal.id_klaim) : '',
+        nim_pengambil: klaimAwal ? klaimAwal.nim_pengklaim : '',
         metode_validasi: '',
-        waktu_serah_terima: '',
+        waktu_serah_terima: getDefaultDateTimeLocal(),
     });
 
     // Mahasiswa pengklaim dipilih otomatis dari klaim yang dipilih

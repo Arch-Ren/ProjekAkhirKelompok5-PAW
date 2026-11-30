@@ -347,8 +347,37 @@ export default function Index({
                                                         {item.alasan_penolakan || '-'}
                                                     </p>
                                                 </td>
-                                                <td className="whitespace-nowrap px-3 py-3 text-center text-[#a6adc8] sm:px-4 sm:py-3.5">
-                                                    -
+                                                <td className="whitespace-nowrap px-3 py-3 text-center sm:px-4 sm:py-3.5">
+                                                    {item.status_klaim ===
+                                                        statusKlaim.DISETUJUI &&
+                                                    !item.serah_terima ? (
+                                                        <Link
+                                                            href={route(
+                                                                'admin.serah-terima.create',
+                                                                {
+                                                                    klaim: item.id_klaim,
+                                                                },
+                                                            )}
+                                                            className="inline-flex items-center rounded-md border border-[#a6e3a1]/40 bg-[#a6e3a1]/15 px-2.5 py-1 text-xs font-medium text-[#a6e3a1] transition hover:border-[#a6e3a1]/70 hover:bg-[#a6e3a1]/25"
+                                                        >
+                                                            Serah Terima
+                                                        </Link>
+                                                    ) : item.serah_terima ? (
+                                                        <Link
+                                                            href={route(
+                                                                'admin.serah-terima.show',
+                                                                item.serah_terima
+                                                                    .id_serah_terima,
+                                                            )}
+                                                            className="inline-flex items-center rounded-md border border-[#89b4fa]/40 bg-[#89b4fa]/15 px-2.5 py-1 text-xs font-medium text-[#89b4fa] transition hover:border-[#89b4fa]/70 hover:bg-[#89b4fa]/25"
+                                                        >
+                                                            Lihat Bukti
+                                                        </Link>
+                                                    ) : (
+                                                        <span className="text-[#a6adc8]">
+                                                            -
+                                                        </span>
+                                                    )}
                                                 </td>
                                             </tr>
                                         );
