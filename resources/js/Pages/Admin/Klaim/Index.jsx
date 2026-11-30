@@ -88,7 +88,7 @@ export default function Index({
 
     return (
         <MainLayout title="Daftar Klaim">
-            <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-5 px-4 py-6 sm:gap-6 sm:px-6 sm:py-8 lg:px-8">
+            <div className="mx-auto flex w-full max-w-[1600px] flex-1 flex-col gap-5 px-4 py-6 sm:gap-6 sm:px-6 sm:py-8 lg:px-8 xl:px-6 2xl:px-8">
                 {/* Baris Judul */}
                 <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
                     <div>
@@ -246,37 +246,37 @@ export default function Index({
                 {/* Tabel Data Klaim */}
                 <div className="min-w-0 overflow-hidden rounded-2xl border border-[#313244] bg-[#181825] shadow-xl shadow-[#11111b]/40">
                     <div className="overflow-x-auto">
-                        <table className="min-w-full divide-y divide-[#313244] text-left text-sm">
-                            <thead className="bg-[#11111b]/60 text-xs font-semibold uppercase tracking-wider text-[#a6adc8]">
+                        <table className="w-full min-w-[1040px] divide-y divide-[#313244] text-left text-xs xl:min-w-0 2xl:text-sm">
+                            <thead className="bg-[#11111b]/60 text-[11px] font-semibold uppercase tracking-wide text-[#a6adc8] 2xl:text-xs 2xl:tracking-wider">
                                 <tr>
-                                    <th scope="col" className="whitespace-nowrap px-3 py-3 sm:px-4 sm:py-3.5">
+                                    <th scope="col" className="whitespace-nowrap px-2.5 py-3 2xl:px-3.5 2xl:py-3.5">
                                         Kode Klaim
                                     </th>
-                                    <th scope="col" className="whitespace-nowrap px-3 py-3 sm:px-4 sm:py-3.5">
+                                    <th scope="col" className="px-2.5 py-3 2xl:px-3.5 2xl:py-3.5">
                                         Barang Temuan
                                     </th>
-                                    <th scope="col" className="whitespace-nowrap px-3 py-3 sm:px-4 sm:py-3.5">
+                                    <th scope="col" className="px-2.5 py-3 2xl:px-3.5 2xl:py-3.5">
                                         NIM Pengklaim
                                     </th>
-                                    <th scope="col" className="whitespace-nowrap px-3 py-3 sm:px-4 sm:py-3.5">
+                                    <th scope="col" className="px-2.5 py-3 2xl:px-3.5 2xl:py-3.5">
                                         Nama Pengklaim
                                     </th>
-                                    <th scope="col" className="px-3 py-3 sm:px-4 sm:py-3.5">
+                                    <th scope="col" className="px-2.5 py-3 2xl:px-3.5 2xl:py-3.5">
                                         Deskripsi Ciri
                                     </th>
-                                    <th scope="col" className="whitespace-nowrap px-3 py-3 sm:px-4 sm:py-3.5">
+                                    <th scope="col" className="whitespace-nowrap px-2.5 py-3 2xl:px-3.5 2xl:py-3.5">
                                         Foto Bukti
                                     </th>
-                                    <th scope="col" className="whitespace-nowrap px-3 py-3 sm:px-4 sm:py-3.5">
+                                    <th scope="col" className="whitespace-nowrap px-2.5 py-3 2xl:px-3.5 2xl:py-3.5">
                                         Tanggal Klaim
                                     </th>
-                                    <th scope="col" className="whitespace-nowrap px-3 py-3 sm:px-4 sm:py-3.5">
+                                    <th scope="col" className="whitespace-nowrap px-2.5 py-3 2xl:px-3.5 2xl:py-3.5">
                                         Status
                                     </th>
-                                    <th scope="col" className="px-3 py-3 sm:px-4 sm:py-3.5">
+                                    <th scope="col" className="px-2.5 py-3 2xl:px-3.5 2xl:py-3.5">
                                         Alasan Penolakan
                                     </th>
-                                    <th scope="col" className="whitespace-nowrap px-3 py-3 text-center sm:px-4 sm:py-3.5">
+                                    <th scope="col" className="whitespace-nowrap px-2.5 py-3 text-center 2xl:px-3.5 2xl:py-3.5">
                                         Aksi
                                     </th>
                                 </tr>
@@ -295,33 +295,48 @@ export default function Index({
                                                 key={item.id_klaim}
                                                 className="transition hover:bg-[#313244]/35"
                                             >
-                                                <td className="whitespace-nowrap px-3 py-3 font-mono text-xs font-semibold text-[#b4befe] sm:px-4 sm:py-3.5">
-                                                    {item.kode_klaim || '-'}
-                                                </td>
-                                                <td className="max-w-[200px] px-3 py-3 text-[#a6adc8] sm:px-4 sm:py-3.5">
-                                                    {item.barang_temuan?.deskripsi_singkat ?? '-'}
-                                                </td>
-                                                <td className="whitespace-nowrap px-3 py-3 font-mono text-xs text-[#cdd6f4] sm:px-4 sm:py-3.5">
-                                                    {item.nim_pengklaim || '-'}
-                                                </td>
-                                                <td className="whitespace-nowrap px-3 py-3 text-[#a6adc8] sm:px-4 sm:py-3.5">
-                                                    {item.mahasiswa?.nama ?? '-'}
+                                                <td className="whitespace-nowrap px-2.5 py-3 font-mono text-xs font-semibold 2xl:px-3.5 2xl:py-3.5">
+                                                    <Link
+                                                        href={route(
+                                                            'admin.klaim.show',
+                                                            item.id_klaim,
+                                                        )}
+                                                        className="text-[#b4befe] transition hover:text-[#cba6f7] hover:underline"
+                                                    >
+                                                        {item.kode_klaim || '-'}
+                                                    </Link>
                                                 </td>
                                                 <td
-                                                    className="max-w-xs px-3 py-3 text-[#cdd6f4] sm:px-4 sm:py-3.5"
+                                                    className="max-w-[160px] px-2.5 py-3 text-[#a6adc8] 2xl:max-w-[210px] 2xl:px-3.5 2xl:py-3.5"
+                                                    title={item.barang_temuan?.deskripsi_singkat || ''}
+                                                >
+                                                    <p className="line-clamp-2">
+                                                        {item.barang_temuan?.deskripsi_singkat ?? '-'}
+                                                    </p>
+                                                </td>
+                                                <td className="whitespace-nowrap px-2.5 py-3 font-mono text-[11px] text-[#cdd6f4] 2xl:px-3.5 2xl:py-3.5 2xl:text-xs">
+                                                    {item.nim_pengklaim || '-'}
+                                                </td>
+                                                <td className="max-w-[125px] px-2.5 py-3 text-[#a6adc8] 2xl:max-w-[160px] 2xl:px-3.5 2xl:py-3.5">
+                                                    <p className="line-clamp-2">
+                                                        {item.mahasiswa?.nama ?? '-'}
+                                                    </p>
+                                                </td>
+                                                <td
+                                                    className="max-w-[190px] px-2.5 py-3 text-[#cdd6f4] 2xl:max-w-[260px] 2xl:px-3.5 2xl:py-3.5"
                                                     title={item.deskripsi_ciri || ''}
                                                 >
                                                     <p className="line-clamp-2">
                                                         {item.deskripsi_ciri || '-'}
                                                     </p>
                                                 </td>
-                                                <td className="whitespace-nowrap px-3 py-3 sm:px-4 sm:py-3.5">
+                                                <td className="whitespace-nowrap px-2.5 py-3 2xl:px-3.5 2xl:py-3.5">
                                                     {fotoUrl ? (
                                                         <a
                                                             href={fotoUrl}
                                                             target="_blank"
                                                             rel="noopener noreferrer"
-                                                            className="inline-flex items-center rounded-md border border-[#45475a] bg-[#313244]/60 px-2.5 py-1 text-xs font-medium text-[#89b4fa] transition hover:border-[#89b4fa]/50 hover:bg-[#313244]"
+                                                            className="inline-flex items-center rounded-md border border-[#45475a] bg-[#313244]/60 px-2 py-1 text-[11px] font-medium text-[#89b4fa] transition hover:border-[#89b4fa]/50 hover:bg-[#313244] 2xl:px-2.5 2xl:text-xs"
                                                         >
                                                             Lihat Foto
                                                         </a>
@@ -329,55 +344,62 @@ export default function Index({
                                                         <span className="text-[#a6adc8]">-</span>
                                                     )}
                                                 </td>
-                                                <td className="whitespace-nowrap px-3 py-3 text-xs text-[#a6adc8] sm:px-4 sm:py-3.5">
+                                                <td className="whitespace-nowrap px-2.5 py-3 text-[11px] text-[#a6adc8] 2xl:px-3.5 2xl:py-3.5 2xl:text-xs">
                                                     {formatTanggal(item.tanggal_klaim)}
                                                 </td>
-                                                <td className="whitespace-nowrap px-3 py-3 sm:px-4 sm:py-3.5">
+                                                <td className="whitespace-nowrap px-2.5 py-3 2xl:px-3.5 2xl:py-3.5">
                                                     <span
-                                                        className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium ${badgeClass}`}
+                                                        className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-medium 2xl:px-2.5 2xl:text-xs ${badgeClass}`}
                                                     >
                                                         {item.status_klaim || '-'}
                                                     </span>
                                                 </td>
                                                 <td
-                                                    className="max-w-[200px] px-3 py-3 text-xs text-[#a6adc8] sm:px-4 sm:py-3.5"
+                                                    className="max-w-[155px] px-2.5 py-3 text-[11px] text-[#a6adc8] 2xl:max-w-[210px] 2xl:px-3.5 2xl:py-3.5 2xl:text-xs"
                                                     title={item.alasan_penolakan || ''}
                                                 >
                                                     <p className="line-clamp-2">
                                                         {item.alasan_penolakan || '-'}
                                                     </p>
                                                 </td>
-                                                <td className="whitespace-nowrap px-3 py-3 text-center sm:px-4 sm:py-3.5">
-                                                    {item.status_klaim ===
-                                                        statusKlaim.DISETUJUI &&
-                                                    !item.serah_terima ? (
+                                                <td className="whitespace-nowrap px-2.5 py-3 text-center 2xl:px-3.5 2xl:py-3.5">
+                                                    <div className="inline-flex items-center justify-center gap-1 2xl:gap-1.5">
                                                         <Link
                                                             href={route(
-                                                                'admin.serah-terima.create',
-                                                                {
-                                                                    klaim: item.id_klaim,
-                                                                },
+                                                                'admin.klaim.show',
+                                                                item.id_klaim,
                                                             )}
-                                                            className="inline-flex items-center rounded-md border border-[#a6e3a1]/40 bg-[#a6e3a1]/15 px-2.5 py-1 text-xs font-medium text-[#a6e3a1] transition hover:border-[#a6e3a1]/70 hover:bg-[#a6e3a1]/25"
+                                                            className="inline-flex items-center rounded-md border border-[#45475a] bg-[#313244]/60 px-2 py-1 text-[11px] font-medium text-[#89b4fa] transition hover:border-[#89b4fa]/50 hover:bg-[#313244] 2xl:px-2.5 2xl:text-xs"
                                                         >
-                                                            Serah Terima
+                                                            Detail
                                                         </Link>
-                                                    ) : item.serah_terima ? (
-                                                        <Link
-                                                            href={route(
-                                                                'admin.serah-terima.show',
-                                                                item.serah_terima
-                                                                    .id_serah_terima,
-                                                            )}
-                                                            className="inline-flex items-center rounded-md border border-[#89b4fa]/40 bg-[#89b4fa]/15 px-2.5 py-1 text-xs font-medium text-[#89b4fa] transition hover:border-[#89b4fa]/70 hover:bg-[#89b4fa]/25"
-                                                        >
-                                                            Lihat Bukti
-                                                        </Link>
-                                                    ) : (
-                                                        <span className="text-[#a6adc8]">
-                                                            -
-                                                        </span>
-                                                    )}
+                                                        {item.status_klaim ===
+                                                            statusKlaim.DISETUJUI &&
+                                                        !item.serah_terima ? (
+                                                            <Link
+                                                                href={route(
+                                                                    'admin.serah-terima.create',
+                                                                    {
+                                                                        klaim: item.id_klaim,
+                                                                    },
+                                                                )}
+                                                                className="inline-flex items-center rounded-md border border-[#a6e3a1]/40 bg-[#a6e3a1]/15 px-2 py-1 text-[11px] font-medium text-[#a6e3a1] transition hover:border-[#a6e3a1]/70 hover:bg-[#a6e3a1]/25 2xl:px-2.5 2xl:text-xs"
+                                                            >
+                                                                Serah Terima
+                                                            </Link>
+                                                        ) : item.serah_terima ? (
+                                                            <Link
+                                                                href={route(
+                                                                    'admin.serah-terima.show',
+                                                                    item.serah_terima
+                                                                        .id_serah_terima,
+                                                                )}
+                                                                className="inline-flex items-center rounded-md border border-[#cba6f7]/40 bg-[#cba6f7]/15 px-2 py-1 text-[11px] font-medium text-[#cba6f7] transition hover:border-[#cba6f7]/70 hover:bg-[#cba6f7]/25 2xl:px-2.5 2xl:text-xs"
+                                                            >
+                                                                Lihat Bukti
+                                                            </Link>
+                                                        ) : null}
+                                                    </div>
                                                 </td>
                                             </tr>
                                         );
@@ -412,9 +434,9 @@ export default function Index({
                         </div>
                     )}
 
-                    {/* Petunjuk geser tabel di layar kecil/menengah saat ada data */}
+                    {/* Petunjuk geser tabel di layar di bawah xl saat ada data */}
                     {items.length > 0 && (
-                        <div className="border-t border-[#313244]/60 px-4 py-2 text-center text-[11px] text-[#6c7086] lg:hidden">
+                        <div className="border-t border-[#313244]/60 px-4 py-2 text-center text-[11px] text-[#6c7086] xl:hidden">
                             Geser tabel ke samping untuk melihat seluruh kolom.
                         </div>
                     )}
