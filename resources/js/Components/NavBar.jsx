@@ -49,7 +49,7 @@ export default function Navbar() {
     const navButtonClass = (active) =>
         `whitespace-nowrap rounded-lg px-3.5 py-2 text-sm font-medium transition ${
             active
-                ? 'bg-[#ede9fe] text-[#7c3aed] dark:bg-[#313244] dark:text-[#cba6f7]'
+                ? 'bg-[#dbeafe] text-[#1d4ed8] dark:bg-[#313244] dark:text-[#89b4fa]'
                 : 'text-[#4c4f69] hover:bg-[#e6e9ef] hover:text-[#1e1e2e] dark:text-[#a6adc8] dark:hover:bg-[#313244] dark:hover:text-[#cdd6f4]'
         }`;
 
@@ -140,8 +140,8 @@ export default function Navbar() {
                                     href={route('profile.edit')}
                                     className={`whitespace-nowrap rounded-lg px-3.5 py-2 text-sm font-medium transition ${
                                         isProfile
-                                            ? 'bg-[#ede9fe] text-[#7c3aed] dark:bg-[#313244] dark:text-[#cba6f7]'
-                                            : 'text-[#4c4f69] hover:bg-[#e6e9ef] hover:text-[#7c3aed] dark:text-[#cdd6f4] dark:hover:bg-[#313244] dark:hover:text-[#b4befe]'
+                                            ? 'bg-[#dbeafe] text-[#1d4ed8] dark:bg-[#313244] dark:text-[#89b4fa]'
+                                            : 'text-[#4c4f69] hover:bg-[#e6e9ef] hover:text-[#1d4ed8] dark:text-[#cdd6f4] dark:hover:bg-[#313244] dark:hover:text-[#74c7ec]'
                                     }`}
                                 >
                                     Profil
@@ -150,8 +150,8 @@ export default function Navbar() {
                                     href={route('register')}
                                     className={`whitespace-nowrap rounded-lg px-4 py-2 text-sm font-semibold transition ${
                                         isRegister
-                                            ? 'bg-[#7c3aed] text-white dark:bg-[#b4befe] dark:text-[#11111b]'
-                                            : 'bg-[#8839ef] text-white hover:bg-[#7c3aed] dark:bg-[#cba6f7] dark:text-[#11111b] dark:hover:bg-[#b4befe]'
+                                            ? 'bg-[#1d4ed8] text-white dark:bg-[#74c7ec] dark:text-[#11111b]'
+                                            : 'bg-[#1e66f5] text-white hover:bg-[#1d4ed8] dark:bg-[#89b4fa] dark:text-[#11111b] dark:hover:bg-[#74c7ec]'
                                     }`}
                                 >
                                     Register
@@ -175,7 +175,7 @@ export default function Navbar() {
                                     }
                                     aria-expanded={mobileMenuOpen}
                                     aria-label="Toggle menu navigasi"
-                                    className="inline-flex items-center justify-center rounded-lg border border-[#ccd0da] bg-white p-2 text-[#4c4f69] transition hover:bg-[#e6e9ef] hover:text-[#7c3aed] focus:outline-none focus:ring-2 focus:ring-[#8839ef]/40 dark:border-[#313244] dark:bg-[#181825] dark:text-[#cdd6f4] dark:hover:bg-[#313244] dark:hover:text-[#cba6f7] dark:focus:ring-[#cba6f7]/50"
+                                    className="inline-flex items-center justify-center rounded-lg border border-[#ccd0da] bg-white p-2 text-[#4c4f69] transition hover:bg-[#e6e9ef] hover:text-[#1d4ed8] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/40 dark:border-[#313244] dark:bg-[#181825] dark:text-[#cdd6f4] dark:hover:bg-[#313244] dark:hover:text-[#89b4fa] dark:focus:ring-[#89b4fa]/50"
                                 >
                                     {mobileMenuOpen ? (
                                         <svg
@@ -215,7 +215,7 @@ export default function Navbar() {
                             <ThemeToggle />
                             <Link
                                 href={route('login')}
-                                className="whitespace-nowrap rounded-lg bg-[#8839ef] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#7c3aed] dark:bg-[#cba6f7] dark:text-[#11111b] dark:hover:bg-[#b4befe]"
+                                className="whitespace-nowrap rounded-lg bg-[#1e66f5] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#1d4ed8] dark:bg-[#89b4fa] dark:text-[#11111b] dark:hover:bg-[#74c7ec]"
                             >
                                 Log in
                             </Link>

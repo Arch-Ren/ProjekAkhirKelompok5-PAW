@@ -24,10 +24,10 @@ export default function Login({ status, canResetPassword }) {
     };
 
     const inputThemeClass =
-        'mt-1 block w-full !border-[#ccd0da] !bg-[#f8fafc] !text-[#1e1e2e] placeholder:!text-[#8c8fa1] focus:!border-[#8839ef] focus:!ring-[#8839ef] dark:!border-[#45475a] dark:!bg-[#1e1e2e] dark:!text-[#cdd6f4] dark:placeholder:!text-[#6c7086] dark:focus:!border-[#cba6f7] dark:focus:!ring-[#cba6f7]';
+        'mt-1 block w-full !border-[#ccd0da] !bg-[#f8fafc] !text-[#1e1e2e] placeholder:!text-[#8c8fa1] focus:!border-[#1e66f5] focus:!ring-[#1e66f5] dark:!border-[#45475a] dark:!bg-[#1e1e2e] dark:!text-[#cdd6f4] dark:placeholder:!text-[#6c7086] dark:focus:!border-[#89b4fa] dark:focus:!ring-[#89b4fa]';
 
     return (
-        <div className="relative flex min-h-screen flex-col items-center justify-center bg-[#eff1f5] px-4 py-8 text-[#1e1e2e] transition-colors duration-200 selection:bg-[#8839ef] selection:text-white sm:px-6 sm:py-10 dark:bg-[#1e1e2e] dark:text-[#cdd6f4] dark:selection:bg-[#cba6f7] dark:selection:text-[#11111b]">
+        <div className="relative flex min-h-screen flex-col items-center justify-center bg-[#eff1f5] px-4 py-8 text-[#1e1e2e] transition-colors duration-200 selection:bg-[#1e66f5] selection:text-white sm:px-6 sm:py-10 dark:bg-[#1e1e2e] dark:text-[#cdd6f4] dark:selection:bg-[#89b4fa] dark:selection:text-[#11111b]">
             <Head title="Log in" />
 
             <div className="fixed right-4 top-4 sm:right-6 sm:top-6">
@@ -103,7 +103,7 @@ export default function Login({ status, canResetPassword }) {
                             <Checkbox
                                 name="remember"
                                 checked={data.remember}
-                                className="!border-[#ccd0da] !bg-[#f8fafc] !text-[#8839ef] focus:!ring-[#8839ef] focus:!ring-offset-white dark:!border-[#45475a] dark:!bg-[#1e1e2e] dark:!text-[#cba6f7] dark:focus:!ring-[#cba6f7] dark:focus:!ring-offset-[#181825]"
+                                className="!border-[#ccd0da] !bg-[#f8fafc] !text-[#1e66f5] focus:!ring-[#1e66f5] focus:!ring-offset-white dark:!border-[#45475a] dark:!bg-[#1e1e2e] dark:!text-[#89b4fa] dark:focus:!ring-[#89b4fa] dark:focus:!ring-offset-[#181825]"
                                 onChange={(e) =>
                                     setData('remember', e.target.checked)
                                 }
@@ -118,14 +118,14 @@ export default function Login({ status, canResetPassword }) {
                         {canResetPassword && (
                             <Link
                                 href={route('password.request')}
-                                className="rounded-md text-sm text-[#5c5f77] underline hover:text-[#1e1e2e] focus:outline-none focus:ring-2 focus:ring-[#8839ef] focus:ring-offset-2 focus:ring-offset-white dark:text-[#a6adc8] dark:hover:text-[#cdd6f4] dark:focus:ring-[#cba6f7] dark:focus:ring-offset-[#181825]"
+                                className="rounded-md text-sm text-[#5c5f77] underline hover:text-[#1e1e2e] focus:outline-none focus:ring-2 focus:ring-[#1e66f5] focus:ring-offset-2 focus:ring-offset-white dark:text-[#a6adc8] dark:hover:text-[#cdd6f4] dark:focus:ring-[#89b4fa] dark:focus:ring-offset-[#181825]"
                             >
                                 Forgot password?
                             </Link>
                         )}
 
                         <PrimaryButton
-                            className="ms-4 !bg-[#8839ef] !text-white hover:!bg-[#7c3aed] focus:!bg-[#7c3aed] focus:!ring-[#8839ef] focus:!ring-offset-white active:!bg-[#6d28d9] dark:!bg-[#cba6f7] dark:!text-[#11111b] dark:hover:!bg-[#b4befe] dark:focus:!bg-[#b4befe] dark:focus:!ring-[#cba6f7] dark:focus:!ring-offset-[#181825] dark:active:!bg-[#b4befe]"
+                            className="ms-4 !bg-[#1e66f5] !text-white hover:!bg-[#1d4ed8] focus:!bg-[#1d4ed8] focus:!ring-[#1e66f5] focus:!ring-offset-white active:!bg-[#1e40af] dark:!bg-[#89b4fa] dark:!text-[#11111b] dark:hover:!bg-[#74c7ec] dark:focus:!bg-[#74c7ec] dark:focus:!ring-[#89b4fa] dark:focus:!ring-offset-[#181825] dark:active:!bg-[#74c7ec]"
                             disabled={processing}
                         >
                             Log in

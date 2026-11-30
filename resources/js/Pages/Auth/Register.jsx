@@ -25,7 +25,7 @@ export default function Register() {
     };
 
     const inputThemeClass =
-        'mt-1 block w-full !border-[#ccd0da] !bg-[#f8fafc] !text-[#1e1e2e] placeholder:!text-[#8c8fa1] focus:!border-[#8839ef] focus:!ring-[#8839ef] dark:!border-[#45475a] dark:!bg-[#1e1e2e] dark:!text-[#cdd6f4] dark:placeholder:!text-[#6c7086] dark:focus:!border-[#cba6f7] dark:focus:!ring-[#cba6f7]';
+        'mt-1 block w-full !border-[#ccd0da] !bg-[#f8fafc] !text-[#1e1e2e] placeholder:!text-[#8c8fa1] focus:!border-[#1e66f5] focus:!ring-[#1e66f5] dark:!border-[#45475a] dark:!bg-[#1e1e2e] dark:!text-[#cdd6f4] dark:placeholder:!text-[#6c7086] dark:focus:!border-[#89b4fa] dark:focus:!ring-[#89b4fa]';
 
     return (
         <MainLayout title="Daftarkan Akun Admin">
@@ -145,7 +145,7 @@ export default function Register() {
 
                         <div className="mt-6 flex items-center justify-end">
                             <PrimaryButton
-                                className="!bg-[#8839ef] !text-white hover:!bg-[#7c3aed] focus:!bg-[#7c3aed] focus:!ring-[#8839ef] focus:!ring-offset-white active:!bg-[#6d28d9] dark:!bg-[#cba6f7] dark:!text-[#11111b] dark:hover:!bg-[#b4befe] dark:focus:!bg-[#b4befe] dark:focus:!ring-[#cba6f7] dark:focus:!ring-offset-[#181825] dark:active:!bg-[#b4befe]"
+                                className="!bg-[#1e66f5] !text-white hover:!bg-[#1d4ed8] focus:!bg-[#1d4ed8] focus:!ring-[#1e66f5] focus:!ring-offset-white active:!bg-[#1e40af] dark:!bg-[#89b4fa] dark:!text-[#11111b] dark:hover:!bg-[#74c7ec] dark:focus:!bg-[#74c7ec] dark:focus:!ring-[#89b4fa] dark:focus:!ring-offset-[#181825] dark:active:!bg-[#74c7ec]"
                                 disabled={processing}
                             >
                                 Daftarkan Admin

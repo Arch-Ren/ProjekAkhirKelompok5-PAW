@@ -156,11 +156,11 @@ export default function Index({
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
                             placeholder="Cari nama pelapor atau deskripsi barang..."
-                            className="w-full rounded-lg border border-[#ccd0da] bg-white px-3.5 py-2 text-sm text-[#1e1e2e] placeholder-[#8c8fa1] transition focus:border-[#8839ef] focus:outline-none focus:ring-2 focus:ring-[#8839ef]/30 dark:border-[#313244] dark:bg-[#181825] dark:text-[#cdd6f4] dark:placeholder-[#6c7086] dark:focus:border-[#cba6f7] dark:focus:ring-[#cba6f7]/40"
+                            className="w-full rounded-lg border border-[#ccd0da] bg-white px-3.5 py-2 text-sm text-[#1e1e2e] placeholder-[#8c8fa1] transition focus:border-[#1e66f5] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/30 dark:border-[#313244] dark:bg-[#181825] dark:text-[#cdd6f4] dark:placeholder-[#6c7086] dark:focus:border-[#89b4fa] dark:focus:ring-[#89b4fa]/40"
                         />
                         <button
                             type="submit"
-                            className="shrink-0 rounded-lg border border-[#ccd0da] bg-white px-3.5 py-2 text-sm font-medium text-[#1e1e2e] transition hover:border-[#8839ef]/50 hover:bg-[#ede9fe] hover:text-[#7c3aed] dark:border-[#45475a] dark:bg-[#313244] dark:text-[#cdd6f4] dark:hover:border-[#cba6f7]/50 dark:hover:bg-[#313244] dark:hover:text-[#cba6f7]"
+                            className="shrink-0 rounded-lg border border-[#ccd0da] bg-white px-3.5 py-2 text-sm font-medium text-[#1e1e2e] transition hover:border-[#1e66f5]/50 hover:bg-[#dbeafe] hover:text-[#1d4ed8] dark:border-[#45475a] dark:bg-[#313244] dark:text-[#cdd6f4] dark:hover:border-[#89b4fa]/50 dark:hover:bg-[#313244] dark:hover:text-[#89b4fa]"
                         >
                             Cari
                         </button>
@@ -177,7 +177,7 @@ export default function Index({
 
                     <Link
                         href={route('admin.laporan-kehilangan.create')}
-                        className="inline-flex shrink-0 items-center justify-center gap-1.5 self-end rounded-lg bg-[#8839ef] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#7c3aed] focus:outline-none focus:ring-2 focus:ring-[#8839ef]/50 focus:ring-offset-2 focus:ring-offset-[#eff1f5] sm:self-auto dark:bg-[#cba6f7] dark:text-[#11111b] dark:hover:bg-[#b4befe] dark:focus:ring-[#cba6f7]/60 dark:focus:ring-offset-[#1e1e2e]"
+                        className="inline-flex shrink-0 items-center justify-center gap-1.5 self-end rounded-lg bg-[#1e66f5] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1d4ed8] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/50 focus:ring-offset-2 focus:ring-offset-[#eff1f5] sm:self-auto dark:bg-[#89b4fa] dark:text-[#11111b] dark:hover:bg-[#74c7ec] dark:focus:ring-[#89b4fa]/60 dark:focus:ring-offset-[#1e1e2e]"
                     >
                         <span
                             aria-hidden="true"

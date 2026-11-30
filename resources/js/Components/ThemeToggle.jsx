@@ -35,7 +35,7 @@ export default function ThemeToggle({ className = '' }) {
             onClick={toggleTheme}
             aria-label={isDark ? 'Ganti ke mode terang' : 'Ganti ke mode gelap'}
             title={isDark ? 'Mode Terang' : 'Mode Gelap'}
-            className={`inline-flex items-center justify-center rounded-lg border border-[#ccd0da] bg-white p-2 text-[#4c4f69] transition hover:bg-[#e6e9ef] hover:text-[#7c3aed] focus:outline-none focus:ring-2 focus:ring-[#8839ef]/40 dark:border-[#313244] dark:bg-[#181825] dark:text-[#cdd6f4] dark:hover:bg-[#313244] dark:hover:text-[#cba6f7] dark:focus:ring-[#cba6f7]/50 ${className}`}
+            className={`inline-flex items-center justify-center rounded-lg border border-[#ccd0da] bg-white p-2 text-[#4c4f69] transition hover:bg-[#e6e9ef] hover:text-[#1d4ed8] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/40 dark:border-[#313244] dark:bg-[#181825] dark:text-[#cdd6f4] dark:hover:bg-[#313244] dark:hover:text-[#89b4fa] dark:focus:ring-[#89b4fa]/50 ${className}`}
         >
             {isDark ? (
                 /* Ikon Matahari (klik untuk ke Light Mode) */
@@ -55,7 +55,7 @@ export default function ThemeToggle({ className = '' }) {
             ) : (
                 /* Ikon Bulan (klik untuk ke Dark Mode) */
                 <svg
-                    className="h-5 w-5 text-[#7c3aed]"
+                    className="h-5 w-5 text-[#1e66f5]"
                     fill="none"
                     viewBox="0 0 24 24"
                     strokeWidth={1.8}

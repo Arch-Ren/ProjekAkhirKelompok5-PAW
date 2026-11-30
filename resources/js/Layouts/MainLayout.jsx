@@ -8,7 +8,7 @@ export default function MainLayout({ title, children }) {
         <>
             {title && <Head title={title} />}
 
-            <div className="flex min-h-screen flex-col bg-[#eff1f5] text-[#1e1e2e] transition-colors duration-200 selection:bg-[#8839ef] selection:text-white dark:bg-[#1e1e2e] dark:text-[#cdd6f4] dark:selection:bg-[#cba6f7] dark:selection:text-[#11111b]">
+            <div className="flex min-h-screen flex-col bg-[#eff1f5] text-[#1e1e2e] transition-colors duration-200 selection:bg-[#1e66f5] selection:text-white dark:bg-[#1e1e2e] dark:text-[#cdd6f4] dark:selection:bg-[#89b4fa] dark:selection:text-[#11111b]">
                 {/* Navbar dari file tersendiri */}
                 <Navbar />
 

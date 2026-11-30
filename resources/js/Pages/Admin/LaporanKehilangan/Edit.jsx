@@ -38,7 +38,7 @@ export default function Edit({ laporan }) {
     };
 
     const inputClass =
-        'mt-1.5 block w-full rounded-lg border border-[#ccd0da] bg-[#f8fafc] px-3.5 py-2.5 text-sm text-[#1e1e2e] placeholder-[#8c8fa1] shadow-sm transition focus:border-[#8839ef] focus:outline-none focus:ring-2 focus:ring-[#8839ef]/30 [color-scheme:light] dark:border-[#45475a] dark:bg-[#1e1e2e] dark:text-[#cdd6f4] dark:placeholder-[#6c7086] dark:focus:border-[#cba6f7] dark:focus:ring-[#cba6f7]/40 dark:[color-scheme:dark]';
+        'mt-1.5 block w-full rounded-lg border border-[#ccd0da] bg-[#f8fafc] px-3.5 py-2.5 text-sm text-[#1e1e2e] placeholder-[#8c8fa1] shadow-sm transition focus:border-[#1e66f5] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/30 [color-scheme:light] dark:border-[#45475a] dark:bg-[#1e1e2e] dark:text-[#cdd6f4] dark:placeholder-[#6c7086] dark:focus:border-[#89b4fa] dark:focus:ring-[#89b4fa]/40 dark:[color-scheme:dark]';
 
     return (
         <MainLayout title="Ubah Laporan Kehilangan">
@@ -49,7 +49,7 @@ export default function Edit({ laporan }) {
                             'admin.laporan-kehilangan.show',
                             laporan.id_laporan,
                         )}
-                        className="inline-flex items-center gap-2 rounded-lg border border-[#ccd0da] bg-white px-3.5 py-2 text-sm font-medium text-[#1e1e2e] shadow-sm transition hover:border-[#8839ef]/50 hover:bg-[#ede9fe] hover:text-[#7c3aed] focus:outline-none focus:ring-2 focus:ring-[#8839ef]/40 dark:border-[#45475a] dark:bg-[#181825] dark:text-[#cdd6f4] dark:hover:border-[#cba6f7]/60 dark:hover:bg-[#313244] dark:hover:text-[#cba6f7] dark:focus:ring-[#cba6f7]/40"
+                        className="inline-flex items-center gap-2 rounded-lg border border-[#ccd0da] bg-white px-3.5 py-2 text-sm font-medium text-[#1e1e2e] shadow-sm transition hover:border-[#1e66f5]/50 hover:bg-[#dbeafe] hover:text-[#1d4ed8] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/40 dark:border-[#45475a] dark:bg-[#181825] dark:text-[#cdd6f4] dark:hover:border-[#89b4fa]/60 dark:hover:bg-[#313244] dark:hover:text-[#89b4fa] dark:focus:ring-[#89b4fa]/40"
                     >
                         <svg
                             className="h-4 w-4 shrink-0"
@@ -225,7 +225,7 @@ export default function Edit({ laporan }) {
                             <button
                                 type="submit"
                                 disabled={processing}
-                                className="rounded-lg bg-[#8839ef] px-5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#7c3aed] disabled:opacity-50 dark:bg-[#cba6f7] dark:text-[#11111b] dark:hover:bg-[#b4befe]"
+                                className="rounded-lg bg-[#1e66f5] px-5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1d4ed8] disabled:opacity-50 dark:bg-[#89b4fa] dark:text-[#11111b] dark:hover:bg-[#74c7ec]"
                             >
                                 {processing
                                     ? 'Menyimpan...'
