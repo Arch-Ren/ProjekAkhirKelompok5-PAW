@@ -1,11 +1,13 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreSerahTerimaRequest;
 use App\Models\Klaim;
 use App\Models\SerahTerima;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -15,12 +17,17 @@ class SerahTerimaController extends Controller
     /**
      * Tampilkan daftar serah terima, terbaru di atas.
      */
-    public function index(): Response
+    public function index(Request $request): Response
     {
         $serahTerima = DB::table('serah_terima')
             ->join('klaim', 'serah_terima.id_klaim', '=', 'klaim.id_klaim')
             ->join('barang_temuan', 'klaim.id_barang', '=', 'barang_temuan.id_barang')
             ->join('mahasiswa', 'serah_terima.nim_pengambil', '=', 'mahasiswa.nim')
+            ->when($request->q, fn ($query, $q) => $query->where(fn ($sub) => $sub
+                ->where('klaim.kode_klaim', 'like', "%{$q}%")
+                ->orWhere('barang_temuan.deskripsi_singkat', 'like', "%{$q}%")
+                ->orWhere('mahasiswa.nama', 'like', "%{$q}%")
+                ->orWhere('serah_terima.nim_pengambil', 'like', "%{$q}%")))
             ->select(
                 'serah_terima.id_serah_terima',
                 'serah_terima.nim_pengambil',
@@ -33,11 +40,13 @@ class SerahTerimaController extends Controller
                 'mahasiswa.nama as nama_pengambil',
             )
             ->orderByDesc('serah_terima.waktu_serah_terima')
+            ->orderByDesc('serah_terima.id_serah_terima')
             ->paginate(15)
             ->withQueryString();
 
-        return Inertia::render('SerahTerima/Index', [
+        return Inertia::render('Admin/SerahTerima/Index', [
             'serahTerima' => $serahTerima,
+            'filters'     => $request->only('q'),
         ]);
     }
 
@@ -64,9 +73,9 @@ class SerahTerimaController extends Controller
             ->orderByDesc('klaim.id_klaim')
             ->get();
 
-        return Inertia::render('SerahTerima/Create', [
-            'klaimDisetujui'  => $klaimDisetujui,
-            'metodeOptions'   => SerahTerima::METODE_OPTIONS,
+        return Inertia::render('Admin/SerahTerima/Create', [
+            'klaimDisetujui' => $klaimDisetujui,
+            'metodeOptions'  => SerahTerima::METODE_OPTIONS,
         ]);
     }
 
@@ -102,7 +111,7 @@ class SerahTerimaController extends Controller
             return $serahTerima;
         });
 
-        return redirect()->route('serah-terima.show', $serahTerima->id_serah_terima)
+        return redirect()->route('admin.serah-terima.show', $serahTerima->id_serah_terima)
             ->with('success', 'Serah terima berhasil dicatat.');
     }
 
@@ -133,7 +142,9 @@ class SerahTerimaController extends Controller
             )
             ->first();
 
-        return Inertia::render('SerahTerima/Show', [
+        abort_if(! $data, 404);
+
+        return Inertia::render('Admin/SerahTerima/Show', [
             'serahTerima' => $data,
         ]);
     }
