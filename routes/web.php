@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Controllers\Admin\KlaimController as AdminKlaimController;
 use App\Http\Controllers\Admin\LaporanKehilanganController as AdminLaporanKehilanganController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\SerahTerimaController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -21,9 +23,7 @@ Route::get('/dashboard', function () {
 
 Route::middleware('auth')->group(function () {
     Route::prefix('admin')->name('admin.')->group(function () {
-        Route::get('/klaim', function () {
-            return Inertia::render('Admin/Klaim/Index');
-        })->name('klaim.index');
+        Route::get('/klaim', [AdminKlaimController::class, 'index'])->name('klaim.index');
 
         Route::resource('laporan-kehilangan', AdminLaporanKehilanganController::class);
 
@@ -31,6 +31,8 @@ Route::middleware('auth')->group(function () {
             return Inertia::render('Admin/BarangTemuan/Index');
         })->name('barang-temuan.index');
     });
+
+    Route::resource('serah-terima', SerahTerimaController::class)->only(['index', 'create', 'store', 'show']);
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
