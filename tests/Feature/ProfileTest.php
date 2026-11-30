@@ -2,7 +2,7 @@
 
 namespace Tests\Feature;
 
-use App\Models\User;
+use App\Models\AkunAdmin;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -10,90 +10,74 @@ class ProfileTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_profile_page_is_displayed(): void
+    public function test_halaman_profil_tampil(): void
     {
-        $user = User::factory()->create();
-
-        $response = $this
-            ->actingAs($user)
-            ->get('/profile');
-
-        $response->assertOk();
+        $this->actingAs(AkunAdmin::factory()->create())
+            ->get('/profile')
+            ->assertOk();
     }
 
-    public function test_profile_information_can_be_updated(): void
+    public function test_data_diri_bisa_diubah(): void
     {
-        $user = User::factory()->create();
+        $admin = AkunAdmin::factory()->create();
 
-        $response = $this
-            ->actingAs($user)
-            ->patch('/profile', [
-                'name' => 'Test User',
-                'email' => 'test@example.com',
-            ]);
-
-        $response
+        $this->actingAs($admin)
+            ->patch('/profile', ['nama_admin' => 'Satpam Baru', 'username' => 'satpam_baru'])
             ->assertSessionHasNoErrors()
             ->assertRedirect('/profile');
 
-        $user->refresh();
-
-        $this->assertSame('Test User', $user->name);
-        $this->assertSame('test@example.com', $user->email);
-        $this->assertNull($user->email_verified_at);
+        $admin->refresh();
+        $this->assertSame('Satpam Baru', $admin->nama_admin);
+        $this->assertSame('satpam_baru', $admin->username);
     }
 
-    public function test_email_verification_status_is_unchanged_when_the_email_address_is_unchanged(): void
+    public function test_username_sendiri_boleh_dipakai_lagi(): void
     {
-        $user = User::factory()->create();
+        // username eksplisit: factory kadang membuat username bertitik yang ditolak aturan alpha_dash
+        $admin = AkunAdmin::factory()->create(['username' => 'satpam_lama']);
 
-        $response = $this
-            ->actingAs($user)
-            ->patch('/profile', [
-                'name' => 'Test User',
-                'email' => $user->email,
-            ]);
+        $this->actingAs($admin)
+            ->patch('/profile', ['nama_admin' => 'Nama Lain', 'username' => $admin->username])
+            ->assertSessionHasNoErrors();
+    }
 
-        $response
-            ->assertSessionHasNoErrors()
+    public function test_username_milik_admin_lain_ditolak(): void
+    {
+        $lain = AkunAdmin::factory()->create();
+        $admin = AkunAdmin::factory()->create();
+
+        $this->actingAs($admin)
+            ->from('/profile')
+            ->patch('/profile', ['nama_admin' => 'Nama', 'username' => $lain->username])
+            ->assertSessionHasErrors('username')
             ->assertRedirect('/profile');
 
-        $this->assertNotNull($user->refresh()->email_verified_at);
+        $this->assertNotSame($lain->username, $admin->fresh()->username);
     }
 
-    public function test_user_can_delete_their_account(): void
+    public function test_admin_bisa_menghapus_akunnya(): void
     {
-        $user = User::factory()->create();
+        $admin = AkunAdmin::factory()->create();
 
-        $response = $this
-            ->actingAs($user)
-            ->delete('/profile', [
-                'password' => 'password',
-            ]);
-
-        $response
+        $this->actingAs($admin)
+            ->delete('/profile', ['password' => 'password'])
             ->assertSessionHasNoErrors()
             ->assertRedirect('/');
 
         $this->assertGuest();
-        $this->assertNull($user->fresh());
+        $this->assertNull($admin->fresh());
     }
 
-    public function test_correct_password_must_be_provided_to_delete_account(): void
+    public function test_hapus_akun_butuh_kata_sandi_benar(): void
     {
-        $user = User::factory()->create();
+        $admin = AkunAdmin::factory()->create();
 
-        $response = $this
-            ->actingAs($user)
+        $this->actingAs($admin)
             ->from('/profile')
-            ->delete('/profile', [
-                'password' => 'wrong-password',
-            ]);
-
-        $response
+            ->delete('/profile', ['password' => 'salah'])
             ->assertSessionHasErrors('password')
             ->assertRedirect('/profile');
 
-        $this->assertNotNull($user->fresh());
+        $this->assertNotNull($admin->fresh());
     }
 }
