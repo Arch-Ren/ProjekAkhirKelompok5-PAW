@@ -48,7 +48,7 @@ export default function Show({ serahTerima }) {
 
     return (
         <MainLayout title={`Bukti Serah Terima — ${serahTerima?.kode_klaim ?? nomorBukti}`}>
-            <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-4 py-6 sm:px-6 sm:py-8 print:max-w-none print:p-0">
+            <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-6 px-4 py-6 sm:px-6 sm:py-8 lg:px-8 print:max-w-none print:p-0">
                 {/* Header & Tombol Aksi (disembunyikan saat cetak) */}
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between print:hidden">
                     <div>

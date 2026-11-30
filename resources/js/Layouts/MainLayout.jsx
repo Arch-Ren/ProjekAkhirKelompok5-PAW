@@ -8,13 +8,13 @@ export default function MainLayout({ title, children }) {
         <>
             {title && <Head title={title} />}
 
-            <div className="flex min-h-screen flex-col bg-[#1e1e2e] text-[#cdd6f4] selection:bg-[#cba6f7] selection:text-[#11111b] print:bg-white print:text-gray-900">
+            <div className="flex min-h-screen min-w-[320px] flex-col bg-[#1e1e2e] text-[#cdd6f4] selection:bg-[#cba6f7] selection:text-[#11111b] print:min-w-0 print:bg-white print:text-gray-900">
                 {/* Navbar dari file tersendiri */}
                 <Navbar />
 
                 {/* Flash message sukses (konvensi session('success')) */}
                 {flash?.success && (
-                    <div className="mx-auto mt-4 w-full max-w-7xl px-4 sm:px-6 lg:px-8 print:hidden">
+                    <div className="mx-auto mt-4 w-full max-w-[1600px] px-4 sm:px-6 lg:px-8 xl:px-6 2xl:px-8 print:hidden">
                         <div className="rounded-xl border border-[#a6e3a1]/30 bg-[#a6e3a1]/10 px-4 py-3 text-sm text-[#a6e3a1]">
                             {flash.success}
                         </div>
