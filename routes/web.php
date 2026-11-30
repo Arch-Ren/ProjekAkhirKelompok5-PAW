@@ -24,6 +24,7 @@ Route::get('/dashboard', function () {
 Route::middleware('auth')->group(function () {
     Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/klaim', [AdminKlaimController::class, 'index'])->name('klaim.index');
+        Route::get('/klaim/{klaim}', [AdminKlaimController::class, 'show'])->name('klaim.show');
 
         Route::resource('laporan-kehilangan', AdminLaporanKehilanganController::class);
 

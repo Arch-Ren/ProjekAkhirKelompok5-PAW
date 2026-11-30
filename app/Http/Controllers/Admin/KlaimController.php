@@ -77,4 +77,62 @@ class KlaimController extends Controller
 
         return Inertia::render('Admin/Klaim/Index', $payload);
     }
+
+    /**
+     * Menampilkan detail satu klaim berdampingan dengan detail barang temuan
+     * (termasuk ciri_khusus dan data penemu yang bersifat privat) untuk verifikasi admin.
+     */
+    public function show(Request $request, Klaim $klaim): JsonResponse|InertiaResponse
+    {
+        $klaim->load('serahTerima:id_serah_terima,id_klaim,nim_pengambil,metode_validasi,waktu_serah_terima,created_at');
+
+        $barangTemuan = DB::table('barang_temuan')
+            ->leftJoin('penemu', 'barang_temuan.id_penemu', '=', 'penemu.id_penemu')
+            ->where('barang_temuan.id_barang', $klaim->id_barang)
+            ->select(
+                'barang_temuan.id_barang',
+                'barang_temuan.id_penemu',
+                'barang_temuan.foto_barang',
+                'barang_temuan.deskripsi_singkat',
+                'barang_temuan.ciri_khusus',
+                'barang_temuan.lokasi_ditemukan',
+                'barang_temuan.waktu_ditemukan',
+                'barang_temuan.status_barang',
+                'barang_temuan.tindak_lanjut',
+                'barang_temuan.tanggal_tindak_lanjut',
+                'penemu.nama_penemu',
+                'penemu.status_penemu',
+                'penemu.nim as nim_penemu',
+            )
+            ->first();
+
+        $mahasiswa = DB::table('mahasiswa')
+            ->where('nim', $klaim->nim_pengklaim)
+            ->select('nim', 'nama', 'email', 'prodi')
+            ->first();
+
+        $klaim->setAttribute('barang_temuan', $barangTemuan);
+        $klaim->setAttribute('mahasiswa', $mahasiswa);
+
+        $klaimLainQuery = Klaim::query()
+            ->where('id_barang', $klaim->id_barang)
+            ->where('id_klaim', '!=', $klaim->id_klaim);
+
+        $payload = [
+            'klaim' => $klaim,
+            'statusKlaim' => Klaim::statusOptions(),
+            'ringkasanBarang' => [
+                'jumlah_klaim_lain' => (clone $klaimLainQuery)->count(),
+                'sudah_ada_disetujui' => (clone $klaimLainQuery)
+                    ->where('status_klaim', Klaim::STATUS_DISETUJUI)
+                    ->exists(),
+            ],
+        ];
+
+        if ($request->wantsJson() && ! $request->header('X-Inertia')) {
+            return response()->json($payload);
+        }
+
+        return Inertia::render('Admin/Klaim/Show', $payload);
+    }
 }
