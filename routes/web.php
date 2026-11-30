@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\KlaimController as AdminKlaimController;
+use App\Http\Controllers\Admin\LaporanKehilanganController as AdminLaporanKehilanganController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SerahTerimaController;
 use Illuminate\Foundation\Application;
@@ -21,7 +22,15 @@ Route::get('/dashboard', function () {
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
-    Route::get('/admin/klaim', [AdminKlaimController::class, 'index'])->name('admin.klaim.index');
+    Route::prefix('admin')->name('admin.')->group(function () {
+        Route::get('/klaim', [AdminKlaimController::class, 'index'])->name('klaim.index');
+
+        Route::resource('laporan-kehilangan', AdminLaporanKehilanganController::class);
+
+        Route::get('/barang-temuan', function () {
+            return Inertia::render('Admin/BarangTemuan/Index');
+        })->name('barang-temuan.index');
+    });
 
     Route::resource('serah-terima', SerahTerimaController::class)->only(['index', 'create', 'store', 'show']);
 
