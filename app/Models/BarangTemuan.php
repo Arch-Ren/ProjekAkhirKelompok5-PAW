@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class BarangTemuan extends Model
 {
@@ -43,6 +44,11 @@ class BarangTemuan extends Model
     public function penemu(): BelongsTo
     {
         return $this->belongsTo(Penemu::class, 'id_penemu', 'id_penemu');
+    }
+
+    public function klaim(): HasMany
+    {
+        return $this->hasMany(Klaim::class, 'id_barang', 'id_barang');
     }
 
     protected function fotoUrl(): Attribute

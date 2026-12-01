@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use App\Models\BarangTemuan;
 use App\Models\Penemu;
+use App\Services\ImageUploadService;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -22,7 +23,7 @@ class BarangTemuanRequest extends FormRequest
         $isCreate = $this->isMethod('post');
 
         return [
-            'foto_barang' => [$isCreate ? 'required' : 'nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'foto_barang' => ImageUploadService::validationRules(required: $isCreate),
             'deskripsi_singkat' => ['required', 'string', 'max:500'],
             'ciri_khusus' => ['nullable', 'string', 'max:1000'],
             'lokasi_ditemukan' => ['required', 'string', 'max:150'],
@@ -71,7 +72,7 @@ class BarangTemuanRequest extends FormRequest
             'max.string' => ':attribute maksimal :max karakter.',
             'max.file' => ':attribute maksimal :max KB.',
             'image' => ':attribute harus berupa gambar.',
-            'mimes' => ':attribute harus berformat jpg, jpeg, png, atau webp.',
+            'mimes' => ':attribute harus berformat jpg, jpeg, png, webp, gif, atau bmp.',
             'in' => ':attribute yang dipilih tidak valid.',
             'date' => ':attribute bukan tanggal yang valid.',
             'nim.exists' => 'NIM tidak terdaftar pada data mahasiswa.',
