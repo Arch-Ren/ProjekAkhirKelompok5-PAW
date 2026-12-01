@@ -125,13 +125,19 @@ export default function Navbar() {
                                 ))}
                             </div>
                         ) : (
-                            /* Belum login: Dashboard selalu menempel di kiri (tanpa hamburger) */
+                            /* Belum login: Dashboard & Cek Klaim selalu menempel di kiri (tanpa hamburger) */
                             <div className="flex items-center gap-1">
                                 <Link
                                     href="/"
                                     className={navButtonClass(isDashboard)}
                                 >
                                     Dashboard
+                                </Link>
+                                <Link
+                                    href={route('klaim.cek')}
+                                    className={navButtonClass(isKlaim)}
+                                >
+                                    Cek Klaim
                                 </Link>
                             </div>
                         )}

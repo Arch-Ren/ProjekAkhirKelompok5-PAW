@@ -12,11 +12,19 @@ export default function MainLayout({ title, children }) {
                 {/* Navbar dari file tersendiri */}
                 <Navbar />
 
-                {/* Flash message sukses (konvensi session('success')) */}
+                {/* Flash message sukses & error */}
                 {flash?.success && (
                     <div className="mx-auto mt-4 w-full max-w-[1600px] px-4 sm:px-6 lg:px-8 xl:px-6 2xl:px-8 print:hidden">
                         <div className="rounded-xl border border-[#a6e3a1]/30 bg-[#a6e3a1]/10 px-4 py-3 text-sm text-[#a6e3a1]">
                             {flash.success}
+                        </div>
+                    </div>
+                )}
+
+                {flash?.error && (
+                    <div className="mx-auto mt-4 w-full max-w-[1600px] px-4 sm:px-6 lg:px-8 xl:px-6 2xl:px-8 print:hidden">
+                        <div className="rounded-xl border border-[#f38ba8]/30 bg-[#f38ba8]/10 px-4 py-3 text-sm text-[#f38ba8]">
+                            {flash.error}
                         </div>
                     </div>
                 )}

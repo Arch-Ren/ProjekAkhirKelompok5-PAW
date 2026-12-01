@@ -1,15 +1,9 @@
-import { Fragment, useState } from 'react';
 import { Link, router } from '@inertiajs/react';
 import {
-    Dialog,
-    DialogPanel,
-    DialogTitle,
     Listbox,
     ListboxButton,
     ListboxOption,
     ListboxOptions,
-    Transition,
-    TransitionChild,
 } from '@headlessui/react';
 import MainLayout from '@/Layouts/MainLayout';
 
@@ -59,8 +53,6 @@ export default function Index({
     filters = { status: null },
     statusKlaim = {},
 }) {
-    const [showCreateModal, setShowCreateModal] = useState(false);
-
     const items = Array.isArray(klaim) ? klaim : (klaim?.data ?? []);
     const links = Array.isArray(klaim?.links) ? klaim.links : [];
     const total = klaim?.total ?? items.length;
@@ -227,20 +219,13 @@ export default function Index({
                         })}
                     </div>
 
-                    {/* Tombol + Baru sejajar dengan filter & menempel di kanan */}
-                    <button
-                        type="button"
-                        onClick={() => setShowCreateModal(true)}
-                        className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[#cba6f7] px-3.5 py-2 text-sm font-semibold text-[#11111b] shadow-sm transition hover:bg-[#b4befe] focus:outline-none focus:ring-2 focus:ring-[#cba6f7]/60 focus:ring-offset-2 focus:ring-offset-[#1e1e2e] sm:px-4"
+                    {/* Tautan cepat ke halaman cek klaim publik */}
+                    <Link
+                        href={route('klaim.cek')}
+                        className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-[#45475a] bg-[#313244] px-3.5 py-2 text-xs font-medium text-[#cdd6f4] shadow-sm transition hover:border-[#cba6f7]/60 hover:text-[#cba6f7] sm:px-4 sm:text-sm"
                     >
-                        <span
-                            aria-hidden="true"
-                            className="text-base leading-none"
-                        >
-                            +
-                        </span>
-                        <span>Baru</span>
-                    </button>
+                        <span>Cek Kode Klaim</span>
+                    </Link>
                 </div>
 
                 {/* Tabel Data Klaim */}
@@ -495,89 +480,6 @@ export default function Index({
                     )}
                 </div>
             </div>
-
-            {/* Modal Placeholder Gelap untuk Tombol + Baru */}
-            <Transition show={showCreateModal} as={Fragment}>
-                <Dialog
-                    as="div"
-                    className="relative z-50"
-                    onClose={() => setShowCreateModal(false)}
-                >
-                    <TransitionChild
-                        as={Fragment}
-                        enter="ease-out duration-200"
-                        enterFrom="opacity-0"
-                        enterTo="opacity-100"
-                        leave="ease-in duration-150"
-                        leaveFrom="opacity-100"
-                        leaveTo="opacity-0"
-                    >
-                        <div className="fixed inset-0 bg-[#11111b]/75 backdrop-blur-sm" />
-                    </TransitionChild>
-
-                    <div className="fixed inset-0 overflow-y-auto p-4">
-                        <div className="flex min-h-full items-center justify-center">
-                            <TransitionChild
-                                as={Fragment}
-                                enter="ease-out duration-200"
-                                enterFrom="opacity-0 translate-y-3 scale-95"
-                                enterTo="opacity-100 translate-y-0 scale-100"
-                                leave="ease-in duration-150"
-                                leaveFrom="opacity-100 translate-y-0 scale-100"
-                                leaveTo="opacity-0 translate-y-3 scale-95"
-                            >
-                                <DialogPanel className="w-full max-w-lg rounded-2xl border border-[#313244] bg-[#181825] p-6 text-[#cdd6f4] shadow-2xl shadow-[#11111b]/70">
-                                    <div className="flex items-start justify-between gap-4">
-                                        <div>
-                                            <DialogTitle className="text-lg font-semibold text-[#cdd6f4]">
-                                                Tambah Klaim Baru
-                                            </DialogTitle>
-                                            <p className="mt-1 text-xs text-[#a6adc8]">
-                                                Modal pengisian data klaim barang temuan.
-                                            </p>
-                                        </div>
-
-                                        <button
-                                            type="button"
-                                            onClick={() => setShowCreateModal(false)}
-                                            className="rounded-lg p-1.5 text-[#a6adc8] transition hover:bg-[#313244] hover:text-[#cdd6f4]"
-                                            aria-label="Tutup modal"
-                                        >
-                                            <svg
-                                                className="h-5 w-5"
-                                                viewBox="0 0 20 20"
-                                                fill="currentColor"
-                                            >
-                                                <path d="M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z" />
-                                            </svg>
-                                        </button>
-                                    </div>
-
-                                    <div className="mt-5 rounded-xl border border-dashed border-[#45475a] bg-[#1e1e2e]/70 px-5 py-8 text-center">
-                                        <p className="text-sm font-medium text-[#cdd6f4]">
-                                            Form pengisian klaim akan ditempatkan di sini.
-                                        </p>
-                                        <p className="mt-1.5 text-xs leading-relaxed text-[#a6adc8]">
-                                            Menunggu kesiapan modul relasi barang temuan dan data mahasiswa
-                                            sebelum field input pengajuan klaim diaktifkan.
-                                        </p>
-                                    </div>
-
-                                    <div className="mt-6 flex justify-end">
-                                        <button
-                                            type="button"
-                                            onClick={() => setShowCreateModal(false)}
-                                            className="rounded-lg border border-[#45475a] px-4 py-2 text-sm font-medium text-[#cdd6f4] transition hover:bg-[#313244]"
-                                        >
-                                            Tutup
-                                        </button>
-                                    </div>
-                                </DialogPanel>
-                            </TransitionChild>
-                        </div>
-                    </div>
-                </Dialog>
-            </Transition>
         </MainLayout>
     );
 }

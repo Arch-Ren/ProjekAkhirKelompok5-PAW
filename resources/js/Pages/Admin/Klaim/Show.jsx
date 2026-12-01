@@ -1,5 +1,14 @@
-import { useState } from 'react';
-import { Link } from '@inertiajs/react';
+import { Fragment, useState } from 'react';
+import { Link, router, useForm } from '@inertiajs/react';
+import {
+    Dialog,
+    DialogPanel,
+    DialogTitle,
+    Transition,
+    TransitionChild,
+} from '@headlessui/react';
+import InputError from '@/Components/InputError';
+import InputLabel from '@/Components/InputLabel';
 import MainLayout from '@/Layouts/MainLayout';
 
 function formatTanggal(value) {
@@ -127,11 +136,36 @@ function FotoPreview({ path, alt, emptyLabel }) {
 export default function Show({
     klaim,
     statusKlaim = {},
-    ringkasanBarang = { jumlah_klaim_lain: 0, sudah_ada_disetujui: false },
+    ringkasanBarang = {
+        jumlah_klaim_lain: 0,
+        jumlah_klaim_diajukan_lain: 0,
+        sudah_ada_disetujui: false,
+    },
 }) {
+    const [showApproveModal, setShowApproveModal] = useState(false);
+    const [approving, setApproving] = useState(false);
+    const [showRejectModal, setShowRejectModal] = useState(false);
+
+    const {
+        data: rejectData,
+        setData: setRejectData,
+        patch: patchReject,
+        processing: rejecting,
+        errors: rejectErrors,
+        reset: resetReject,
+        clearErrors: clearRejectErrors,
+    } = useForm({
+        alasan_penolakan: '',
+    });
+
     const barang = klaim?.barang_temuan ?? null;
+    const penemu = barang?.penemu ?? null;
     const mahasiswa = klaim?.mahasiswa ?? null;
     const serahTerima = klaim?.serah_terima ?? null;
+
+    const namaPenemu = penemu?.nama_penemu ?? barang?.nama_penemu ?? '-';
+    const statusPenemu = penemu?.status_penemu ?? barang?.status_penemu ?? '-';
+    const nimPenemu = penemu?.nim ?? barang?.nim_penemu ?? null;
 
     const statusBadgeMap = {
         [statusKlaim.DIAJUKAN]:
@@ -148,8 +182,42 @@ export default function Show({
         statusBadgeMap[klaim?.status_klaim] ??
         'border-[#45475a] bg-[#313244] text-[#cdd6f4]';
 
+    const isDiajukan = klaim?.status_klaim === statusKlaim.DIAJUKAN;
     const siapSerahTerima =
         klaim?.status_klaim === statusKlaim.DISETUJUI && !serahTerima;
+
+    const handleApprove = () => {
+        setApproving(true);
+        router.patch(
+            route('admin.klaim.setujui', klaim.id_klaim),
+            {},
+            {
+                preserveScroll: true,
+                onFinish: () => {
+                    setApproving(false);
+                    setShowApproveModal(false);
+                },
+            },
+        );
+    };
+
+    const closeRejectModal = () => {
+        if (!rejecting) {
+            setShowRejectModal(false);
+            clearRejectErrors();
+        }
+    };
+
+    const handleRejectSubmit = (e) => {
+        e.preventDefault();
+        patchReject(route('admin.klaim.tolak', klaim.id_klaim), {
+            preserveScroll: true,
+            onSuccess: () => {
+                resetReject();
+                setShowRejectModal(false);
+            },
+        });
+    };
 
     return (
         <MainLayout title={`Detail Klaim — ${klaim?.kode_klaim ?? ''}`}>
@@ -200,6 +268,28 @@ export default function Show({
 
                     {/* Tombol Aksi Kontekstual */}
                     <div className="flex flex-wrap items-center gap-2">
+                        {isDiajukan && (
+                            <>
+                                <button
+                                    type="button"
+                                    onClick={() => setShowRejectModal(true)}
+                                    className="inline-flex items-center gap-2 rounded-lg border border-[#f38ba8]/50 bg-[#f38ba8]/15 px-4 py-2 text-sm font-semibold text-[#f38ba8] transition hover:border-[#f38ba8] hover:bg-[#f38ba8]/25"
+                                >
+                                    Tolak Klaim
+                                </button>
+                                <button
+                                    type="button"
+                                    disabled={
+                                        ringkasanBarang?.sudah_ada_disetujui
+                                    }
+                                    onClick={() => setShowApproveModal(true)}
+                                    className="inline-flex items-center gap-2 rounded-lg bg-[#a6e3a1] px-4 py-2 text-sm font-semibold text-[#11111b] shadow-sm transition hover:bg-[#94e2d5] disabled:cursor-not-allowed disabled:opacity-45"
+                                >
+                                    Setujui Klaim
+                                </button>
+                            </>
+                        )}
+
                         {siapSerahTerima && (
                             <Link
                                 href={route('admin.serah-terima.create', {
@@ -226,16 +316,17 @@ export default function Show({
                 </div>
 
                 {/* Peringatan jika ada klaim lain yang sudah disetujui untuk barang yang sama */}
-                {klaim?.status_klaim === statusKlaim.DIAJUKAN &&
-                    ringkasanBarang?.sudah_ada_disetujui && (
-                        <div className="rounded-xl border border-[#f9e2af]/30 bg-[#f9e2af]/10 px-4 py-3 text-sm text-[#f9e2af]">
-                            Barang temuan ini sudah memiliki klaim lain yang
-                            berstatus{' '}
-                            <span className="font-semibold">Disetujui</span>.
-                            Sesuai aturan bisnis, satu barang hanya boleh
-                            memiliki satu klaim disetujui.
-                        </div>
-                    )}
+                {isDiajukan && ringkasanBarang?.sudah_ada_disetujui && (
+                    <div className="rounded-xl border border-[#f9e2af]/30 bg-[#f9e2af]/10 px-4 py-3 text-sm text-[#f9e2af]">
+                        Barang temuan ini sudah memiliki klaim lain yang
+                        berstatus{' '}
+                        <span className="font-semibold">
+                            Disetujui / Dikembalikan
+                        </span>
+                        . Sesuai aturan bisnis, satu barang hanya boleh
+                        memiliki satu klaim disetujui.
+                    </div>
+                )}
 
                 {/* Perbandingan Berdampingan: Detail Klaim (Kiri) vs Detail Barang Privat (Kanan) */}
                 <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
@@ -343,9 +434,22 @@ export default function Show({
                                     klaim di sebelah kiri.
                                 </p>
                             </div>
-                            <span className="rounded-full border border-[#cba6f7]/30 bg-[#cba6f7]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#cba6f7]">
-                                Privat Admin
-                            </span>
+                            <div className="flex items-center gap-2">
+                                {barang?.id_barang && (
+                                    <Link
+                                        href={route(
+                                            'admin.barang-temuan.show',
+                                            barang.id_barang,
+                                        )}
+                                        className="rounded-md border border-[#45475a] bg-[#313244]/70 px-2.5 py-1 text-[11px] font-medium text-[#89b4fa] transition hover:border-[#89b4fa]/60 hover:text-[#b4befe]"
+                                    >
+                                        Detail Barang →
+                                    </Link>
+                                )}
+                                <span className="rounded-full border border-[#cba6f7]/30 bg-[#cba6f7]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#cba6f7]">
+                                    Privat Admin
+                                </span>
+                            </div>
                         </div>
 
                         {/* Ciri Khusus Privat (disorot di atas agar mudah dibandingkan) */}
@@ -436,7 +540,7 @@ export default function Show({
                                         Nama Penemu
                                     </dt>
                                     <dd className="mt-0.5 font-medium text-[#cdd6f4]">
-                                        {barang?.nama_penemu || '-'}
+                                        {namaPenemu}
                                     </dd>
                                 </div>
                                 <div>
@@ -444,10 +548,8 @@ export default function Show({
                                         Status Penemu
                                     </dt>
                                     <dd className="mt-0.5 text-[#cdd6f4]">
-                                        {barang?.status_penemu || '-'}
-                                        {barang?.nim_penemu
-                                            ? ` (${barang.nim_penemu})`
-                                            : ''}
+                                        {statusPenemu}
+                                        {nimPenemu ? ` (${nimPenemu})` : ''}
                                     </dd>
                                 </div>
                             </dl>
@@ -486,23 +588,207 @@ export default function Show({
                         </Link>
                     </section>
                 )}
-
-                {/* Info tahapan verifikasi saat status masih Diajukan */}
-                {klaim?.status_klaim === statusKlaim.DIAJUKAN && (
-                    <div className="rounded-xl border border-dashed border-[#45475a] bg-[#181825]/60 px-4 py-3 text-xs text-[#a6adc8]">
-                        Tombol verifikasi{' '}
-                        <span className="font-medium text-[#a6e3a1]">
-                            Setujui
-                        </span>{' '}
-                        dan{' '}
-                        <span className="font-medium text-[#f38ba8]">
-                            Tolak
-                        </span>{' '}
-                        akan ditambahkan di halaman ini pada tahap update
-                        verifikasi klaim.
-                    </div>
-                )}
             </div>
+
+            {/* Modal Konfirmasi Setujui Klaim */}
+            <Transition show={showApproveModal} as={Fragment}>
+                <Dialog
+                    as="div"
+                    className="relative z-50"
+                    onClose={() => !approving && setShowApproveModal(false)}
+                >
+                    <TransitionChild
+                        as={Fragment}
+                        enter="ease-out duration-200"
+                        enterFrom="opacity-0"
+                        enterTo="opacity-100"
+                        leave="ease-in duration-150"
+                        leaveFrom="opacity-100"
+                        leaveTo="opacity-0"
+                    >
+                        <div className="fixed inset-0 bg-[#11111b]/75 backdrop-blur-sm" />
+                    </TransitionChild>
+
+                    <div className="fixed inset-0 overflow-y-auto p-4">
+                        <div className="flex min-h-full items-center justify-center">
+                            <TransitionChild
+                                as={Fragment}
+                                enter="ease-out duration-200"
+                                enterFrom="opacity-0 translate-y-3 scale-95"
+                                enterTo="opacity-100 translate-y-0 scale-100"
+                                leave="ease-in duration-150"
+                                leaveFrom="opacity-100 translate-y-0 scale-100"
+                                leaveTo="opacity-0 translate-y-3 scale-95"
+                            >
+                                <DialogPanel className="w-full max-w-md rounded-2xl border border-[#313244] bg-[#181825] p-6 text-[#cdd6f4] shadow-2xl shadow-[#11111b]/70">
+                                    <DialogTitle className="text-lg font-semibold text-[#cdd6f4]">
+                                        Setujui Klaim {klaim?.kode_klaim}?
+                                    </DialogTitle>
+
+                                    <p className="mt-2 text-sm text-[#a6adc8]">
+                                        Status klaim milik{' '}
+                                        <span className="font-semibold text-[#cdd6f4]">
+                                            {mahasiswa?.nama ||
+                                                klaim?.nim_pengklaim}
+                                        </span>{' '}
+                                        akan diubah menjadi{' '}
+                                        <span className="font-semibold text-[#a6e3a1]">
+                                            Disetujui
+                                        </span>{' '}
+                                        dan email notifikasi akan dikirim ke{' '}
+                                        <span className="font-mono text-xs text-[#cdd6f4]">
+                                            {mahasiswa?.email || '-'}
+                                        </span>
+                                        .
+                                    </p>
+
+                                    {(ringkasanBarang?.jumlah_klaim_diajukan_lain ??
+                                        0) > 0 && (
+                                        <div className="mt-3 rounded-xl border border-[#f9e2af]/30 bg-[#f9e2af]/10 p-3 text-xs text-[#f9e2af]">
+                                            Terdapat{' '}
+                                            <span className="font-semibold">
+                                                {
+                                                    ringkasanBarang.jumlah_klaim_diajukan_lain
+                                                }{' '}
+                                                klaim Diajukan lain
+                                            </span>{' '}
+                                            untuk barang yang sama yang akan
+                                            ditolak otomatis beserta email
+                                            pemberitahuan.
+                                        </div>
+                                    )}
+
+                                    <div className="mt-6 flex items-center justify-end gap-3">
+                                        <button
+                                            type="button"
+                                            onClick={() =>
+                                                setShowApproveModal(false)
+                                            }
+                                            disabled={approving}
+                                            className="rounded-lg border border-[#45475a] px-4 py-2 text-sm font-medium text-[#cdd6f4] transition hover:bg-[#313244] disabled:opacity-50"
+                                        >
+                                            Batal
+                                        </button>
+                                        <button
+                                            type="button"
+                                            onClick={handleApprove}
+                                            disabled={approving}
+                                            className="rounded-lg bg-[#a6e3a1] px-4 py-2 text-sm font-semibold text-[#11111b] transition hover:bg-[#94e2d5] disabled:opacity-50"
+                                        >
+                                            {approving
+                                                ? 'Memproses...'
+                                                : 'Ya, Setujui'}
+                                        </button>
+                                    </div>
+                                </DialogPanel>
+                            </TransitionChild>
+                        </div>
+                    </div>
+                </Dialog>
+            </Transition>
+
+            {/* Modal Tolak Klaim dengan Input Alasan Penolakan */}
+            <Transition show={showRejectModal} as={Fragment}>
+                <Dialog
+                    as="div"
+                    className="relative z-50"
+                    onClose={closeRejectModal}
+                >
+                    <TransitionChild
+                        as={Fragment}
+                        enter="ease-out duration-200"
+                        enterFrom="opacity-0"
+                        enterTo="opacity-100"
+                        leave="ease-in duration-150"
+                        leaveFrom="opacity-100"
+                        leaveTo="opacity-0"
+                    >
+                        <div className="fixed inset-0 bg-[#11111b]/75 backdrop-blur-sm" />
+                    </TransitionChild>
+
+                    <div className="fixed inset-0 overflow-y-auto p-4">
+                        <div className="flex min-h-full items-center justify-center">
+                            <TransitionChild
+                                as={Fragment}
+                                enter="ease-out duration-200"
+                                enterFrom="opacity-0 translate-y-3 scale-95"
+                                enterTo="opacity-100 translate-y-0 scale-100"
+                                leave="ease-in duration-150"
+                                leaveFrom="opacity-100 translate-y-0 scale-100"
+                                leaveTo="opacity-0 translate-y-3 scale-95"
+                            >
+                                <DialogPanel className="w-full max-w-md rounded-2xl border border-[#313244] bg-[#181825] p-6 text-[#cdd6f4] shadow-2xl shadow-[#11111b]/70">
+                                    <DialogTitle className="text-lg font-semibold text-[#cdd6f4]">
+                                        Tolak Klaim {klaim?.kode_klaim}
+                                    </DialogTitle>
+
+                                    <p className="mt-1.5 text-xs text-[#a6adc8]">
+                                        Alasan penolakan akan disimpan dan
+                                        dikirimkan melalui email ke mahasiswa
+                                        pengklaim.
+                                    </p>
+
+                                    <form
+                                        onSubmit={handleRejectSubmit}
+                                        className="mt-4 space-y-4"
+                                    >
+                                        <div>
+                                            <InputLabel
+                                                htmlFor="alasan_penolakan"
+                                                value="Alasan Penolakan"
+                                                className="!text-[#cdd6f4]"
+                                            />
+                                            <textarea
+                                                id="alasan_penolakan"
+                                                name="alasan_penolakan"
+                                                rows={4}
+                                                value={
+                                                    rejectData.alasan_penolakan
+                                                }
+                                                onChange={(e) =>
+                                                    setRejectData(
+                                                        'alasan_penolakan',
+                                                        e.target.value,
+                                                    )
+                                                }
+                                                placeholder="Misal: Ciri khusus yang disebutkan tidak sesuai dengan tanda pada barang temuan."
+                                                required
+                                                className="mt-1.5 block w-full rounded-lg border border-[#45475a] bg-[#1e1e2e] px-3.5 py-2.5 text-sm text-[#cdd6f4] placeholder-[#6c7086] shadow-sm transition focus:border-[#f38ba8] focus:outline-none focus:ring-2 focus:ring-[#f38ba8]/40"
+                                            />
+                                            <InputError
+                                                message={
+                                                    rejectErrors.alasan_penolakan
+                                                }
+                                                className="mt-2 !text-[#f38ba8]"
+                                            />
+                                        </div>
+
+                                        <div className="flex items-center justify-end gap-3 pt-2">
+                                            <button
+                                                type="button"
+                                                onClick={closeRejectModal}
+                                                disabled={rejecting}
+                                                className="rounded-lg border border-[#45475a] px-4 py-2 text-sm font-medium text-[#cdd6f4] transition hover:bg-[#313244] disabled:opacity-50"
+                                            >
+                                                Batal
+                                            </button>
+                                            <button
+                                                type="submit"
+                                                disabled={rejecting}
+                                                className="rounded-lg bg-[#f38ba8] px-4 py-2 text-sm font-semibold text-[#11111b] transition hover:bg-[#eba0ac] disabled:opacity-50"
+                                            >
+                                                {rejecting
+                                                    ? 'Mengirim...'
+                                                    : 'Tolak Klaim'}
+                                            </button>
+                                        </div>
+                                    </form>
+                                </DialogPanel>
+                            </TransitionChild>
+                        </div>
+                    </div>
+                </Dialog>
+            </Transition>
         </MainLayout>
     );
 }
