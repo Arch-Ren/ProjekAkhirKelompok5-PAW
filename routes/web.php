@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\BarangTemuanController as AdminBarangTemuanController;
 use App\Http\Controllers\Admin\KlaimController as AdminKlaimController;
 use App\Http\Controllers\Admin\LaporanKehilanganController as AdminLaporanKehilanganController;
 use App\Http\Controllers\Admin\SerahTerimaController as AdminSerahTerimaController;
@@ -29,9 +30,8 @@ Route::middleware('auth')->group(function () {
 
         Route::resource('laporan-kehilangan', AdminLaporanKehilanganController::class);
 
-        Route::get('/barang-temuan', function () {
-            return Inertia::render('Admin/BarangTemuan/Index');
-        })->name('barang-temuan.index');
+        Route::resource('barang-temuan', AdminBarangTemuanController::class)
+            ->parameters(['barang-temuan' => 'barangTemuan']);
 
         Route::resource('serah-terima', AdminSerahTerimaController::class)->only(['index', 'create', 'store', 'show']);
     });
