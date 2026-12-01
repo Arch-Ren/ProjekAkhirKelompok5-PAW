@@ -1,4 +1,4 @@
-import { Link } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 import MainLayout from '@/Layouts/MainLayout';
 
 function formatWaktuLengkap(value) {
@@ -38,6 +38,9 @@ function labelMetode(metode) {
 }
 
 export default function Show({ serahTerima }) {
+    const { auth } = usePage().props;
+    const namaPetugas =
+        auth?.user?.nama_admin || auth?.user?.name || '_____________________';
     const nomorBukti = String(serahTerima?.id_serah_terima ?? 0).padStart(
         5,
         '0',
@@ -45,7 +48,7 @@ export default function Show({ serahTerima }) {
 
     return (
         <MainLayout title={`Bukti Serah Terima — ${serahTerima?.kode_klaim ?? nomorBukti}`}>
-            <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-4 py-6 sm:px-6 sm:py-8 print:max-w-none print:p-0">
+            <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-6 px-4 py-6 sm:px-6 sm:py-8 lg:px-8 print:max-w-none print:p-0">
                 {/* Header & Tombol Aksi (disembunyikan saat cetak) */}
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between print:hidden">
                     <div>
@@ -237,8 +240,8 @@ export default function Show({ serahTerima }) {
                                     Petugas Keamanan
                                 </p>
                                 <div className="mt-16 border-t border-[#45475a] pt-2 print:border-gray-400">
-                                    <p className="text-[#cdd6f4] print:text-gray-900">
-                                        ( _____________________ )
+                                    <p className="font-medium text-[#cdd6f4] print:text-gray-900">
+                                        ( {namaPetugas} )
                                     </p>
                                 </div>
                             </div>

@@ -99,7 +99,7 @@ export default function Navbar() {
             )}
 
             <header className="sticky top-0 z-30 border-b border-[#313244] bg-[#181825]/90 backdrop-blur-md print:hidden">
-                <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+                <nav className="mx-auto flex h-16 max-w-[1600px] items-center justify-between px-4 sm:px-6 lg:px-8 xl:px-6 2xl:px-8">
                     {/* Kiri: Logo + menu navigasi */}
                     <div className="flex items-center gap-3 lg:gap-4">
                         <Link
@@ -125,13 +125,19 @@ export default function Navbar() {
                                 ))}
                             </div>
                         ) : (
-                            /* Belum login: Dashboard selalu menempel di kiri (tanpa hamburger) */
+                            /* Belum login: Dashboard & Cek Klaim selalu menempel di kiri (tanpa hamburger) */
                             <div className="flex items-center gap-1">
                                 <Link
                                     href="/"
                                     className={navButtonClass(isDashboard)}
                                 >
                                     Dashboard
+                                </Link>
+                                <Link
+                                    href={route('klaim.cek')}
+                                    className={navButtonClass(isKlaim)}
+                                >
+                                    Cek Klaim
                                 </Link>
                             </div>
                         )}

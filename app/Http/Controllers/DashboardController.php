@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\BarangTemuan;
 use App\Models\Klaim;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
@@ -12,7 +13,8 @@ use Inertia\Response;
 class DashboardController extends Controller
 {
     /**
-     * Tampilkan halaman dashboard admin (bagian AMH).
+     * Tampilkan halaman dashboard admin: ringkasan barang temuan, klaim menunggu,
+     * menu pengelolaan, 5 barang temuan terbaru, dan 5 serah terima terbaru.
      */
     public function __invoke(): Response
     {
@@ -21,6 +23,43 @@ class DashboardController extends Controller
             $klaimMenunggu = DB::table('klaim')
                 ->where('status_klaim', Klaim::STATUS_DIAJUKAN)
                 ->count();
+        }
+
+        $barangTersimpan = 0;
+        $totalBarangTemuan = 0;
+        $barangTemuanTerbaru = [];
+        $barangShowRoute = Route::has('admin.barang-temuan.show')
+            ? 'admin.barang-temuan.show'
+            : null;
+
+        if (Schema::hasTable('barang_temuan')) {
+            $totalBarangTemuan = BarangTemuan::query()->count();
+            $barangTersimpan = BarangTemuan::query()
+                ->where('status_barang', BarangTemuan::STATUS[0])
+                ->count();
+
+            $barangTemuanTerbaru = BarangTemuan::query()
+                ->with('penemu:id_penemu,nama_penemu,status_penemu')
+                ->orderByDesc('waktu_ditemukan')
+                ->orderByDesc('id_barang')
+                ->limit(5)
+                ->get()
+                ->map(function (BarangTemuan $item) use ($barangShowRoute) {
+                    return [
+                        'id_barang' => $item->id_barang,
+                        'foto_barang' => $item->foto_barang,
+                        'foto_url' => $item->foto_url,
+                        'deskripsi_singkat' => $item->deskripsi_singkat,
+                        'lokasi_ditemukan' => $item->lokasi_ditemukan,
+                        'waktu_ditemukan' => $item->waktu_ditemukan?->toIso8601String(),
+                        'status_barang' => $item->status_barang,
+                        'nama_penemu' => $item->penemu?->nama_penemu,
+                        'status_penemu' => $item->penemu?->status_penemu,
+                        'show_url' => $barangShowRoute
+                            ? route($barangShowRoute, $item->id_barang)
+                            : null,
+                    ];
+                });
         }
 
         $serahTerimaShowRoute = Route::has('admin.serah-terima.show')
@@ -71,21 +110,30 @@ class DashboardController extends Controller
             ? route('admin.barang-temuan.index')
             : (Route::has('barang-temuan.index') ? route('barang-temuan.index') : null);
 
+        $barangTemuanCreateRoute = Route::has('admin.barang-temuan.create')
+            ? route('admin.barang-temuan.create')
+            : null;
+
         $laporanKehilanganRoute = Route::has('admin.laporan-kehilangan.index')
             ? route('admin.laporan-kehilangan.index')
             : (Route::has('laporan-kehilangan.index') ? route('laporan-kehilangan.index') : null);
 
         return Inertia::render('Dashboard', [
-            'klaimMenunggu'      => $klaimMenunggu,
-            'serahTerimaTerbaru' => $serahTerimaTerbaru,
-            'links'              => [
-                'akunAdmin'         => Route::has('akun-admin.index') ? route('akun-admin.index') : null,
-                'serahTerima'       => $serahTerimaRoute,
-                'serahTerimaCreate' => $serahTerimaCreateRoute,
-                'klaim'             => Route::has('admin.klaim.index') ? route('admin.klaim.index') : null,
-                'barangTemuan'      => $barangTemuanRoute,
-                'laporanKehilangan' => $laporanKehilanganRoute,
-                'profil'            => Route::has('profile.edit') ? route('profile.edit') : null,
+            'klaimMenunggu'       => $klaimMenunggu,
+            'barangTersimpan'     => $barangTersimpan,
+            'totalBarangTemuan'   => $totalBarangTemuan,
+            'barangTemuanTerbaru' => $barangTemuanTerbaru,
+            'serahTerimaTerbaru'  => $serahTerimaTerbaru,
+            'statusBarangList'    => BarangTemuan::STATUS,
+            'links'               => [
+                'akunAdmin'          => Route::has('akun-admin.index') ? route('akun-admin.index') : null,
+                'serahTerima'        => $serahTerimaRoute,
+                'serahTerimaCreate'  => $serahTerimaCreateRoute,
+                'klaim'              => Route::has('admin.klaim.index') ? route('admin.klaim.index') : null,
+                'barangTemuan'       => $barangTemuanRoute,
+                'barangTemuanCreate' => $barangTemuanCreateRoute,
+                'laporanKehilangan'  => $laporanKehilanganRoute,
+                'profil'             => Route::has('profile.edit') ? route('profile.edit') : null,
             ],
         ]);
     }

@@ -15,12 +15,29 @@ function labelMetode(metode) {
     return metode;
 }
 
-export default function Create({ klaimDisetujui = [], metodeOptions = [] }) {
+function getDefaultDateTimeLocal() {
+    const now = new Date();
+    const pad = (n) => String(n).padStart(2, '0');
+
+    return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}T${pad(now.getHours())}:${pad(now.getMinutes())}`;
+}
+
+export default function Create({
+    klaimDisetujui = [],
+    metodeOptions = [],
+    selectedKlaimId = null,
+}) {
+    const klaimAwal = selectedKlaimId
+        ? klaimDisetujui.find(
+              (k) => String(k.id_klaim) === String(selectedKlaimId),
+          )
+        : null;
+
     const { data, setData, post, processing, errors } = useForm({
-        id_klaim: '',
-        nim_pengambil: '',
+        id_klaim: klaimAwal ? String(klaimAwal.id_klaim) : '',
+        nim_pengambil: klaimAwal ? klaimAwal.nim_pengklaim : '',
         metode_validasi: '',
-        waktu_serah_terima: '',
+        waktu_serah_terima: getDefaultDateTimeLocal(),
     });
 
     // Mahasiswa pengklaim dipilih otomatis dari klaim yang dipilih
@@ -50,7 +67,7 @@ export default function Create({ klaimDisetujui = [], metodeOptions = [] }) {
 
     return (
         <MainLayout title="Catat Serah Terima">
-            <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-4 py-6 sm:px-6 sm:py-8">
+            <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-6 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
                 <div>
                     <Link
                         href={route('admin.serah-terima.index')}

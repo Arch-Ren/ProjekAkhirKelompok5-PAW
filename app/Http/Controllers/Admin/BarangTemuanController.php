@@ -5,24 +5,29 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\BarangTemuanRequest;
 use App\Models\BarangTemuan;
+use App\Models\Klaim;
 use App\Models\Penemu;
+use App\Services\ImageUploadService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 use Inertia\Response;
 
 class BarangTemuanController extends Controller
 {
+    public function __construct(
+        private readonly ImageUploadService $imageUploadService,
+    ) {}
     /**
      * Daftar barang temuan (admin) + pencarian & filter status.
      */
     public function index(Request $request): Response
     {
-        $filters = $request->only(['q', 'status']);
+        $filters = $request->only(['q', 'status', 'lokasi']);
 
         $barang = BarangTemuan::with('penemu')
+            ->withCount('klaim')
             ->when($filters['q'] ?? null, function ($query, $q) {
                 $query->where(function ($sub) use ($q) {
                     $sub->where('deskripsi_singkat', 'like', "%{$q}%")
@@ -31,6 +36,9 @@ class BarangTemuanController extends Controller
                 });
             })
             ->when($filters['status'] ?? null, fn ($query, $v) => $query->where('status_barang', $v))
+            ->when($filters['lokasi'] ?? null, fn ($query, $lok) => $query->where(fn ($sub) => $sub
+                ->where('lokasi_ditemukan', $lok)
+                ->orWhere('lokasi_ditemukan', 'like', "%{$lok}%")))
             ->orderByDesc('waktu_ditemukan')
             ->orderByDesc('id_barang')
             ->paginate(10)
@@ -41,8 +49,10 @@ class BarangTemuanController extends Controller
             'filters' => [
                 'q' => $filters['q'] ?? '',
                 'status' => $filters['status'] ?? '',
+                'lokasi' => $filters['lokasi'] ?? '',
             ],
             'statusList' => BarangTemuan::STATUS,
+            'lokasiList' => array_values(config('lostfound.lokasi', [])),
         ]);
     }
 
@@ -56,7 +66,10 @@ class BarangTemuanController extends Controller
         $data = $request->validated();
 
         $penemu = $this->resolvePenemu($data);
-        $path = $request->file('foto_barang')->store('barang-temuan', 'public');
+        $path = $this->imageUploadService->storeAsWebp(
+            $request->file('foto_barang'),
+            'barang-temuan',
+        );
 
         BarangTemuan::create([
             'id_penemu' => $penemu->id_penemu,
@@ -65,7 +78,7 @@ class BarangTemuanController extends Controller
             'ciri_khusus' => $data['ciri_khusus'] ?? null,
             'lokasi_ditemukan' => $data['lokasi_ditemukan'],
             'waktu_ditemukan' => $data['waktu_ditemukan'],
-            'status_barang' => 'Tersimpan',
+            'status_barang' => BarangTemuan::STATUS[0],
         ]);
 
         return redirect()
@@ -78,8 +91,22 @@ class BarangTemuanController extends Controller
      */
     public function show(BarangTemuan $barangTemuan): Response
     {
+        $barangTemuan->load([
+            'penemu',
+            'klaim' => fn ($query) => $query
+                ->with('mahasiswa')
+                ->orderByDesc('id_klaim'),
+        ]);
+
         return Inertia::render('Admin/BarangTemuan/Show', [
-            'barang' => $barangTemuan->load('penemu'),
+            'barang' => $barangTemuan,
+            'statusBarangList' => BarangTemuan::STATUS,
+            'statusKlaim' => [
+                'DIAJUKAN' => Klaim::STATUS_DIAJUKAN,
+                'DISETUJUI' => Klaim::STATUS_DISETUJUI,
+                'DITOLAK' => Klaim::STATUS_DITOLAK,
+                'DIKEMBALIKAN' => Klaim::STATUS_DIKEMBALIKAN,
+            ],
         ]);
     }
 
@@ -112,13 +139,16 @@ class BarangTemuanController extends Controller
         $fotoLama = null;
         if ($request->hasFile('foto_barang')) {
             $fotoLama = $barangTemuan->foto_barang;
-            $attributes['foto_barang'] = $request->file('foto_barang')->store('barang-temuan', 'public');
+            $attributes['foto_barang'] = $this->imageUploadService->storeAsWebp(
+                $request->file('foto_barang'),
+                'barang-temuan',
+            );
         }
 
         $barangTemuan->update($attributes);
 
         if ($fotoLama) {
-            Storage::disk('public')->delete($fotoLama);
+            $this->imageUploadService->delete($fotoLama);
         }
 
         return redirect()
@@ -145,7 +175,7 @@ class BarangTemuanController extends Controller
 
         $foto = $barangTemuan->foto_barang;
         $barangTemuan->delete();
-        Storage::disk('public')->delete($foto);
+        $this->imageUploadService->delete($foto);
 
         return redirect()
             ->route('admin.barang-temuan.index')
@@ -160,7 +190,7 @@ class BarangTemuanController extends Controller
     private function resolvePenemu(array $data): Penemu
     {
         return Penemu::firstOrCreate([
-            'nim' => $data['status_penemu'] === 'Mahasiswa' ? ($data['nim'] ?? null) : null,
+            'nim' => $data['status_penemu'] === Penemu::STATUS[1] ? ($data['nim'] ?? null) : null,
             'nama_penemu' => $data['nama_penemu'],
             'status_penemu' => $data['status_penemu'],
         ]);
@@ -174,6 +204,7 @@ class BarangTemuanController extends Controller
         return [
             'statusPenemuList' => Penemu::STATUS,
             'statusBarangList' => BarangTemuan::STATUS,
+            'lokasiList' => array_values(config('lostfound.lokasi', [])),
         ];
     }
 }

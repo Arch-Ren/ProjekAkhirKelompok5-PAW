@@ -3,6 +3,9 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Support\Str;
 
 class Klaim extends Model
 {
@@ -52,11 +55,47 @@ class Klaim extends Model
         ];
     }
 
+    /**
+     * Hasilkan kode klaim unik berformat KLM-XXXXXX.
+     */
+    public static function generateKodeKlaim(): string
+    {
+        do {
+            $kode = 'KLM-' . strtoupper(Str::random(6));
+        } while (self::query()->where('kode_klaim', $kode)->exists());
+
+        return $kode;
+    }
+
     /** @return array<string, string> */
     protected function casts(): array
     {
         return [
             'tanggal_klaim' => 'date:Y-m-d',
         ];
+    }
+
+    /**
+     * Barang temuan yang diklaim.
+     */
+    public function barangTemuan(): BelongsTo
+    {
+        return $this->belongsTo(BarangTemuan::class, 'id_barang', 'id_barang');
+    }
+
+    /**
+     * Mahasiswa pengklaim (berdasarkan NIM dari tabel mahasiswa).
+     */
+    public function mahasiswa(): BelongsTo
+    {
+        return $this->belongsTo(Mahasiswa::class, 'nim_pengklaim', 'nim');
+    }
+
+    /**
+     * Catatan serah terima yang terkait dengan klaim ini (maksimal satu).
+     */
+    public function serahTerima(): HasOne
+    {
+        return $this->hasOne(SerahTerima::class, 'id_klaim', 'id_klaim');
     }
 }
