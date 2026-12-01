@@ -1,0 +1,52 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+class BarangTemuan extends Model
+{
+    use HasFactory;
+
+    public const STATUS = ['Tersimpan', 'Dikembalikan', 'Tidak Diklaim'];
+
+    protected $table = 'barang_temuan';
+
+    protected $primaryKey = 'id_barang';
+
+    protected $fillable = [
+        'id_penemu',
+        'foto_barang',
+        'deskripsi_singkat',
+        'ciri_khusus',
+        'lokasi_ditemukan',
+        'waktu_ditemukan',
+        'status_barang',
+        'tindak_lanjut',
+        'tanggal_tindak_lanjut',
+    ];
+
+    protected $appends = ['foto_url'];
+
+    protected function casts(): array
+    {
+        return [
+            // Format ini cocok langsung dengan <input type="datetime-local">
+            'waktu_ditemukan' => 'datetime:Y-m-d\TH:i',
+            'tanggal_tindak_lanjut' => 'date:Y-m-d',
+        ];
+    }
+
+    public function penemu(): BelongsTo
+    {
+        return $this->belongsTo(Penemu::class, 'id_penemu', 'id_penemu');
+    }
+
+    protected function fotoUrl(): Attribute
+    {
+        return Attribute::get(fn() => '/storage/' . $this->foto_barang);
+    }
+}
