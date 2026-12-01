@@ -12,9 +12,14 @@ class SerahTerima extends Model
      */
     protected $table = 'serah_terima';
 
-    // ── Konstanta metode ──────────────────────────────────────
+    /**
+     * Primary key tabel serah_terima.
+     */
+    protected $primaryKey = 'id_serah_terima';
+
+    // ── Konstanta metode validasi ─────────────────────────────
     public const METODE_QR_FORM = 'qr_form';
-    public const METODE_KTM    = 'ktm';
+    public const METODE_KTM     = 'ktm';
 
     public const METODE_OPTIONS = [
         self::METODE_QR_FORM,
@@ -37,7 +42,7 @@ class SerahTerima extends Model
     protected function casts(): array
     {
         return [
-            'waktu_serah' => 'datetime',
+            'waktu_serah_terima' => 'datetime',
         ];
     }
 
@@ -65,5 +70,6 @@ class SerahTerima extends Model
     public function petugas(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id');
+        return $this->belongsTo(Klaim::class, 'id_klaim', 'id_klaim');
     }
 }

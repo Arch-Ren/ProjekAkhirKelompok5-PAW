@@ -26,6 +26,9 @@ export default function Navbar() {
     const isBarangTemuan =
         url.startsWith('/barang-temuan') ||
         url.startsWith('/admin/barang-temuan');
+    const isSerahTerima =
+        url.startsWith('/serah-terima') ||
+        url.startsWith('/admin/serah-terima');
     const isRegister = url.startsWith('/register');
     const isProfile = url.startsWith('/profile');
 
@@ -43,10 +46,15 @@ export default function Navbar() {
             href: '/admin/barang-temuan',
             active: isBarangTemuan,
         },
+        {
+            label: 'Serah Terima',
+            href: '/admin/serah-terima',
+            active: isSerahTerima,
+        },
     ];
 
     const navButtonClass = (active) =>
-        `whitespace-nowrap rounded-lg px-3.5 py-2 text-sm font-medium transition ${
+        `whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition ${
             active
                 ? 'bg-[#313244] text-[#cba6f7]'
                 : 'text-[#a6adc8] hover:bg-[#313244] hover:text-[#cdd6f4]'
@@ -90,10 +98,10 @@ export default function Navbar() {
                 />
             )}
 
-            <header className="sticky top-0 z-30 border-b border-[#313244] bg-[#181825]/90 backdrop-blur-md">
+            <header className="sticky top-0 z-30 border-b border-[#313244] bg-[#181825]/90 backdrop-blur-md print:hidden">
                 <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
                     {/* Kiri: Logo + menu navigasi */}
-                    <div className="flex items-center gap-3 lg:gap-6">
+                    <div className="flex items-center gap-3 lg:gap-4">
                         <Link
                             href="/"
                             onClick={closeMobileMenu}
