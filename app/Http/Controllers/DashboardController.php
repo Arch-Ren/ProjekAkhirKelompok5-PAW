@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Klaim;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Schema;
@@ -18,9 +19,13 @@ class DashboardController extends Controller
         $klaimMenunggu = 0;
         if (Schema::hasTable('klaim')) {
             $klaimMenunggu = DB::table('klaim')
-                ->where('status_klaim', 'Diajukan')
+                ->where('status_klaim', Klaim::STATUS_DIAJUKAN)
                 ->count();
         }
+
+        $serahTerimaShowRoute = Route::has('admin.serah-terima.show')
+            ? 'admin.serah-terima.show'
+            : (Route::has('serah-terima.show') ? 'serah-terima.show' : null);
 
         $serahTerimaTerbaru = [];
         if (
@@ -29,8 +34,6 @@ class DashboardController extends Controller
             Schema::hasTable('barang_temuan') &&
             Schema::hasTable('mahasiswa')
         ) {
-            $canShowSerahTerima = Route::has('serah-terima.show');
-
             $serahTerimaTerbaru = DB::table('serah_terima')
                 ->join('klaim', 'serah_terima.id_klaim', '=', 'klaim.id_klaim')
                 ->join('barang_temuan', 'klaim.id_barang', '=', 'barang_temuan.id_barang')
@@ -47,14 +50,22 @@ class DashboardController extends Controller
                 ->orderByDesc('serah_terima.waktu_serah_terima')
                 ->limit(5)
                 ->get()
-                ->map(function ($item) use ($canShowSerahTerima) {
-                    $item->show_url = $canShowSerahTerima
-                        ? route('serah-terima.show', $item->id_serah_terima)
+                ->map(function ($item) use ($serahTerimaShowRoute) {
+                    $item->show_url = $serahTerimaShowRoute
+                        ? route($serahTerimaShowRoute, $item->id_serah_terima)
                         : null;
 
                     return $item;
                 });
         }
+
+        $serahTerimaRoute = Route::has('admin.serah-terima.index')
+            ? route('admin.serah-terima.index')
+            : (Route::has('serah-terima.index') ? route('serah-terima.index') : null);
+
+        $serahTerimaCreateRoute = Route::has('admin.serah-terima.create')
+            ? route('admin.serah-terima.create')
+            : (Route::has('serah-terima.create') ? route('serah-terima.create') : null);
 
         $barangTemuanRoute = Route::has('admin.barang-temuan.index')
             ? route('admin.barang-temuan.index')
@@ -69,8 +80,8 @@ class DashboardController extends Controller
             'serahTerimaTerbaru' => $serahTerimaTerbaru,
             'links'              => [
                 'akunAdmin'         => Route::has('akun-admin.index') ? route('akun-admin.index') : null,
-                'serahTerima'       => Route::has('serah-terima.index') ? route('serah-terima.index') : null,
-                'serahTerimaCreate' => Route::has('serah-terima.create') ? route('serah-terima.create') : null,
+                'serahTerima'       => $serahTerimaRoute,
+                'serahTerimaCreate' => $serahTerimaCreateRoute,
                 'klaim'             => Route::has('admin.klaim.index') ? route('admin.klaim.index') : null,
                 'barangTemuan'      => $barangTemuanRoute,
                 'laporanKehilangan' => $laporanKehilanganRoute,

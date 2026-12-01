@@ -3,6 +3,8 @@
 use App\Http\Controllers\Admin\KlaimController as AdminKlaimController;
 use App\Http\Controllers\Admin\LaporanKehilanganController as AdminLaporanKehilanganController;
 use App\Http\Controllers\Admin\SerahTerimaController as AdminSerahTerimaController;
+use App\Http\Controllers\AkunAdminController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;

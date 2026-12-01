@@ -28,14 +28,10 @@ class SerahTerima extends Model
 
     // ── Mass assignment ───────────────────────────────────────
     protected $fillable = [
-        'klaim_id',
-        'barang_temuan_id',
-        'user_id',
-        'nama_pengambil',
+        'id_klaim',
         'nim_pengambil',
-        'metode',
-        'waktu_serah',
-        'catatan',
+        'metode_validasi',
+        'waktu_serah_terima',
     ];
 
     // ── Casts ─────────────────────────────────────────────────
@@ -53,23 +49,6 @@ class SerahTerima extends Model
      */
     public function klaim(): BelongsTo
     {
-        return $this->belongsTo(Klaim::class);
-    }
-
-    /**
-     * Barang temuan yang diserahkan.
-     */
-    public function barangTemuan(): BelongsTo
-    {
-        return $this->belongsTo(BarangTemuan::class);
-    }
-
-    /**
-     * Petugas (admin/satpam) yang mencatat serah terima.
-     */
-    public function petugas(): BelongsTo
-    {
-        return $this->belongsTo(User::class, 'user_id');
         return $this->belongsTo(Klaim::class, 'id_klaim', 'id_klaim');
     }
 }
