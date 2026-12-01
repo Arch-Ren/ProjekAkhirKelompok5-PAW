@@ -55,8 +55,7 @@ export default function Dashboard({
 
     return (
         <MainLayout title="Dashboard Admin">
-            <div className="py-10">
-                <div className="mx-auto max-w-7xl space-y-6 px-4 sm:px-6 lg:px-8">
+            <div className="mx-auto w-full max-w-7xl space-y-6 px-4 py-4 sm:px-6 lg:px-8">
                     {/* Sambutan & Ringkasan Klaim Menunggu */}
                     <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
                         <div className="rounded-xl border border-[#313244] bg-[#181825] p-6 shadow-sm md:col-span-2">
@@ -243,7 +242,6 @@ export default function Dashboard({
                             </table>
                         </div>
                     </div>
-                </div>
             </div>
         </MainLayout>
     );

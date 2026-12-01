@@ -22,7 +22,9 @@ export default function MainLayout({ title, children }) {
                 )}
 
                 {/* Elemen halaman yang dipanggil */}
-                <main className="flex flex-1 flex-col">{children}</main>
+                <main className="flex flex-1 flex-col pb-12 pt-4 sm:pb-16 sm:pt-6 print:p-0">
+                    {children}
+                </main>
             </div>
         </>
     );
