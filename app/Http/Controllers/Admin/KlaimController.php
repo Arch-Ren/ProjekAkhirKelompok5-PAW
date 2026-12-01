@@ -3,10 +3,15 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\TolakKlaimRequest;
+use App\Mail\StatusKlaimMail;
 use App\Models\Klaim;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Inertia\Inertia;
 use Inertia\Response as InertiaResponse;
 
@@ -25,7 +30,11 @@ class KlaimController extends Controller
             : null;
 
         $query = Klaim::query()
-            ->with('serahTerima:id_serah_terima,id_klaim,nim_pengambil,metode_validasi,waktu_serah_terima')
+            ->with([
+                'barangTemuan:id_barang,deskripsi_singkat,lokasi_ditemukan,status_barang',
+                'mahasiswa:nim,nama,email,prodi',
+                'serahTerima:id_serah_terima,id_klaim,nim_pengambil,metode_validasi,waktu_serah_terima',
+            ])
             ->orderByRaw('CASE WHEN status_klaim = ? THEN 0 ELSE 1 END', [Klaim::STATUS_DIAJUKAN])
             ->orderByDesc('tanggal_klaim')
             ->orderByDesc('id_klaim');
@@ -35,33 +44,6 @@ class KlaimController extends Controller
         }
 
         $klaim = $query->paginate(10)->withQueryString();
-
-        // Ambil ringkasan barang_temuan & mahasiswa untuk item pada halaman aktif
-        $barangIds = $klaim->getCollection()->pluck('id_barang')->filter()->unique()->values();
-        $nims = $klaim->getCollection()->pluck('nim_pengklaim')->filter()->unique()->values();
-
-        $barangMap = $barangIds->isNotEmpty()
-            ? DB::table('barang_temuan')
-                ->whereIn('id_barang', $barangIds)
-                ->select('id_barang', 'deskripsi_singkat', 'lokasi_ditemukan', 'status_barang')
-                ->get()
-                ->keyBy('id_barang')
-            : collect();
-
-        $mahasiswaMap = $nims->isNotEmpty()
-            ? DB::table('mahasiswa')
-                ->whereIn('nim', $nims)
-                ->select('nim', 'nama', 'email', 'prodi')
-                ->get()
-                ->keyBy('nim')
-            : collect();
-
-        $klaim->through(function (Klaim $item) use ($barangMap, $mahasiswaMap) {
-            $item->setAttribute('barang_temuan', $barangMap->get($item->id_barang));
-            $item->setAttribute('mahasiswa', $mahasiswaMap->get($item->nim_pengklaim));
-
-            return $item;
-        });
 
         $payload = [
             'klaim' => $klaim,
@@ -84,35 +66,11 @@ class KlaimController extends Controller
      */
     public function show(Request $request, Klaim $klaim): JsonResponse|InertiaResponse
     {
-        $klaim->load('serahTerima:id_serah_terima,id_klaim,nim_pengambil,metode_validasi,waktu_serah_terima,created_at');
-
-        $barangTemuan = DB::table('barang_temuan')
-            ->leftJoin('penemu', 'barang_temuan.id_penemu', '=', 'penemu.id_penemu')
-            ->where('barang_temuan.id_barang', $klaim->id_barang)
-            ->select(
-                'barang_temuan.id_barang',
-                'barang_temuan.id_penemu',
-                'barang_temuan.foto_barang',
-                'barang_temuan.deskripsi_singkat',
-                'barang_temuan.ciri_khusus',
-                'barang_temuan.lokasi_ditemukan',
-                'barang_temuan.waktu_ditemukan',
-                'barang_temuan.status_barang',
-                'barang_temuan.tindak_lanjut',
-                'barang_temuan.tanggal_tindak_lanjut',
-                'penemu.nama_penemu',
-                'penemu.status_penemu',
-                'penemu.nim as nim_penemu',
-            )
-            ->first();
-
-        $mahasiswa = DB::table('mahasiswa')
-            ->where('nim', $klaim->nim_pengklaim)
-            ->select('nim', 'nama', 'email', 'prodi')
-            ->first();
-
-        $klaim->setAttribute('barang_temuan', $barangTemuan);
-        $klaim->setAttribute('mahasiswa', $mahasiswa);
+        $klaim->load([
+            'barangTemuan.penemu',
+            'mahasiswa:nim,nama,email,prodi',
+            'serahTerima:id_serah_terima,id_klaim,nim_pengambil,metode_validasi,waktu_serah_terima,created_at',
+        ]);
 
         $klaimLainQuery = Klaim::query()
             ->where('id_barang', $klaim->id_barang)
@@ -123,8 +81,14 @@ class KlaimController extends Controller
             'statusKlaim' => Klaim::statusOptions(),
             'ringkasanBarang' => [
                 'jumlah_klaim_lain' => (clone $klaimLainQuery)->count(),
+                'jumlah_klaim_diajukan_lain' => (clone $klaimLainQuery)
+                    ->where('status_klaim', Klaim::STATUS_DIAJUKAN)
+                    ->count(),
                 'sudah_ada_disetujui' => (clone $klaimLainQuery)
-                    ->where('status_klaim', Klaim::STATUS_DISETUJUI)
+                    ->whereIn('status_klaim', [
+                        Klaim::STATUS_DISETUJUI,
+                        Klaim::STATUS_DIKEMBALIKAN,
+                    ])
                     ->exists(),
             ],
         ];
@@ -134,5 +98,174 @@ class KlaimController extends Controller
         }
 
         return Inertia::render('Admin/Klaim/Show', $payload);
+    }
+
+    /**
+     * Menyetujui satu klaim berstatus Diajukan dalam DB::transaction.
+     * Aturan bisnis: satu barang hanya boleh punya satu klaim Disetujui;
+     * klaim Diajukan lain untuk barang yang sama otomatis ditolak, lalu email dikirim.
+     */
+    public function setujui(Request $request, Klaim $klaim): JsonResponse|RedirectResponse
+    {
+        if ($klaim->status_klaim !== Klaim::STATUS_DIAJUKAN) {
+            $pesan = 'Hanya klaim berstatus Diajukan yang dapat disetujui.';
+
+            if ($request->wantsJson() && ! $request->header('X-Inertia')) {
+                return response()->json(['message' => $pesan], 422);
+            }
+
+            return redirect()
+                ->route('admin.klaim.show', $klaim)
+                ->with('error', $pesan);
+        }
+
+        $klaimDitolakOtomatis = collect();
+        $sudahAdaDisetujui = false;
+
+        DB::transaction(function () use ($klaim, &$klaimDitolakOtomatis, &$sudahAdaDisetujui): void {
+            // Kunci baris klaim milik barang yang sama agar tidak terjadi race condition
+            $klaimTerkunci = Klaim::query()
+                ->where('id_barang', $klaim->id_barang)
+                ->lockForUpdate()
+                ->get();
+
+            $target = $klaimTerkunci->firstWhere('id_klaim', $klaim->id_klaim);
+            if (! $target || $target->status_klaim !== Klaim::STATUS_DIAJUKAN) {
+                $sudahAdaDisetujui = true;
+
+                return;
+            }
+
+            $adaYangDisetujui = $klaimTerkunci->contains(
+                fn (Klaim $item) => $item->id_klaim !== $klaim->id_klaim
+                    && in_array($item->status_klaim, [
+                        Klaim::STATUS_DISETUJUI,
+                        Klaim::STATUS_DIKEMBALIKAN,
+                    ], true),
+            );
+
+            if ($adaYangDisetujui) {
+                $sudahAdaDisetujui = true;
+
+                return;
+            }
+
+            $target->update([
+                'status_klaim' => Klaim::STATUS_DISETUJUI,
+                'alasan_penolakan' => null,
+            ]);
+
+            $klaimLainDiajukan = $klaimTerkunci->filter(
+                fn (Klaim $item) => $item->id_klaim !== $klaim->id_klaim
+                    && $item->status_klaim === Klaim::STATUS_DIAJUKAN,
+            );
+
+            foreach ($klaimLainDiajukan as $klaimLain) {
+                $klaimLain->update([
+                    'status_klaim' => Klaim::STATUS_DITOLAK,
+                    'alasan_penolakan' => 'Klaim lain untuk barang ini telah disetujui oleh petugas.',
+                ]);
+                $klaimDitolakOtomatis->push($klaimLain);
+            }
+        });
+
+        if ($sudahAdaDisetujui) {
+            $pesan = 'Barang temuan ini sudah memiliki klaim yang disetujui atau telah dikembalikan.';
+
+            if ($request->wantsJson() && ! $request->header('X-Inertia')) {
+                return response()->json(['message' => $pesan], 422);
+            }
+
+            return redirect()
+                ->route('admin.klaim.show', $klaim)
+                ->with('error', $pesan);
+        }
+
+        $klaim->refresh();
+        $this->kirimNotifikasiEmail($klaim);
+
+        foreach ($klaimDitolakOtomatis as $klaimLain) {
+            $klaimLain->refresh();
+            $this->kirimNotifikasiEmail($klaimLain);
+        }
+
+        $pesanSukses = $klaimDitolakOtomatis->isNotEmpty()
+            ? "Klaim {$klaim->kode_klaim} berhasil disetujui ({$klaimDitolakOtomatis->count()} klaim lain pada barang yang sama ditolak otomatis) dan notifikasi email telah dikirim."
+            : "Klaim {$klaim->kode_klaim} berhasil disetujui dan notifikasi email telah dikirim.";
+
+        if ($request->wantsJson() && ! $request->header('X-Inertia')) {
+            return response()->json([
+                'message' => $pesanSukses,
+                'klaim' => $klaim->load(['barangTemuan', 'mahasiswa']),
+            ]);
+        }
+
+        return redirect()
+            ->route('admin.klaim.show', $klaim)
+            ->with('success', $pesanSukses);
+    }
+
+    /**
+     * Menolak klaim berstatus Diajukan beserta alasan_penolakan, lalu mengirim email ke mahasiswa.
+     */
+    public function tolak(TolakKlaimRequest $request, Klaim $klaim): JsonResponse|RedirectResponse
+    {
+        if ($klaim->status_klaim !== Klaim::STATUS_DIAJUKAN) {
+            $pesan = 'Hanya klaim berstatus Diajukan yang dapat ditolak.';
+
+            if ($request->wantsJson() && ! $request->header('X-Inertia')) {
+                return response()->json(['message' => $pesan], 422);
+            }
+
+            return redirect()
+                ->route('admin.klaim.show', $klaim)
+                ->with('error', $pesan);
+        }
+
+        DB::transaction(function () use ($request, $klaim): void {
+            $klaim->update([
+                'status_klaim' => Klaim::STATUS_DITOLAK,
+                'alasan_penolakan' => $request->validated('alasan_penolakan'),
+            ]);
+        });
+
+        $klaim->refresh();
+        $this->kirimNotifikasiEmail($klaim);
+
+        $pesanSukses = "Klaim {$klaim->kode_klaim} berhasil ditolak dan notifikasi email telah dikirim.";
+
+        if ($request->wantsJson() && ! $request->header('X-Inertia')) {
+            return response()->json([
+                'message' => $pesanSukses,
+                'klaim' => $klaim->load(['barangTemuan', 'mahasiswa']),
+            ]);
+        }
+
+        return redirect()
+            ->route('admin.klaim.show', $klaim)
+            ->with('success', $pesanSukses);
+    }
+
+    /**
+     * Kirim email notifikasi perubahan status klaim ke email mahasiswa pengklaim.
+     */
+    private function kirimNotifikasiEmail(Klaim $klaim): void
+    {
+        $klaim->loadMissing(['mahasiswa', 'barangTemuan']);
+        $email = $klaim->mahasiswa?->email;
+
+        if (! $email) {
+            return;
+        }
+
+        try {
+            Mail::to($email)->send(new StatusKlaimMail($klaim));
+        } catch (\Throwable $e) {
+            Log::warning('Gagal mengirim email notifikasi status klaim.', [
+                'kode_klaim' => $klaim->kode_klaim,
+                'email' => $email,
+                'error' => $e->getMessage(),
+            ]);
+        }
     }
 }
