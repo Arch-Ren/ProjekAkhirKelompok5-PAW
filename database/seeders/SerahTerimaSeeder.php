@@ -19,12 +19,13 @@ class SerahTerimaSeeder extends Seeder
     public function run(): void
     {
         if (
-            !Schema::hasTable('klaim') ||
-            !Schema::hasTable('barang_temuan') ||
-            !Schema::hasTable('mahasiswa') ||
-            !Schema::hasTable('serah_terima')
+            ! Schema::hasTable('klaim') ||
+            ! Schema::hasTable('barang_temuan') ||
+            ! Schema::hasTable('mahasiswa') ||
+            ! Schema::hasTable('serah_terima')
         ) {
             $this->command->warn('Tabel dependensi belum lengkap. SerahTerimaSeeder dilewati.');
+
             return;
         }
 
@@ -38,6 +39,7 @@ class SerahTerimaSeeder extends Seeder
 
         if ($klaimDisetujui->isEmpty()) {
             $this->command->warn('Tidak ada klaim disetujui yang belum punya serah terima. SerahTerimaSeeder dilewati.');
+
             return;
         }
 
