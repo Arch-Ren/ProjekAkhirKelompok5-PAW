@@ -55,20 +55,22 @@ class ProfileTest extends TestCase
         $this->assertNotSame($lain->username, $admin->fresh()->username);
     }
 
-    public function test_admin_bisa_menghapus_akunnya(): void
+    public function test_admin_tidak_bisa_menghapus_akunnya_lewat_profil(): void
     {
         $admin = AkunAdmin::factory()->create();
 
         $this->actingAs($admin)
+            ->from('/profile')
             ->delete('/profile', ['password' => 'password'])
-            ->assertSessionHasNoErrors()
-            ->assertRedirect('/');
+            ->assertSessionHasErrors('password')
+            ->assertSessionHas('error')
+            ->assertRedirect('/profile');
 
-        $this->assertGuest();
-        $this->assertNull($admin->fresh());
+        $this->assertAuthenticatedAs($admin);
+        $this->assertNotNull($admin->fresh());
     }
 
-    public function test_hapus_akun_butuh_kata_sandi_benar(): void
+    public function test_hapus_akun_dengan_kata_sandi_salah_tetap_ditolak(): void
     {
         $admin = AkunAdmin::factory()->create();
 
@@ -76,8 +78,10 @@ class ProfileTest extends TestCase
             ->from('/profile')
             ->delete('/profile', ['password' => 'salah'])
             ->assertSessionHasErrors('password')
+            ->assertSessionHas('error')
             ->assertRedirect('/profile');
 
+        $this->assertAuthenticatedAs($admin);
         $this->assertNotNull($admin->fresh());
     }
 }
