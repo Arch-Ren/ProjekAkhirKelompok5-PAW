@@ -47,7 +47,7 @@ class SerahTerimaController extends Controller
 
         return Inertia::render('Admin/SerahTerima/Index', [
             'serahTerima' => $serahTerima,
-            'filters'     => $request->only('q'),
+            'filters' => $request->only('q'),
         ]);
     }
 
@@ -75,8 +75,8 @@ class SerahTerimaController extends Controller
             ->get();
 
         return Inertia::render('Admin/SerahTerima/Create', [
-            'klaimDisetujui'  => $klaimDisetujui,
-            'metodeOptions'   => SerahTerima::METODE_OPTIONS,
+            'klaimDisetujui' => $klaimDisetujui,
+            'metodeOptions' => SerahTerima::METODE_OPTIONS,
             'selectedKlaimId' => $request->query('klaim'),
         ]);
     }
@@ -96,9 +96,9 @@ class SerahTerimaController extends Controller
 
             // Buat catatan serah terima
             $serahTerima = SerahTerima::create([
-                'id_klaim'           => $validated['id_klaim'],
-                'nim_pengambil'      => $validated['nim_pengambil'],
-                'metode_validasi'    => $validated['metode_validasi'],
+                'id_klaim' => $validated['id_klaim'],
+                'nim_pengambil' => $validated['nim_pengambil'],
+                'metode_validasi' => $validated['metode_validasi'],
                 'waktu_serah_terima' => $validated['waktu_serah_terima'],
             ]);
 

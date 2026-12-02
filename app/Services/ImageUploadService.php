@@ -218,7 +218,7 @@ class ImageUploadService
                 return false;
             }
 
-            $imagick = new \Imagick();
+            $imagick = new \Imagick;
             $imagick->readImage($sourcePath.'[0]');
 
             if (method_exists($imagick, 'autoOrient')) {

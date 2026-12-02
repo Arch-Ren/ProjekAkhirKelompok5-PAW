@@ -5,8 +5,25 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 
+/**
+ * @property int $id_klaim
+ * @property int $id_barang
+ * @property string $kode_klaim
+ * @property string $nim_pengklaim
+ * @property string $deskripsi_ciri
+ * @property string $foto_bukti
+ * @property Carbon|null $tanggal_klaim
+ * @property string $status_klaim
+ * @property string|null $alasan_penolakan
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property-read BarangTemuan|null $barangTemuan
+ * @property-read Mahasiswa|null $mahasiswa
+ * @property-read SerahTerima|null $serahTerima
+ */
 class Klaim extends Model
 {
     public const STATUS_DIAJUKAN = 'Diajukan';

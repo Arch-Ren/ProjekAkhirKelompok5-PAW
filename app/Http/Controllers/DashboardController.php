@@ -35,7 +35,7 @@ class DashboardController extends Controller
         if (Schema::hasTable('barang_temuan')) {
             $totalBarangTemuan = BarangTemuan::query()->count();
             $barangTersimpan = BarangTemuan::query()
-                ->where('status_barang', BarangTemuan::STATUS[0])
+                ->where('status_barang', BarangTemuan::STATUS_TERSIMPAN)
                 ->count();
 
             $barangTemuanTerbaru = BarangTemuan::query()
@@ -44,7 +44,9 @@ class DashboardController extends Controller
                 ->orderByDesc('id_barang')
                 ->limit(5)
                 ->get()
-                ->map(function (BarangTemuan $item) use ($barangShowRoute) {
+                ->toBase()
+                ->map(function ($item) use ($barangShowRoute): array {
+                    /** @var BarangTemuan $item */
                     return [
                         'id_barang' => $item->id_barang,
                         'foto_barang' => $item->foto_barang,
@@ -119,21 +121,21 @@ class DashboardController extends Controller
             : (Route::has('laporan-kehilangan.index') ? route('laporan-kehilangan.index') : null);
 
         return Inertia::render('Dashboard', [
-            'klaimMenunggu'       => $klaimMenunggu,
-            'barangTersimpan'     => $barangTersimpan,
-            'totalBarangTemuan'   => $totalBarangTemuan,
+            'klaimMenunggu' => $klaimMenunggu,
+            'barangTersimpan' => $barangTersimpan,
+            'totalBarangTemuan' => $totalBarangTemuan,
             'barangTemuanTerbaru' => $barangTemuanTerbaru,
-            'serahTerimaTerbaru'  => $serahTerimaTerbaru,
-            'statusBarangList'    => BarangTemuan::STATUS,
-            'links'               => [
-                'akunAdmin'          => Route::has('akun-admin.index') ? route('akun-admin.index') : null,
-                'serahTerima'        => $serahTerimaRoute,
-                'serahTerimaCreate'  => $serahTerimaCreateRoute,
-                'klaim'              => Route::has('admin.klaim.index') ? route('admin.klaim.index') : null,
-                'barangTemuan'       => $barangTemuanRoute,
+            'serahTerimaTerbaru' => $serahTerimaTerbaru,
+            'statusBarangList' => BarangTemuan::STATUS,
+            'links' => [
+                'akunAdmin' => Route::has('akun-admin.index') ? route('akun-admin.index') : null,
+                'serahTerima' => $serahTerimaRoute,
+                'serahTerimaCreate' => $serahTerimaCreateRoute,
+                'klaim' => Route::has('admin.klaim.index') ? route('admin.klaim.index') : null,
+                'barangTemuan' => $barangTemuanRoute,
                 'barangTemuanCreate' => $barangTemuanCreateRoute,
-                'laporanKehilangan'  => $laporanKehilanganRoute,
-                'profil'             => Route::has('profile.edit') ? route('profile.edit') : null,
+                'laporanKehilangan' => $laporanKehilanganRoute,
+                'profil' => Route::has('profile.edit') ? route('profile.edit') : null,
             ],
         ]);
     }

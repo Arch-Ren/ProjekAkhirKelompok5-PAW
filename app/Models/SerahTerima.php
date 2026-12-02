@@ -4,7 +4,19 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
 
+/**
+ * @property int $id_serah_terima
+ * @property int $id_klaim
+ * @property string $nim_pengambil
+ * @property string $metode_validasi
+ * @property Carbon|null $waktu_serah_terima
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property-read Klaim|null $klaim
+ * @property-read Mahasiswa|null $mahasiswa
+ */
 class SerahTerima extends Model
 {
     /**

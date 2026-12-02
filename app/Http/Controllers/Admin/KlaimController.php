@@ -137,11 +137,14 @@ class KlaimController extends Controller
             }
 
             $adaYangDisetujui = $klaimTerkunci->contains(
-                fn (Klaim $item) => $item->id_klaim !== $klaim->id_klaim
-                    && in_array($item->status_klaim, [
-                        Klaim::STATUS_DISETUJUI,
-                        Klaim::STATUS_DIKEMBALIKAN,
-                    ], true),
+                function ($item) use ($klaim): bool {
+                    /** @var Klaim $item */
+                    return $item->id_klaim !== $klaim->id_klaim
+                        && in_array($item->status_klaim, [
+                            Klaim::STATUS_DISETUJUI,
+                            Klaim::STATUS_DIKEMBALIKAN,
+                        ], true);
+                },
             );
 
             if ($adaYangDisetujui) {
@@ -156,8 +159,11 @@ class KlaimController extends Controller
             ]);
 
             $klaimLainDiajukan = $klaimTerkunci->filter(
-                fn (Klaim $item) => $item->id_klaim !== $klaim->id_klaim
-                    && $item->status_klaim === Klaim::STATUS_DIAJUKAN,
+                function ($item) use ($klaim): bool {
+                    /** @var Klaim $item */
+                    return $item->id_klaim !== $klaim->id_klaim
+                        && $item->status_klaim === Klaim::STATUS_DIAJUKAN;
+                },
             );
 
             foreach ($klaimLainDiajukan as $klaimLain) {

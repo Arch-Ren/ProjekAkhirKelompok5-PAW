@@ -135,7 +135,7 @@ class KlaimController extends Controller
 
     private function isBarangPublikTersimpan(BarangTemuan $barang): bool
     {
-        return $barang->status_barang === BarangTemuan::STATUS[0];
+        return $barang->status_barang === BarangTemuan::STATUS_TERSIMPAN;
     }
 
     /**

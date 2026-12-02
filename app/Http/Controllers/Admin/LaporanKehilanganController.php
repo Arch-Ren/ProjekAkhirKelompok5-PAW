@@ -114,7 +114,9 @@ class LaporanKehilanganController extends Controller
         $perkiraanWaktu = $laporan->perkiraan_waktu;
 
         return $candidates
-            ->map(function (BarangTemuan $item) use ($keywords, $lokasiTokens, $perkiraanWaktu): array {
+            ->toBase()
+            ->map(function ($item) use ($keywords, $lokasiTokens, $perkiraanWaktu): array {
+                /** @var BarangTemuan $item */
                 $descLower = mb_strtolower((string) $item->deskripsi_singkat);
                 $ciriLower = mb_strtolower((string) ($item->ciri_khusus ?? ''));
                 $lokLower = mb_strtolower((string) $item->lokasi_ditemukan);

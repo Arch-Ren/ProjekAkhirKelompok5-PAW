@@ -3,11 +3,30 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Carbon;
 
+/**
+ * @property int $id_barang
+ * @property int $id_penemu
+ * @property string $foto_barang
+ * @property string $deskripsi_singkat
+ * @property string|null $ciri_khusus
+ * @property string $lokasi_ditemukan
+ * @property Carbon|null $waktu_ditemukan
+ * @property string $status_barang
+ * @property string|null $tindak_lanjut
+ * @property Carbon|null $tanggal_tindak_lanjut
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property-read string $foto_url
+ * @property-read Penemu|null $penemu
+ * @property-read Collection<int, Klaim> $klaim
+ */
 class BarangTemuan extends Model
 {
     use HasFactory;

@@ -78,7 +78,7 @@ class BarangTemuanController extends Controller
             'ciri_khusus' => $data['ciri_khusus'] ?? null,
             'lokasi_ditemukan' => $data['lokasi_ditemukan'],
             'waktu_ditemukan' => $data['waktu_ditemukan'],
-            'status_barang' => BarangTemuan::STATUS[0],
+            'status_barang' => BarangTemuan::STATUS_TERSIMPAN,
         ]);
 
         return redirect()
@@ -190,7 +190,7 @@ class BarangTemuanController extends Controller
     private function resolvePenemu(array $data): Penemu
     {
         return Penemu::firstOrCreate([
-            'nim' => $data['status_penemu'] === Penemu::STATUS[1] ? ($data['nim'] ?? null) : null,
+            'nim' => $data['status_penemu'] === Penemu::STATUS_MAHASISWA ? ($data['nim'] ?? null) : null,
             'nama_penemu' => $data['nama_penemu'],
             'status_penemu' => $data['status_penemu'],
         ]);
