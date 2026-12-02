@@ -7,7 +7,6 @@ import {
     Transition,
     TransitionChild,
 } from '@headlessui/react';
-import LaravelLogo from '@/Components/LaravelLogo';
 import ThemeToggle from '@/Components/ThemeToggle';
 
 export default function Navbar() {
@@ -102,14 +101,18 @@ export default function Navbar() {
             <header className="glass-nav sticky top-0 z-30 border-b transition-colors duration-200 print:hidden">
                 <nav className="mx-auto flex h-16 max-w-[1600px] items-center justify-between px-4 sm:px-6 lg:px-8 xl:px-6 2xl:px-8">
                     {/* Kiri: Logo + menu navigasi */}
-                    <div className="flex items-center gap-3 lg:gap-4">
+                    <div className="flex items-center gap-2 sm:gap-3 lg:gap-4">
                         <Link
                             href="/"
                             onClick={closeMobileMenu}
-                            className="flex items-center text-[#e11d48] transition hover:opacity-85 dark:text-[#f38ba8]"
-                            aria-label="Beranda"
+                            className="flex shrink-0 items-center transition hover:opacity-85"
+                            aria-label="Beranda FILKOM UB"
                         >
-                            <LaravelLogo className="h-8 w-auto" />
+                            <img
+                                src="/logo_filkom.webp"
+                                alt="Logo FILKOM UB"
+                                className="h-6 w-auto shrink-0 object-contain sm:h-8"
+                            />
                         </Link>
 
                         {isLoggedIn ? (
