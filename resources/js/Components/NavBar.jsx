@@ -173,7 +173,7 @@ export default function Navbar() {
                                 <button
                                     type="button"
                                     onClick={openLogoutModal}
-                                    className="whitespace-nowrap rounded-lg border border-[#45475a] px-3.5 py-2 text-sm font-medium text-[#f38ba8] transition hover:bg-[#313244]"
+                                    className="whitespace-nowrap rounded-lg border border-[#ccd0da] bg-white px-3.5 py-2 text-sm font-medium text-[#e11d48] transition hover:border-[#e11d48]/40 hover:bg-[#ffe4e6]/70 dark:border-[#45475a] dark:bg-transparent dark:text-[#f38ba8] dark:hover:border-[#45475a] dark:hover:bg-[#313244]"
                                 >
                                     Log out
                                 </button>
@@ -270,8 +270,8 @@ export default function Navbar() {
                                     onClick={closeMobileMenu}
                                     className={`rounded-lg px-3.5 py-2 text-sm font-medium transition ${
                                         isProfile
-                                            ? 'bg-[#ede9fe] text-[#7c3aed] dark:bg-[#313244] dark:text-[#cba6f7]'
-                                            : 'text-[#4c4f69] hover:bg-[#e6e9ef] hover:text-[#7c3aed] dark:text-[#cdd6f4] dark:hover:bg-[#313244] dark:hover:text-[#b4befe]'
+                                            ? 'bg-[#dbeafe] text-[#1d4ed8] dark:bg-[#313244] dark:text-[#89b4fa]'
+                                            : 'text-[#4c4f69] hover:bg-[#e6e9ef] hover:text-[#1d4ed8] dark:text-[#cdd6f4] dark:hover:bg-[#313244] dark:hover:text-[#74c7ec]'
                                     }`}
                                 >
                                     Profil
@@ -281,8 +281,8 @@ export default function Navbar() {
                                     onClick={closeMobileMenu}
                                     className={`rounded-lg px-4 py-2 text-sm font-semibold transition ${
                                         isRegister
-                                            ? 'bg-[#7c3aed] text-white dark:bg-[#b4befe] dark:text-[#11111b]'
-                                            : 'bg-[#8839ef] text-white hover:bg-[#7c3aed] dark:bg-[#cba6f7] dark:text-[#11111b] dark:hover:bg-[#b4befe]'
+                                            ? 'bg-[#1d4ed8] text-white dark:bg-[#74c7ec] dark:text-[#11111b]'
+                                            : 'bg-[#1e66f5] text-white hover:bg-[#1d4ed8] dark:bg-[#89b4fa] dark:text-[#11111b] dark:hover:bg-[#74c7ec]'
                                     }`}
                                 >
                                     Register
@@ -290,7 +290,7 @@ export default function Navbar() {
                                 <button
                                     type="button"
                                     onClick={openLogoutModal}
-                                    className="rounded-lg border border-[#45475a] px-3.5 py-2 text-sm font-medium text-[#f38ba8] transition hover:bg-[#313244]"
+                                    className="rounded-lg border border-[#ccd0da] bg-white px-3.5 py-2 text-sm font-medium text-[#e11d48] transition hover:border-[#e11d48]/40 hover:bg-[#ffe4e6]/70 dark:border-[#45475a] dark:bg-transparent dark:text-[#f38ba8] dark:hover:border-[#45475a] dark:hover:bg-[#313244]"
                                 >
                                     Log out
                                 </button>
@@ -316,7 +316,7 @@ export default function Navbar() {
                         leaveFrom="opacity-100"
                         leaveTo="opacity-0"
                     >
-                        <div className="fixed inset-0 bg-[#11111b]/75 backdrop-blur-sm" />
+                        <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm dark:bg-[#11111b]/75" />
                     </TransitionChild>
 
                     <div className="fixed inset-0 overflow-y-auto p-4">
@@ -330,12 +330,12 @@ export default function Navbar() {
                                 leaveFrom="opacity-100 translate-y-0 scale-100"
                                 leaveTo="opacity-0 translate-y-3 scale-95"
                             >
-                                <DialogPanel className="w-full max-w-sm rounded-2xl border border-[#313244] bg-[#181825] p-6 text-[#cdd6f4] shadow-2xl shadow-[#11111b]/70">
-                                    <DialogTitle className="text-lg font-semibold text-[#cdd6f4]">
+                                <DialogPanel className="w-full max-w-sm rounded-2xl border border-[#ccd0da] bg-white p-6 text-[#1e1e2e] shadow-2xl shadow-slate-900/20 dark:border-[#313244] dark:bg-[#181825] dark:text-[#cdd6f4] dark:shadow-[#11111b]/70">
+                                    <DialogTitle className="text-lg font-semibold text-[#1e1e2e] dark:text-[#cdd6f4]">
                                         Log out
                                     </DialogTitle>
 
-                                    <p className="mt-2 text-sm text-[#a6adc8]">
+                                    <p className="mt-2 text-sm text-[#5c5f77] dark:text-[#a6adc8]">
                                         Are you sure want to log out?
                                     </p>
 
@@ -344,7 +344,7 @@ export default function Navbar() {
                                             type="button"
                                             onClick={closeLogoutModal}
                                             disabled={loggingOut}
-                                            className="rounded-lg border border-[#45475a] px-4 py-2 text-sm font-medium text-[#cdd6f4] transition hover:bg-[#313244] disabled:opacity-50"
+                                            className="rounded-lg border border-[#ccd0da] px-4 py-2 text-sm font-medium text-[#1e1e2e] transition hover:bg-[#e6e9ef] disabled:opacity-50 dark:border-[#45475a] dark:text-[#cdd6f4] dark:hover:bg-[#313244]"
                                         >
                                             Batal
                                         </button>
@@ -352,7 +352,7 @@ export default function Navbar() {
                                             type="button"
                                             onClick={confirmLogout}
                                             disabled={loggingOut}
-                                            className="rounded-lg bg-[#f38ba8] px-4 py-2 text-sm font-semibold text-[#11111b] transition hover:bg-[#eba0ac] disabled:opacity-50"
+                                            className="rounded-lg bg-[#e11d48] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#be123c] disabled:opacity-50 dark:bg-[#f38ba8] dark:text-[#11111b] dark:hover:bg-[#eba0ac]"
                                         >
                                             {loggingOut ? 'Keluar...' : 'Log out'}
                                         </button>

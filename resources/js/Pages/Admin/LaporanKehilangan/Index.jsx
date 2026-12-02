@@ -392,7 +392,7 @@ export default function Index({
                                             preserveScroll
                                             className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
                                                 link.active
-                                                    ? 'border-[#8839ef] bg-[#8839ef] text-white dark:border-[#cba6f7] dark:bg-[#cba6f7] dark:text-[#11111b]'
+                                                    ? 'border-[#1e66f5] bg-[#1e66f5] text-white dark:border-[#89b4fa] dark:bg-[#89b4fa] dark:text-[#11111b]'
                                                     : 'border-[#ccd0da] bg-white text-[#1e1e2e] hover:border-[#bcc0cc] hover:bg-[#e6e9ef] dark:border-[#313244] dark:bg-[#181825] dark:text-[#cdd6f4] dark:hover:border-[#45475a] dark:hover:bg-[#313244]'
                                             }`}
                                         >

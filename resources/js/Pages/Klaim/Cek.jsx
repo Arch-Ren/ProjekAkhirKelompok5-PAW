@@ -69,18 +69,18 @@ export default function Cek({
 
     const statusBadgeMap = {
         [statusKlaim.DIAJUKAN]:
-            'border-[#f9e2af]/30 bg-[#f9e2af]/10 text-[#f9e2af]',
+            'border-amber-500/30 bg-amber-50 text-amber-700 dark:border-[#f9e2af]/30 dark:bg-[#f9e2af]/10 dark:text-[#f9e2af]',
         [statusKlaim.DISETUJUI]:
-            'border-[#a6e3a1]/30 bg-[#a6e3a1]/10 text-[#a6e3a1]',
+            'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:border-[#a6e3a1]/30 dark:bg-[#a6e3a1]/10 dark:text-[#a6e3a1]',
         [statusKlaim.DITOLAK]:
-            'border-[#f38ba8]/30 bg-[#f38ba8]/10 text-[#f38ba8]',
+            'border-rose-500/30 bg-rose-500/10 text-[#e11d48] dark:border-[#f38ba8]/30 dark:bg-[#f38ba8]/10 dark:text-[#f38ba8]',
         [statusKlaim.DIKEMBALIKAN]:
-            'border-[#cba6f7]/30 bg-[#cba6f7]/10 text-[#cba6f7]',
+            'border-[#1e66f5]/30 bg-[#dbeafe] text-[#1d4ed8] dark:border-[#89b4fa]/30 dark:bg-[#89b4fa]/10 dark:text-[#89b4fa]',
     };
 
     const badgeClass =
         statusBadgeMap[klaim?.status_klaim] ??
-        'border-[#45475a] bg-[#313244] text-[#cdd6f4]';
+        'border-[#ccd0da] bg-[#f8fafc] text-[#1e1e2e] dark:border-[#45475a] dark:bg-[#313244] dark:text-[#cdd6f4]';
 
     const isDiajukan = klaim?.status_klaim === statusKlaim.DIAJUKAN;
     const isDisetujui = klaim?.status_klaim === statusKlaim.DISETUJUI;
@@ -125,7 +125,7 @@ export default function Cek({
                 <div>
                     <Link
                         href="/"
-                        className="inline-flex items-center gap-2 rounded-lg border border-[#45475a] bg-[#181825] px-3.5 py-2 text-sm font-medium text-[#cdd6f4] shadow-sm transition hover:border-[#cba6f7]/60 hover:bg-[#313244] hover:text-[#cba6f7] focus:outline-none focus:ring-2 focus:ring-[#cba6f7]/40"
+                        className="inline-flex items-center gap-2 rounded-lg border border-[#ccd0da] bg-white px-3.5 py-2 text-sm font-medium text-[#1e1e2e] shadow-sm transition hover:border-[#1e66f5]/50 hover:bg-[#dbeafe] hover:text-[#1d4ed8] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/40 dark:border-[#45475a] dark:bg-[#181825] dark:text-[#cdd6f4] dark:hover:border-[#89b4fa]/60 dark:hover:bg-[#313244] dark:hover:text-[#89b4fa] dark:focus:ring-[#89b4fa]/40"
                     >
                         <svg
                             className="h-4 w-4 shrink-0"
@@ -144,17 +144,17 @@ export default function Cek({
                         <span>Kembali ke Beranda</span>
                     </Link>
 
-                    <h1 className="mt-4 text-xl font-bold tracking-tight text-[#cdd6f4] sm:text-2xl">
+                    <h1 className="mt-4 text-xl font-bold tracking-tight text-[#1e1e2e] sm:text-2xl dark:text-[#cdd6f4]">
                         Cek Status Klaim
                     </h1>
-                    <p className="mt-1 text-sm text-[#a6adc8]">
+                    <p className="mt-1 text-sm text-[#5c5f77] dark:text-[#a6adc8]">
                         Masukkan kode klaim yang Anda terima saat pengajuan
                         untuk melihat perkembangan verifikasi petugas.
                     </p>
                 </div>
 
                 {/* Form Pencarian Kode Klaim */}
-                <section className="rounded-2xl border border-[#313244] bg-[#181825] p-5 shadow-xl shadow-[#11111b]/40 sm:p-6">
+                <section className="rounded-2xl border border-[#ccd0da] bg-white p-5 shadow-xl shadow-slate-900/5 transition-colors duration-200 sm:p-6 dark:border-[#313244] dark:bg-[#181825] dark:shadow-[#11111b]/40">
                     <form
                         onSubmit={handleSearch}
                         className="flex flex-col gap-3 sm:flex-row sm:items-center"
@@ -164,11 +164,11 @@ export default function Cek({
                             value={kodeInput}
                             onChange={(e) => setKodeInput(e.target.value)}
                             placeholder="Masukkan kode klaim (contoh: KLM-000001)"
-                            className="w-full rounded-lg border border-[#45475a] bg-[#1e1e2e] px-4 py-2.5 font-mono text-sm uppercase text-[#cdd6f4] placeholder:font-sans placeholder:normal-case placeholder:text-[#6c7086] transition focus:border-[#cba6f7] focus:outline-none focus:ring-2 focus:ring-[#cba6f7]/40"
+                            className="w-full rounded-lg border border-[#ccd0da] bg-[#f8fafc] px-4 py-2.5 font-mono text-sm uppercase text-[#1e1e2e] transition placeholder:font-sans placeholder:normal-case placeholder:text-[#8c8fa1] focus:border-[#1e66f5] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/30 dark:border-[#45475a] dark:bg-[#1e1e2e] dark:text-[#cdd6f4] dark:placeholder:text-[#6c7086] dark:focus:border-[#89b4fa] dark:focus:ring-[#89b4fa]/40"
                         />
                         <button
                             type="submit"
-                            className="shrink-0 rounded-lg bg-[#cba6f7] px-5 py-2.5 text-sm font-semibold text-[#11111b] shadow-sm transition hover:bg-[#b4befe]"
+                            className="shrink-0 rounded-lg bg-[#1e66f5] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1d4ed8] dark:bg-[#89b4fa] dark:text-[#11111b] dark:hover:bg-[#74c7ec]"
                         >
                             Cek Status
                         </button>
@@ -177,15 +177,15 @@ export default function Cek({
 
                 {/* Hasil Tidak Ditemukan */}
                 {sudahDicari && !klaim && (
-                    <section className="rounded-2xl border border-[#313244] bg-[#181825] px-6 py-12 text-center shadow-xl shadow-[#11111b]/40">
-                        <p className="text-base font-semibold text-[#cdd6f4]">
+                    <section className="rounded-2xl border border-[#ccd0da] bg-white px-6 py-12 text-center shadow-xl shadow-slate-900/5 transition-colors duration-200 dark:border-[#313244] dark:bg-[#181825] dark:shadow-[#11111b]/40">
+                        <p className="text-base font-semibold text-[#1e1e2e] dark:text-[#cdd6f4]">
                             Kode klaim{' '}
-                            <span className="font-mono text-[#f38ba8]">
+                            <span className="font-mono text-[#e11d48] dark:text-[#f38ba8]">
                                 {kode}
                             </span>{' '}
                             tidak ditemukan.
                         </p>
-                        <p className="mt-1.5 text-xs text-[#a6adc8]">
+                        <p className="mt-1.5 text-xs text-[#5c5f77] dark:text-[#a6adc8]">
                             Pastikan penulisan kode klaim sudah benar (atau
                             klaim mungkin sebelumnya telah dibatalkan).
                         </p>
@@ -194,13 +194,13 @@ export default function Cek({
 
                 {/* Hasil Ditemukan */}
                 {klaim && (
-                    <section className="space-y-5 rounded-2xl border border-[#313244] bg-[#181825] p-5 shadow-xl shadow-[#11111b]/40 sm:p-6">
-                        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#313244] pb-4">
+                    <section className="space-y-5 rounded-2xl border border-[#ccd0da] bg-white p-5 shadow-xl shadow-slate-900/5 transition-colors duration-200 sm:p-6 dark:border-[#313244] dark:bg-[#181825] dark:shadow-[#11111b]/40">
+                        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e6e9ef] pb-4 dark:border-[#313244]">
                             <div>
-                                <p className="text-xs font-semibold uppercase tracking-wider text-[#a6adc8]">
+                                <p className="text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:text-[#a6adc8]">
                                     Kode Klaim
                                 </p>
-                                <p className="mt-0.5 font-mono text-lg font-bold text-[#b4befe]">
+                                <p className="mt-0.5 font-mono text-lg font-bold text-[#1e66f5] dark:text-[#89b4fa]">
                                     {klaim.kode_klaim}
                                 </p>
                             </div>
@@ -213,7 +213,7 @@ export default function Cek({
 
                         {/* Pesan Status Kontekstual */}
                         {isDiajukan && (
-                            <div className="rounded-xl border border-[#f9e2af]/30 bg-[#f9e2af]/10 p-4 text-sm text-[#f9e2af]">
+                            <div className="rounded-xl border border-amber-500/30 bg-amber-50 p-4 text-sm text-amber-800 dark:border-[#f9e2af]/30 dark:bg-[#f9e2af]/10 dark:text-[#f9e2af]">
                                 Pengajuan klaim Anda sedang menunggu verifikasi
                                 oleh petugas keamanan. Hasil verifikasi akan
                                 dikirim ke email mahasiswa Anda.
@@ -221,11 +221,11 @@ export default function Cek({
                         )}
 
                         {isDisetujui && (
-                            <div className="rounded-xl border border-[#a6e3a1]/30 bg-[#a6e3a1]/10 p-4 text-sm text-[#a6e3a1]">
+                            <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm text-emerald-700 dark:border-[#a6e3a1]/30 dark:bg-[#a6e3a1]/10 dark:text-[#a6e3a1]">
                                 <p className="font-semibold">
                                     Klaim Anda Disetujui!
                                 </p>
-                                <p className="mt-1 text-xs text-[#cdd6f4]">
+                                <p className="mt-1 text-xs text-[#1e1e2e] dark:text-[#cdd6f4]">
                                     Silakan datang ke{' '}
                                     <span className="font-semibold">
                                         Pos Keamanan Gedung F Lantai 1 FILKOM UB
@@ -237,11 +237,11 @@ export default function Cek({
                         )}
 
                         {isDitolak && (
-                            <div className="rounded-xl border border-[#f38ba8]/30 bg-[#f38ba8]/10 p-4 text-sm">
-                                <p className="font-semibold text-[#f38ba8]">
+                            <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-4 text-sm dark:border-[#f38ba8]/30 dark:bg-[#f38ba8]/10">
+                                <p className="font-semibold text-[#e11d48] dark:text-[#f38ba8]">
                                     Klaim Ditolak
                                 </p>
-                                <p className="mt-1 whitespace-pre-line text-xs text-[#cdd6f4]">
+                                <p className="mt-1 whitespace-pre-line text-xs text-[#1e1e2e] dark:text-[#cdd6f4]">
                                     Alasan:{' '}
                                     {klaim.alasan_penolakan ||
                                         'Bukti atau ciri barang belum sesuai.'}
@@ -250,12 +250,12 @@ export default function Cek({
                         )}
 
                         {isDikembalikan && (
-                            <div className="rounded-xl border border-[#cba6f7]/30 bg-[#cba6f7]/10 p-4 text-sm">
-                                <p className="font-semibold text-[#cba6f7]">
+                            <div className="rounded-xl border border-[#1e66f5]/30 bg-[#eff6ff] p-4 text-sm dark:border-[#89b4fa]/30 dark:bg-[#89b4fa]/10">
+                                <p className="font-semibold text-[#1d4ed8] dark:text-[#89b4fa]">
                                     Barang Sudah Dikembalikan
                                 </p>
                                 {klaim.serah_terima && (
-                                    <p className="mt-1 text-xs text-[#cdd6f4]">
+                                    <p className="mt-1 text-xs text-[#1e1e2e] dark:text-[#cdd6f4]">
                                         Diserahterimakan pada{' '}
                                         {formatWaktu(
                                             klaim.serah_terima
@@ -274,13 +274,13 @@ export default function Cek({
                         {/* Detail Klaim & Barang (Hanya Data Publik) */}
                         <dl className="grid grid-cols-1 gap-4 text-sm sm:grid-cols-2">
                             <div>
-                                <dt className="text-xs font-semibold uppercase tracking-wider text-[#a6adc8]">
+                                <dt className="text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:text-[#a6adc8]">
                                     Pengklaim
                                 </dt>
-                                <dd className="mt-1 font-medium text-[#cdd6f4]">
+                                <dd className="mt-1 font-medium text-[#1e1e2e] dark:text-[#cdd6f4]">
                                     {klaim.mahasiswa?.nama || '-'}
                                 </dd>
-                                <dd className="font-mono text-xs text-[#a6adc8]">
+                                <dd className="font-mono text-xs text-[#5c5f77] dark:text-[#a6adc8]">
                                     {klaim.nim_pengklaim}
                                     {klaim.mahasiswa?.prodi
                                         ? ` • ${klaim.mahasiswa.prodi}`
@@ -289,39 +289,39 @@ export default function Cek({
                             </div>
 
                             <div>
-                                <dt className="text-xs font-semibold uppercase tracking-wider text-[#a6adc8]">
+                                <dt className="text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:text-[#a6adc8]">
                                     Tanggal Pengajuan
                                 </dt>
-                                <dd className="mt-1 text-[#cdd6f4]">
+                                <dd className="mt-1 text-[#1e1e2e] dark:text-[#cdd6f4]">
                                     {formatTanggal(klaim.tanggal_klaim)}
                                 </dd>
                             </div>
 
                             <div>
-                                <dt className="text-xs font-semibold uppercase tracking-wider text-[#a6adc8]">
+                                <dt className="text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:text-[#a6adc8]">
                                     Barang Temuan
                                 </dt>
-                                <dd className="mt-1 font-medium text-[#cdd6f4]">
+                                <dd className="mt-1 font-medium text-[#1e1e2e] dark:text-[#cdd6f4]">
                                     {klaim.barang_temuan?.deskripsi_singkat ||
                                         '-'}
                                 </dd>
                             </div>
 
                             <div>
-                                <dt className="text-xs font-semibold uppercase tracking-wider text-[#a6adc8]">
+                                <dt className="text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:text-[#a6adc8]">
                                     Lokasi Ditemukan
                                 </dt>
-                                <dd className="mt-1 text-[#cdd6f4]">
+                                <dd className="mt-1 text-[#1e1e2e] dark:text-[#cdd6f4]">
                                     {klaim.barang_temuan?.lokasi_ditemukan ||
                                         '-'}
                                 </dd>
                             </div>
 
                             <div className="sm:col-span-2">
-                                <dt className="text-xs font-semibold uppercase tracking-wider text-[#a6adc8]">
+                                <dt className="text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:text-[#a6adc8]">
                                     Deskripsi Ciri yang Diajukan
                                 </dt>
-                                <dd className="mt-1.5 whitespace-pre-line rounded-xl border border-[#313244] bg-[#1e1e2e]/70 p-3.5 text-sm text-[#cdd6f4]">
+                                <dd className="mt-1.5 whitespace-pre-line rounded-xl border border-[#e6e9ef] bg-[#f8fafc] p-3.5 text-sm text-[#1e1e2e] dark:border-[#313244] dark:bg-[#1e1e2e]/70 dark:text-[#cdd6f4]">
                                     {klaim.deskripsi_ciri || '-'}
                                 </dd>
                             </div>
@@ -329,15 +329,15 @@ export default function Cek({
 
                         {/* Aksi Batalkan Klaim (Hanya jika masih Diajukan) */}
                         {isDiajukan && (
-                            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#313244] pt-4">
-                                <p className="text-xs text-[#a6adc8]">
+                            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#e6e9ef] pt-4 dark:border-[#313244]">
+                                <p className="text-xs text-[#5c5f77] dark:text-[#a6adc8]">
                                     Salah pilih barang? Klaim masih bisa
                                     dibatalkan selama belum diverifikasi.
                                 </p>
                                 <button
                                     type="button"
                                     onClick={() => setShowCancelModal(true)}
-                                    className="rounded-lg border border-[#f38ba8]/50 bg-[#f38ba8]/15 px-4 py-2 text-xs font-semibold text-[#f38ba8] transition hover:border-[#f38ba8] hover:bg-[#f38ba8]/25"
+                                    className="rounded-lg border border-rose-500/40 bg-rose-50 px-4 py-2 text-xs font-semibold text-[#e11d48] transition hover:border-[#e11d48] hover:bg-rose-100 dark:border-[#f38ba8]/50 dark:bg-[#f38ba8]/15 dark:text-[#f38ba8] dark:hover:border-[#f38ba8] dark:hover:bg-[#f38ba8]/25"
                                 >
                                     Batalkan Klaim
                                 </button>
@@ -363,7 +363,7 @@ export default function Cek({
                         leaveFrom="opacity-100"
                         leaveTo="opacity-0"
                     >
-                        <div className="fixed inset-0 bg-[#11111b]/75 backdrop-blur-sm" />
+                        <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm dark:bg-[#11111b]/75" />
                     </TransitionChild>
 
                     <div className="fixed inset-0 overflow-y-auto p-4">
@@ -377,14 +377,14 @@ export default function Cek({
                                 leaveFrom="opacity-100 translate-y-0 scale-100"
                                 leaveTo="opacity-0 translate-y-3 scale-95"
                             >
-                                <DialogPanel className="w-full max-w-sm rounded-2xl border border-[#313244] bg-[#181825] p-6 text-[#cdd6f4] shadow-2xl shadow-[#11111b]/70">
-                                    <DialogTitle className="text-lg font-semibold text-[#cdd6f4]">
+                                <DialogPanel className="w-full max-w-sm rounded-2xl border border-[#ccd0da] bg-white p-6 text-[#1e1e2e] shadow-2xl shadow-slate-900/20 dark:border-[#313244] dark:bg-[#181825] dark:text-[#cdd6f4] dark:shadow-[#11111b]/70">
+                                    <DialogTitle className="text-lg font-semibold text-[#1e1e2e] dark:text-[#cdd6f4]">
                                         Batalkan Pengajuan Klaim?
                                     </DialogTitle>
 
-                                    <p className="mt-2 text-sm text-[#a6adc8]">
+                                    <p className="mt-2 text-sm text-[#5c5f77] dark:text-[#a6adc8]">
                                         Yakin ingin membatalkan klaim{' '}
-                                        <span className="font-mono font-semibold text-[#cdd6f4]">
+                                        <span className="font-mono font-semibold text-[#1e1e2e] dark:text-[#cdd6f4]">
                                             {klaim?.kode_klaim}
                                         </span>
                                         ? Data pengajuan dan bukti klaim akan
@@ -398,7 +398,7 @@ export default function Cek({
                                                 setShowCancelModal(false)
                                             }
                                             disabled={canceling}
-                                            className="rounded-lg border border-[#45475a] px-4 py-2 text-sm font-medium text-[#cdd6f4] transition hover:bg-[#313244] disabled:opacity-50"
+                                            className="rounded-lg border border-[#ccd0da] px-4 py-2 text-sm font-medium text-[#1e1e2e] transition hover:bg-[#e6e9ef] disabled:opacity-50 dark:border-[#45475a] dark:text-[#cdd6f4] dark:hover:bg-[#313244]"
                                         >
                                             Tidak
                                         </button>
@@ -406,7 +406,7 @@ export default function Cek({
                                             type="button"
                                             onClick={confirmCancel}
                                             disabled={canceling}
-                                            className="rounded-lg bg-[#f38ba8] px-4 py-2 text-sm font-semibold text-[#11111b] transition hover:bg-[#eba0ac] disabled:opacity-50"
+                                            className="rounded-lg bg-[#e11d48] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#be123c] disabled:opacity-50 dark:bg-[#f38ba8] dark:text-[#11111b] dark:hover:bg-[#eba0ac]"
                                         >
                                             {canceling
                                                 ? 'Membatalkan...'

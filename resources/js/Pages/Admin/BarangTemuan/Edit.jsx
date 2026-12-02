@@ -93,7 +93,7 @@ export default function Edit({
     const hasTindakLanjut = data.tindak_lanjut.trim().length > 0;
 
     const inputClass =
-        'mt-1.5 block w-full rounded-lg border border-[#45475a] bg-[#1e1e2e] px-3.5 py-2.5 text-sm text-[#cdd6f4] placeholder-[#6c7086] shadow-sm transition focus:border-[#cba6f7] focus:outline-none focus:ring-2 focus:ring-[#cba6f7]/40';
+        'mt-1.5 block w-full rounded-lg border border-[#ccd0da] bg-[#f8fafc] px-3.5 py-2.5 text-sm text-[#1e1e2e] placeholder-[#8c8fa1] shadow-sm transition focus:border-[#1e66f5] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/30 [color-scheme:light] dark:border-[#45475a] dark:bg-[#1e1e2e] dark:text-[#cdd6f4] dark:placeholder-[#6c7086] dark:focus:border-[#89b4fa] dark:focus:ring-[#89b4fa]/40 dark:[color-scheme:dark]';
 
     return (
         <MainLayout title={`Edit Barang Temuan #${barang?.id_barang ?? ''}`}>
@@ -104,7 +104,7 @@ export default function Edit({
                             'admin.barang-temuan.show',
                             barang.id_barang,
                         )}
-                        className="inline-flex items-center gap-2 rounded-lg border border-[#45475a] bg-[#181825] px-3.5 py-2 text-sm font-medium text-[#cdd6f4] shadow-sm transition hover:border-[#cba6f7]/60 hover:bg-[#313244] hover:text-[#cba6f7] focus:outline-none focus:ring-2 focus:ring-[#cba6f7]/40"
+                        className="inline-flex items-center gap-2 rounded-lg border border-[#ccd0da] bg-white px-3.5 py-2 text-sm font-medium text-[#1e1e2e] shadow-sm transition hover:border-[#1e66f5]/50 hover:bg-[#dbeafe] hover:text-[#1d4ed8] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/40 dark:border-[#45475a] dark:bg-[#181825] dark:text-[#cdd6f4] dark:hover:border-[#89b4fa]/60 dark:hover:bg-[#313244] dark:hover:text-[#89b4fa] dark:focus:ring-[#89b4fa]/40"
                     >
                         <svg
                             className="h-4 w-4 shrink-0"
@@ -123,10 +123,10 @@ export default function Edit({
                         <span>Kembali ke Detail Barang</span>
                     </Link>
 
-                    <h1 className="mt-4 text-xl font-bold tracking-tight text-[#cdd6f4] sm:text-2xl">
+                    <h1 className="mt-4 text-xl font-bold tracking-tight text-[#1e1e2e] sm:text-2xl dark:text-[#cdd6f4]">
                         Edit Barang Temuan #{barang?.id_barang}
                     </h1>
-                    <p className="mt-1 text-sm text-[#a6adc8]">
+                    <p className="mt-1 text-sm text-[#5c5f77] dark:text-[#a6adc8]">
                         Perbarui informasi barang, status penyimpanan, catatan
                         tindak lanjut, atau data penemu.
                     </p>
@@ -134,15 +134,15 @@ export default function Edit({
 
                 <form
                     onSubmit={submit}
-                    className="space-y-6 rounded-2xl border border-[#313244] bg-[#181825] p-5 shadow-xl shadow-[#11111b]/40 sm:p-6"
+                    className="space-y-6 rounded-2xl border border-[#ccd0da] bg-white p-5 shadow-xl shadow-slate-900/5 transition-colors duration-200 sm:p-6 dark:border-[#313244] dark:bg-[#181825] dark:shadow-[#11111b]/40"
                 >
                     {/* Bagian 1: Informasi Barang */}
                     <div className="space-y-5">
-                        <div className="border-b border-[#313244] pb-3">
-                            <h2 className="text-base font-semibold text-[#cdd6f4]">
+                        <div className="border-b border-[#e6e9ef] pb-3 dark:border-[#313244]">
+                            <h2 className="text-base font-semibold text-[#1e1e2e] dark:text-[#cdd6f4]">
                                 Informasi Barang Temuan
                             </h2>
-                            <p className="mt-0.5 text-xs text-[#a6adc8]">
+                            <p className="mt-0.5 text-xs text-[#5c5f77] dark:text-[#a6adc8]">
                                 Biarkan input foto kosong jika tidak ingin
                                 mengganti foto saat ini.
                             </p>
@@ -166,7 +166,7 @@ export default function Edit({
                             <InputLabel
                                 htmlFor="deskripsi_singkat"
                                 value="Deskripsi Singkat (Publik)"
-                                className="!text-[#cdd6f4]"
+                                className="!text-[#1e1e2e] dark:!text-[#cdd6f4]"
                             />
                             <textarea
                                 id="deskripsi_singkat"
@@ -182,7 +182,7 @@ export default function Edit({
                             />
                             <InputError
                                 message={errors.deskripsi_singkat}
-                                className="mt-2 !text-[#f38ba8]"
+                                className="mt-2 !text-[#e11d48] dark:!text-[#f38ba8]"
                             />
                         </div>
 
@@ -190,7 +190,7 @@ export default function Edit({
                             <InputLabel
                                 htmlFor="ciri_khusus"
                                 value="Ciri Khusus Barang (Privat Admin)"
-                                className="!text-[#cdd6f4]"
+                                className="!text-[#1e1e2e] dark:!text-[#cdd6f4]"
                             />
                             <textarea
                                 id="ciri_khusus"
@@ -205,7 +205,7 @@ export default function Edit({
                             />
                             <InputError
                                 message={errors.ciri_khusus}
-                                className="mt-2 !text-[#f38ba8]"
+                                className="mt-2 !text-[#e11d48] dark:!text-[#f38ba8]"
                             />
                         </div>
 
@@ -214,7 +214,7 @@ export default function Edit({
                                 <InputLabel
                                     htmlFor="lokasi_ditemukan"
                                     value="Lokasi Ditemukan"
-                                    className="!text-[#cdd6f4]"
+                                    className="!text-[#1e1e2e] dark:!text-[#cdd6f4]"
                                 />
                                 <select
                                     id="lokasi_ditemukan"
@@ -238,7 +238,7 @@ export default function Edit({
                                 </select>
                                 <InputError
                                     message={errors.lokasi_ditemukan}
-                                    className="mt-2 !text-[#f38ba8]"
+                                    className="mt-2 !text-[#e11d48] dark:!text-[#f38ba8]"
                                 />
                             </div>
 
@@ -246,7 +246,7 @@ export default function Edit({
                                 <InputLabel
                                     htmlFor="waktu_ditemukan"
                                     value="Waktu Ditemukan"
-                                    className="!text-[#cdd6f4]"
+                                    className="!text-[#1e1e2e] dark:!text-[#cdd6f4]"
                                 />
                                 <input
                                     id="waktu_ditemukan"
@@ -260,23 +260,23 @@ export default function Edit({
                                         )
                                     }
                                     required
-                                    className={`${inputClass} [color-scheme:dark]`}
+                                    className={inputClass}
                                 />
                                 <InputError
                                     message={errors.waktu_ditemukan}
-                                    className="mt-2 !text-[#f38ba8]"
+                                    className="mt-2 !text-[#e11d48] dark:!text-[#f38ba8]"
                                 />
                             </div>
                         </div>
                     </div>
 
                     {/* Bagian 2: Status & Tindak Lanjut */}
-                    <div className="space-y-5 border-t border-[#313244] pt-6">
+                    <div className="space-y-5 border-t border-[#e6e9ef] pt-6 dark:border-[#313244]">
                         <div>
-                            <h2 className="text-base font-semibold text-[#cdd6f4]">
+                            <h2 className="text-base font-semibold text-[#1e1e2e] dark:text-[#cdd6f4]">
                                 Status &amp; Tindak Lanjut
                             </h2>
-                            <p className="mt-0.5 text-xs text-[#a6adc8]">
+                            <p className="mt-0.5 text-xs text-[#5c5f77] dark:text-[#a6adc8]">
                                 Status selain {statusBarangList[0] || 'Tersimpan'}{' '}
                                 otomatis disembunyikan dari katalog publik.
                             </p>
@@ -287,7 +287,7 @@ export default function Edit({
                                 <InputLabel
                                     htmlFor="status_barang"
                                     value="Status Barang"
-                                    className="!text-[#cdd6f4]"
+                                    className="!text-[#1e1e2e] dark:!text-[#cdd6f4]"
                                 />
                                 <select
                                     id="status_barang"
@@ -307,7 +307,7 @@ export default function Edit({
                                 </select>
                                 <InputError
                                     message={errors.status_barang}
-                                    className="mt-2 !text-[#f38ba8]"
+                                    className="mt-2 !text-[#e11d48] dark:!text-[#f38ba8]"
                                 />
                             </div>
 
@@ -315,7 +315,7 @@ export default function Edit({
                                 <InputLabel
                                     htmlFor="tanggal_tindak_lanjut"
                                     value={`Tanggal Tindak Lanjut${hasTindakLanjut ? ' (Wajib)' : ' (Opsional)'}`}
-                                    className="!text-[#cdd6f4]"
+                                    className="!text-[#1e1e2e] dark:!text-[#cdd6f4]"
                                 />
                                 <input
                                     id="tanggal_tindak_lanjut"
@@ -329,11 +329,11 @@ export default function Edit({
                                         )
                                     }
                                     required={hasTindakLanjut}
-                                    className={`${inputClass} [color-scheme:dark]`}
+                                    className={inputClass}
                                 />
                                 <InputError
                                     message={errors.tanggal_tindak_lanjut}
-                                    className="mt-2 !text-[#f38ba8]"
+                                    className="mt-2 !text-[#e11d48] dark:!text-[#f38ba8]"
                                 />
                             </div>
                         </div>
@@ -342,7 +342,7 @@ export default function Edit({
                             <InputLabel
                                 htmlFor="tindak_lanjut"
                                 value="Keterangan Tindak Lanjut (Opsional)"
-                                className="!text-[#cdd6f4]"
+                                className="!text-[#1e1e2e] dark:!text-[#cdd6f4]"
                             />
                             <input
                                 id="tindak_lanjut"
@@ -358,15 +358,15 @@ export default function Edit({
                             />
                             <InputError
                                 message={errors.tindak_lanjut}
-                                className="mt-2 !text-[#f38ba8]"
+                                className="mt-2 !text-[#e11d48] dark:!text-[#f38ba8]"
                             />
                         </div>
                     </div>
 
                     {/* Bagian 3: Data Penemu */}
-                    <div className="space-y-5 border-t border-[#313244] pt-6">
+                    <div className="space-y-5 border-t border-[#e6e9ef] pt-6 dark:border-[#313244]">
                         <div>
-                            <h2 className="text-base font-semibold text-[#cdd6f4]">
+                            <h2 className="text-base font-semibold text-[#1e1e2e] dark:text-[#cdd6f4]">
                                 Data Penemu (Privat)
                             </h2>
                         </div>
@@ -376,7 +376,7 @@ export default function Edit({
                                 <InputLabel
                                     htmlFor="status_penemu"
                                     value="Status Penemu"
-                                    className="!text-[#cdd6f4]"
+                                    className="!text-[#1e1e2e] dark:!text-[#cdd6f4]"
                                 />
                                 <select
                                     id="status_penemu"
@@ -396,7 +396,7 @@ export default function Edit({
                                 </select>
                                 <InputError
                                     message={errors.status_penemu}
-                                    className="mt-2 !text-[#f38ba8]"
+                                    className="mt-2 !text-[#e11d48] dark:!text-[#f38ba8]"
                                 />
                             </div>
 
@@ -404,7 +404,7 @@ export default function Edit({
                                 <InputLabel
                                     htmlFor="nama_penemu"
                                     value="Nama Penemu"
-                                    className="!text-[#cdd6f4]"
+                                    className="!text-[#1e1e2e] dark:!text-[#cdd6f4]"
                                 />
                                 <input
                                     id="nama_penemu"
@@ -420,7 +420,7 @@ export default function Edit({
                                 />
                                 <InputError
                                     message={errors.nama_penemu}
-                                    className="mt-2 !text-[#f38ba8]"
+                                    className="mt-2 !text-[#e11d48] dark:!text-[#f38ba8]"
                                 />
                             </div>
                         </div>
@@ -430,7 +430,7 @@ export default function Edit({
                                 <InputLabel
                                     htmlFor="nim"
                                     value="NIM Penemu (Mahasiswa)"
-                                    className="!text-[#cdd6f4]"
+                                    className="!text-[#1e1e2e] dark:!text-[#cdd6f4]"
                                 />
                                 <input
                                     id="nim"
@@ -446,26 +446,26 @@ export default function Edit({
                                 />
                                 <InputError
                                     message={errors.nim}
-                                    className="mt-2 !text-[#f38ba8]"
+                                    className="mt-2 !text-[#e11d48] dark:!text-[#f38ba8]"
                                 />
                             </div>
                         )}
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-end gap-3 border-t border-[#313244] pt-5">
+                    <div className="flex flex-wrap items-center justify-end gap-3 border-t border-[#e6e9ef] pt-5 dark:border-[#313244]">
                         <Link
                             href={route(
                                 'admin.barang-temuan.show',
                                 barang.id_barang,
                             )}
-                            className="rounded-lg border border-[#45475a] px-4 py-2 text-sm font-medium text-[#cdd6f4] transition hover:bg-[#313244]"
+                            className="rounded-lg border border-[#ccd0da] px-4 py-2 text-sm font-medium text-[#1e1e2e] transition hover:bg-[#e6e9ef] dark:border-[#45475a] dark:text-[#cdd6f4] dark:hover:bg-[#313244]"
                         >
                             Batal
                         </Link>
                         <button
                             type="submit"
                             disabled={processing || convertingImage}
-                            className="rounded-lg bg-[#cba6f7] px-5 py-2 text-sm font-semibold text-[#11111b] shadow-sm transition hover:bg-[#b4befe] disabled:opacity-50"
+                            className="rounded-lg bg-[#1e66f5] px-5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1d4ed8] disabled:opacity-50 dark:bg-[#89b4fa] dark:text-[#11111b] dark:hover:bg-[#74c7ec]"
                         >
                             {convertingImage
                                 ? 'Mengonversi Gambar...'
