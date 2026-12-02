@@ -45,7 +45,63 @@ function formatWaktu(value) {
     }).format(parsed);
 }
 
-export default function Show({ laporan }) {
+function resolveFotoUrl(item) {
+    if (item?.foto_url) {
+        return item.foto_url;
+    }
+
+    const path = item?.foto_barang;
+    if (!path) {
+        return null;
+    }
+
+    if (
+        path.startsWith('http://') ||
+        path.startsWith('https://') ||
+        path.startsWith('/')
+    ) {
+        return path;
+    }
+
+    return `/storage/${path}`;
+}
+
+function SimilarThumb({ item }) {
+    const [failed, setFailed] = useState(false);
+    const url = resolveFotoUrl(item);
+
+    if (!url || failed) {
+        return (
+            <div className="flex h-16 w-20 shrink-0 items-center justify-center rounded-xl border border-dashed border-[#45475a] bg-[#1e1e2e]/80 text-[#6c7086]">
+                <svg
+                    className="h-6 w-6"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    strokeWidth={1.6}
+                    stroke="currentColor"
+                    aria-hidden="true"
+                >
+                    <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"
+                    />
+                </svg>
+            </div>
+        );
+    }
+
+    return (
+        <img
+            src={url}
+            alt={item?.deskripsi_singkat || 'Foto barang temuan'}
+            onError={() => setFailed(true)}
+            className="h-16 w-20 shrink-0 rounded-xl border border-[#313244] bg-[#11111b] object-cover"
+        />
+    );
+}
+
+export default function Show({ laporan, barangMirip = [] }) {
     const [showDeleteModal, setShowDeleteModal] = useState(false);
     const [deleting, setDeleting] = useState(false);
 
@@ -173,14 +229,101 @@ export default function Show({ laporan }) {
                     </dl>
                 </div>
 
-                {/* Catatan integrasi Barang Temuan */}
-                <div className="rounded-xl border border-dashed border-[#45475a] bg-[#181825]/60 px-4 py-3 text-xs text-[#a6adc8]">
-                    Daftar barang temuan yang mirip akan ditampilkan di bawah ini setelah modul{' '}
-                    <span className="font-medium text-[#cdd6f4]">
-                        Barang Temuan
-                    </span>{' '}
-                    tersedia.
-                </div>
+                {/* Daftar Barang Temuan yang Mirip (Tersimpan) */}
+                <section className="rounded-2xl border border-[#313244] bg-[#181825] p-5 shadow-xl shadow-[#11111b]/40 sm:p-6">
+                    <div className="flex flex-col gap-2 border-b border-[#313244] pb-4 sm:flex-row sm:items-center sm:justify-between">
+                        <div>
+                            <h2 className="text-base font-semibold text-[#cdd6f4]">
+                                Barang Temuan yang Mirip (Tersimpan)
+                            </h2>
+                            <p className="mt-0.5 text-xs text-[#a6adc8]">
+                                Pencocokan otomatis berdasarkan kata kunci
+                                deskripsi/ciri khusus dan perkiraan lokasi
+                                kehilangan.
+                            </p>
+                        </div>
+                        <Link
+                            href={route('admin.barang-temuan.index')}
+                            className="shrink-0 text-xs font-medium text-[#cba6f7] transition hover:text-[#b4befe]"
+                        >
+                            Lihat Semua Barang Temuan →
+                        </Link>
+                    </div>
+
+                    {barangMirip.length === 0 ? (
+                        <div className="py-8 text-center">
+                            <p className="text-sm font-medium text-[#cdd6f4]">
+                                Belum ada barang temuan yang mirip
+                            </p>
+                            <p className="mt-1 text-xs text-[#a6adc8]">
+                                Tidak ditemukan barang berstatus Tersimpan yang
+                                cocok dengan deskripsi maupun perkiraan lokasi
+                                laporan ini.
+                            </p>
+                        </div>
+                    ) : (
+                        <ul className="mt-4 space-y-3">
+                            {barangMirip.map((item) => (
+                                <li
+                                    key={item.id_barang}
+                                    className="flex flex-col gap-4 rounded-xl border border-[#313244] bg-[#1e1e2e]/70 p-4 transition hover:border-[#45475a] sm:flex-row sm:items-center sm:justify-between"
+                                >
+                                    <div className="flex items-start gap-3.5">
+                                        <SimilarThumb item={item} />
+                                        <div className="min-w-0 space-y-1">
+                                            <p className="text-sm font-semibold text-[#cdd6f4]">
+                                                {item.deskripsi_singkat}
+                                            </p>
+                                            {item.ciri_khusus && (
+                                                <p className="line-clamp-1 text-xs text-[#a6adc8]">
+                                                    Ciri khusus (privat):{' '}
+                                                    {item.ciri_khusus}
+                                                </p>
+                                            )}
+                                            <p className="text-xs text-[#a6adc8]">
+                                                Lokasi:{' '}
+                                                <span className="text-[#cdd6f4]">
+                                                    {item.lokasi_ditemukan}
+                                                </span>{' '}
+                                                •{' '}
+                                                {formatWaktu(
+                                                    item.waktu_ditemukan,
+                                                )}
+                                            </p>
+                                            <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                                                {item.cocok_lokasi && (
+                                                    <span className="rounded-full border border-[#a6e3a1]/30 bg-[#a6e3a1]/10 px-2 py-0.5 text-[11px] font-medium text-[#a6e3a1]">
+                                                        Lokasi cocok
+                                                    </span>
+                                                )}
+                                                {(item.kata_cocok ?? []).map(
+                                                    (kata) => (
+                                                        <span
+                                                            key={kata}
+                                                            className="rounded-full border border-[#cba6f7]/30 bg-[#cba6f7]/10 px-2 py-0.5 text-[11px] font-medium text-[#cba6f7]"
+                                                        >
+                                                            Kata: {kata}
+                                                        </span>
+                                                    ),
+                                                )}
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <Link
+                                        href={route(
+                                            'admin.barang-temuan.show',
+                                            item.id_barang,
+                                        )}
+                                        className="inline-flex shrink-0 items-center justify-center rounded-lg border border-[#45475a] bg-[#313244] px-3.5 py-2 text-xs font-medium text-[#89b4fa] transition hover:border-[#89b4fa]/60 hover:text-[#b4befe]"
+                                    >
+                                        Detail Barang →
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                    )}
+                </section>
             </div>
 
             {/* Modal Konfirmasi Hapus */}
