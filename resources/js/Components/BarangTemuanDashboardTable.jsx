@@ -175,9 +175,10 @@ export default function BarangTemuanDashboardTable({
         last_page: 1,
     },
     lokasiOptions = [],
-    filters = { q: '', lokasi: '' },
+    filters = { q: '', lokasi: '', tanggal: '' },
 }) {
     const [search, setSearch] = useState(filters?.q ?? '');
+    const [tanggal, setTanggal] = useState(filters?.tanggal ?? '');
     const [selectedItem, setSelectedItem] = useState(null);
 
     const items = Array.isArray(barangTemuan)
@@ -189,15 +190,21 @@ export default function BarangTemuanDashboardTable({
     const perPage = barangTemuan?.per_page ?? 10;
     const activeQuery = filters?.q ?? '';
     const activeLokasi = filters?.lokasi ?? '';
-    const hasActiveFilter = Boolean(activeQuery || activeLokasi);
+    const activeTanggal = filters?.tanggal ?? '';
+    const hasActiveFilter = Boolean(
+        activeQuery || activeLokasi || activeTanggal,
+    );
 
-    const applyFilters = (nextQuery, nextLokasi) => {
+    const applyFilters = (nextQuery, nextLokasi, nextTanggal = tanggal) => {
         const params = {};
         if (nextQuery) {
             params.q = nextQuery;
         }
         if (nextLokasi) {
             params.lokasi = nextLokasi;
+        }
+        if (nextTanggal) {
+            params.tanggal = nextTanggal;
         }
 
         router.get(baseUrl, params, {
@@ -216,9 +223,15 @@ export default function BarangTemuanDashboardTable({
         applyFilters(search.trim(), lokasiBaru);
     };
 
+    const handleTanggalChange = (tanggalBaru) => {
+        setTanggal(tanggalBaru);
+        applyFilters(search.trim(), activeLokasi, tanggalBaru);
+    };
+
     const handleReset = () => {
         setSearch('');
-        applyFilters('', '');
+        setTanggal('');
+        applyFilters('', '', '');
     };
 
     return (
@@ -350,6 +363,17 @@ export default function BarangTemuanDashboardTable({
                             </ListboxOptions>
                         </Listbox>
                     </div>
+
+                    {/* Filter Tanggal Ditemukan */}
+                    <input
+                        type="date"
+                        value={tanggal}
+                        max={new Date().toLocaleDateString('en-CA')}
+                        onChange={(e) => handleTanggalChange(e.target.value)}
+                        aria-label="Filter tanggal ditemukan"
+                        title="Filter tanggal ditemukan"
+                        className="w-full shrink-0 rounded-lg border border-[#313244] bg-[#181825] px-3.5 py-2 text-sm text-[#cdd6f4] transition [color-scheme:dark] focus:border-[#cba6f7] focus:outline-none focus:ring-2 focus:ring-[#cba6f7]/40 sm:w-auto"
+                    />
 
                     <div className="flex items-center gap-2">
                         <button
@@ -517,7 +541,7 @@ export default function BarangTemuanDashboardTable({
                         </p>
                         <p className="mt-1 text-xs text-[#5c5f77] dark:text-[#a6adc8]">
                             {hasActiveFilter
-                                ? 'Coba ubah kata kunci atau pilih Semua Lokasi.'
+                                ? 'Coba ubah kata kunci, tanggal, atau pilih Semua Lokasi.'
                                 : 'Barang temuan yang dicatat oleh petugas keamanan akan tampil di sini.'}
                         </p>
                         {hasActiveFilter && (

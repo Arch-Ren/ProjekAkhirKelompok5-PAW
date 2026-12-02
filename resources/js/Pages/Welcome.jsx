@@ -4,7 +4,7 @@ import MainLayout from '@/Layouts/MainLayout';
 export default function Welcome({
     barangTemuan,
     lokasiOptions = [],
-    filters = { q: '', lokasi: '' },
+    filters = { q: '', lokasi: '', tanggal: '' },
 }) {
     return (
         <MainLayout title="Katalog Barang Temuan">
