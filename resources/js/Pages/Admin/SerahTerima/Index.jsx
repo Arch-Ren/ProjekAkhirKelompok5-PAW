@@ -117,7 +117,7 @@ export default function Index({
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
                             placeholder="Cari kode klaim, barang, nama, atau NIM..."
-                            className="w-full rounded-lg border border-[#ccd0da] bg-white px-3.5 py-2 text-sm text-[#1e1e2e] placeholder-[#8c8fa1] transition focus:border-[#1e66f5] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/30 dark:border-[#2a2a2a] dark:bg-[#1b1b1b] dark:text-[#f5f5f5] dark:placeholder-[#737373] dark:focus:border-[#ff9e64] dark:focus:ring-[#ff9e64]/40"
+                            className="glass-control w-full rounded-lg border px-3.5 py-2 text-sm text-[#1e1e2e] placeholder-[#8c8fa1] transition focus:border-[#1e66f5] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/30 dark:text-[#f5f5f5] dark:placeholder-[#737373] dark:focus:border-[#ff9e64] dark:focus:ring-[#ff9e64]/40"
                         />
                         <button
                             type="submit"
@@ -151,10 +151,10 @@ export default function Index({
                 </div>
 
                 {/* Tabel Riwayat Serah Terima */}
-                <div className="min-w-0 overflow-hidden rounded-2xl border border-[#ccd0da] bg-white shadow-xl shadow-slate-900/5 transition-colors duration-200 dark:border-[#2a2a2a] dark:bg-[#1b1b1b] dark:shadow-[#090909]/40">
+                <div className="glass-surface min-w-0 overflow-hidden rounded-2xl border transition-colors duration-200">
                     <div className="overflow-x-auto">
-                        <table className="w-full min-w-[820px] divide-y divide-[#ccd0da] text-left text-sm lg:min-w-0 dark:divide-[#2a2a2a]">
-                            <thead className="bg-[#f8fafc] text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:bg-[#090909]/60 dark:text-[#a3a3a3]">
+                        <table className="w-full min-w-[820px] divide-y divide-slate-900/[0.08] text-left text-sm lg:min-w-0 dark:divide-white/[0.08]">
+                            <thead className="glass-thead text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:text-[#a3a3a3]">
                                 <tr>
                                     <th
                                         scope="col"
@@ -202,11 +202,11 @@ export default function Index({
                             </thead>
 
                             {items.length > 0 && (
-                                <tbody className="divide-y divide-[#e6e9ef] text-[#1e1e2e] dark:divide-[#2a2a2a]/80 dark:text-[#f5f5f5]">
+                                <tbody className="divide-y divide-slate-900/[0.06] text-[#1e1e2e] dark:divide-white/[0.07] dark:text-[#f5f5f5]">
                                     {items.map((item, index) => (
                                         <tr
                                             key={item.id_serah_terima}
-                                            className="transition hover:bg-[#f1f5f9]/80 dark:hover:bg-[#2a2a2a]/35"
+                                            className="transition hover:bg-white/55 dark:hover:bg-white/[0.045]"
                                         >
                                             <td className="whitespace-nowrap px-3 py-3 text-xs text-[#5c5f77] sm:px-4 sm:py-3.5 dark:text-[#a3a3a3]">
                                                 {(currentPage - 1) * perPage +
@@ -352,7 +352,7 @@ export default function Index({
                                             className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
                                                 link.active
                                                     ? 'border-[#1e66f5] bg-[#1e66f5] text-white dark:border-[#ff9e64] dark:bg-[#ff9e64] dark:text-[#090909]'
-                                                    : 'border-[#ccd0da] bg-white text-[#1e1e2e] hover:border-[#bcc0cc] hover:bg-[#e6e9ef] dark:border-[#2a2a2a] dark:bg-[#1b1b1b] dark:text-[#f5f5f5] dark:hover:border-[#3f3f3f] dark:hover:bg-[#2a2a2a]'
+                                                    : 'glass-control text-[#1e1e2e] hover:border-[#bcc0cc] hover:bg-white/90 dark:text-[#f5f5f5] dark:hover:border-[#3f3f3f] dark:hover:bg-white/[0.10]'
                                             }`}
                                         >
                                             {label}

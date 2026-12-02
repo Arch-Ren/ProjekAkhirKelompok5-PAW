@@ -35,7 +35,7 @@ export default function ThemeToggle({ className = '' }) {
             onClick={toggleTheme}
             aria-label={isDark ? 'Ganti ke mode terang' : 'Ganti ke mode gelap'}
             title={isDark ? 'Mode Terang' : 'Mode Gelap'}
-            className={`inline-flex items-center justify-center rounded-lg border border-[#ccd0da] bg-white p-2 text-[#4c4f69] transition hover:bg-[#e6e9ef] hover:text-[#1d4ed8] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/40 dark:border-[#2a2a2a] dark:bg-[#1b1b1b] dark:text-[#f5f5f5] dark:hover:bg-[#2a2a2a] dark:hover:text-[#ff9e64] dark:focus:ring-[#ff9e64]/50 ${className}`}
+            className={`glass-control inline-flex items-center justify-center rounded-lg border p-2 text-[#4c4f69] transition hover:bg-white/90 hover:text-[#1d4ed8] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/40 dark:text-[#f5f5f5] dark:hover:bg-white/[0.12] dark:hover:text-[#ff9e64] dark:focus:ring-[#ff9e64]/50 ${className}`}
         >
             {isDark ? (
                 /* Ikon Matahari (klik untuk ke Light Mode) */

@@ -157,7 +157,7 @@ export default function WebpImageInput({
                 accept="image/jpeg,image/png,image/webp,image/gif,image/bmp,image/*"
                 onChange={handleFileChange}
                 required={required}
-                className="mt-1.5 block w-full cursor-pointer rounded-lg border border-[#ccd0da] bg-[#f8fafc] px-3 py-2 text-sm text-[#1e1e2e] transition file:mr-3 file:cursor-pointer file:rounded-md file:border-0 file:bg-[#dbeafe] file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-[#1d4ed8] hover:file:bg-[#bfdbfe] focus:border-[#1e66f5] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/30 dark:border-[#3f3f3f] dark:bg-[#111111] dark:text-[#f5f5f5] dark:file:bg-[#2a2a2a] dark:file:text-[#ff9e64] dark:hover:file:bg-[#3f3f3f] dark:focus:border-[#ff9e64] dark:focus:ring-[#ff9e64]/40"
+                className="glass-sub mt-1.5 block w-full cursor-pointer rounded-lg border px-3 py-2 text-sm text-[#1e1e2e] transition file:mr-3 file:cursor-pointer file:rounded-md file:border-0 file:bg-[#dbeafe] file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-[#1d4ed8] hover:file:bg-[#bfdbfe] focus:border-[#1e66f5] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/30 dark:text-[#f5f5f5] dark:file:bg-white/[0.08] dark:file:text-[#ff9e64] dark:hover:file:bg-white/[0.14] dark:focus:border-[#ff9e64] dark:focus:ring-[#ff9e64]/40"
             />
 
             <p className="mt-1.5 text-xs text-[#5c5f77] dark:text-[#a3a3a3]">
@@ -174,7 +174,7 @@ export default function WebpImageInput({
             )}
 
             {!converting && meta && (
-                <div className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#ccd0da] bg-[#f8fafc] px-3 py-2 text-xs dark:border-[#2a2a2a] dark:bg-[#111111]/80">
+                <div className="glass-sub mt-2 flex flex-wrap items-center justify-between gap-2 rounded-lg border px-3 py-2 text-xs">
                     <div className="flex flex-wrap items-center gap-2">
                         <span className="rounded border border-emerald-500/30 bg-emerald-500/10 px-1.5 py-0.5 font-semibold text-emerald-700 dark:border-[#a6e3a1]/30 dark:bg-[#a6e3a1]/10 dark:text-[#a6e3a1]">
                             {meta.type === 'image/webp' ? 'WEBP' : 'GAMBAR'}
@@ -228,7 +228,7 @@ export default function WebpImageInput({
                                     className="mx-auto max-h-48 rounded-lg object-contain"
                                 />
                             ) : (
-                                <div className="flex h-36 flex-col items-center justify-center rounded-lg border border-dashed border-[#ccd0da] bg-white px-3 text-center text-xs text-[#8c8fa1] dark:border-[#3f3f3f] dark:bg-[#1b1b1b]/60 dark:text-[#737373]">
+                                <div className="flex h-36 flex-col items-center justify-center rounded-lg border border-dashed border-[#ccd0da]/80 bg-white/55 px-3 text-center text-xs text-[#8c8fa1] dark:border-white/[0.14] dark:bg-white/[0.04] dark:text-[#737373]">
                                     <span>Pratinjau foto belum tersedia</span>
                                     {currentPath && (
                                         <span className="mt-1 break-all font-mono text-[10px]">

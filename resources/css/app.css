@@ -11,3 +11,197 @@
         color-scheme: dark;
     }
 }
+
+@layer components {
+    /* Latar ambient mesh tetap di belakang seluruh konten agar efek backdrop-blur terlihat hidup */
+    .glass-canvas {
+        background-color: #edf1f7;
+        background-image:
+            radial-gradient(
+                640px circle at 10% 6%,
+                rgba(30, 102, 245, 0.14),
+                transparent 62%
+            ),
+            radial-gradient(
+                580px circle at 88% 12%,
+                rgba(56, 189, 248, 0.13),
+                transparent 60%
+            ),
+            radial-gradient(
+                700px circle at 76% 88%,
+                rgba(96, 165, 250, 0.12),
+                transparent 64%
+            ),
+            radial-gradient(
+                540px circle at 14% 82%,
+                rgba(147, 197, 253, 0.12),
+                transparent 62%
+            );
+    }
+
+    html.dark .glass-canvas {
+        background-color: #0d0d0d;
+        background-image:
+            radial-gradient(
+                660px circle at 10% 5%,
+                rgba(255, 158, 100, 0.14),
+                transparent 60%
+            ),
+            radial-gradient(
+                580px circle at 90% 14%,
+                rgba(255, 255, 255, 0.055),
+                transparent 58%
+            ),
+            radial-gradient(
+                720px circle at 78% 88%,
+                rgba(255, 180, 138, 0.1),
+                transparent 62%
+            ),
+            radial-gradient(
+                540px circle at 16% 84%,
+                rgba(163, 163, 163, 0.05),
+                transparent 60%
+            );
+    }
+
+    /* Navbar & dropdown menu mobile berkaca */
+    .glass-nav {
+        background-color: rgba(255, 255, 255, 0.68);
+        border-color: rgba(204, 208, 218, 0.65);
+        -webkit-backdrop-filter: blur(20px) saturate(180%);
+        backdrop-filter: blur(20px) saturate(180%);
+        box-shadow:
+            0 6px 24px -8px rgba(15, 23, 42, 0.07),
+            inset 0 -1px 0 rgba(255, 255, 255, 0.65);
+    }
+
+    html.dark .glass-nav {
+        background-color: rgba(20, 20, 20, 0.68);
+        border-color: rgba(255, 255, 255, 0.09);
+        -webkit-backdrop-filter: blur(20px) saturate(150%);
+        backdrop-filter: blur(20px) saturate(150%);
+        box-shadow:
+            0 10px 30px -8px rgba(0, 0, 0, 0.6),
+            inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    }
+
+    /* Card, panel form, & container tabel berkaca (frosted glass seimbang) */
+    .glass-surface {
+        background: linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.78) 0%,
+            rgba(255, 255, 255, 0.6) 100%
+        );
+        border-color: rgba(255, 255, 255, 0.8);
+        -webkit-backdrop-filter: blur(18px) saturate(170%);
+        backdrop-filter: blur(18px) saturate(170%);
+        box-shadow:
+            0 12px 34px -12px rgba(15, 23, 42, 0.1),
+            0 0 0 1px rgba(15, 23, 42, 0.055),
+            inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    }
+
+    html.dark .glass-surface {
+        background: linear-gradient(
+            135deg,
+            rgba(32, 32, 32, 0.72) 0%,
+            rgba(20, 20, 20, 0.58) 100%
+        );
+        border-color: rgba(255, 255, 255, 0.1);
+        -webkit-backdrop-filter: blur(18px) saturate(145%);
+        backdrop-filter: blur(18px) saturate(145%);
+        box-shadow:
+            0 16px 40px -14px rgba(0, 0, 0, 0.68),
+            inset 0 1px 0 rgba(255, 255, 255, 0.09);
+    }
+
+    /* Modal & dropdown Listbox berkaca (lebih padat agar teks overlay selalu tajam) */
+    .glass-modal {
+        background: linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.88) 0%,
+            rgba(255, 255, 255, 0.78) 100%
+        );
+        border-color: rgba(255, 255, 255, 0.88);
+        -webkit-backdrop-filter: blur(24px) saturate(180%);
+        backdrop-filter: blur(24px) saturate(180%);
+        box-shadow:
+            0 24px 56px -16px rgba(15, 23, 42, 0.18),
+            0 0 0 1px rgba(15, 23, 42, 0.07),
+            inset 0 1px 0 rgba(255, 255, 255, 0.96);
+    }
+
+    html.dark .glass-modal {
+        background: linear-gradient(
+            135deg,
+            rgba(34, 34, 34, 0.88) 0%,
+            rgba(20, 20, 20, 0.8) 100%
+        );
+        border-color: rgba(255, 255, 255, 0.13);
+        -webkit-backdrop-filter: blur(24px) saturate(155%);
+        backdrop-filter: blur(24px) saturate(155%);
+        box-shadow:
+            0 28px 64px -14px rgba(0, 0, 0, 0.82),
+            inset 0 1px 0 rgba(255, 255, 255, 0.11);
+    }
+
+    /* Kontrol mandiri di atas halaman: input filter, tombol kembali, pagination, toggle tema */
+    .glass-control {
+        background-color: rgba(255, 255, 255, 0.68);
+        border-color: rgba(204, 208, 218, 0.75);
+        -webkit-backdrop-filter: blur(12px) saturate(160%);
+        backdrop-filter: blur(12px) saturate(160%);
+        box-shadow:
+            0 2px 10px -3px rgba(15, 23, 42, 0.06),
+            inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    html.dark .glass-control {
+        background-color: rgba(28, 28, 28, 0.64);
+        border-color: rgba(255, 255, 255, 0.11);
+        -webkit-backdrop-filter: blur(12px) saturate(140%);
+        backdrop-filter: blur(12px) saturate(140%);
+        box-shadow:
+            0 4px 14px -4px rgba(0, 0, 0, 0.5),
+            inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    }
+
+    /* Elemen recessed di dalam card kaca (input form, sub-kotak detail, tile menu) */
+    .glass-sub {
+        background-color: rgba(255, 255, 255, 0.52);
+        border-color: rgba(204, 208, 218, 0.72);
+    }
+
+    html.dark .glass-sub {
+        background-color: rgba(0, 0, 0, 0.34);
+        border-color: rgba(255, 255, 255, 0.09);
+    }
+
+    /* Header tabel transparan di dalam container tabel kaca */
+    .glass-thead {
+        background-color: rgba(248, 250, 252, 0.58);
+    }
+
+    html.dark .glass-thead {
+        background-color: rgba(0, 0, 0, 0.36);
+    }
+
+    @media print {
+        .glass-canvas {
+            display: none !important;
+        }
+
+        .glass-nav,
+        .glass-surface,
+        .glass-modal,
+        .glass-control,
+        .glass-sub,
+        .glass-thead {
+            background: #ffffff !important;
+            background-color: #ffffff !important;
+            -webkit-backdrop-filter: none !important;
+            backdrop-filter: none !important;
+            box-shadow: none !important;
+        }
+    }
+}

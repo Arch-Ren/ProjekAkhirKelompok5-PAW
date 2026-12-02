@@ -63,7 +63,7 @@ export default function Dashboard({
             <div className="mx-auto w-full max-w-[1600px] space-y-6 px-4 py-4 sm:px-6 lg:px-8 xl:px-6 2xl:px-8">
                 {/* Sambutan, Barang Tersimpan, & Ringkasan Klaim Menunggu */}
                 <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-                    <div className="flex flex-col justify-between rounded-xl border border-[#ccd0da] bg-white p-6 shadow-sm transition-colors duration-200 md:col-span-2 dark:border-[#2a2a2a] dark:bg-[#1b1b1b]">
+                    <div className="glass-surface flex flex-col justify-between rounded-xl border p-6 transition-colors duration-200 md:col-span-2">
                         <div>
                             <h1 className="text-xl font-semibold text-[#1e1e2e] dark:text-[#f5f5f5]">
                                 Selamat datang,{' '}
@@ -93,7 +93,7 @@ export default function Dashboard({
                         </div>
                     </div>
 
-                    <div className="flex flex-col justify-between rounded-xl border border-[#ccd0da] bg-white p-6 shadow-sm transition-colors duration-200 dark:border-[#2a2a2a] dark:bg-[#1b1b1b]">
+                    <div className="glass-surface flex flex-col justify-between rounded-xl border p-6 transition-colors duration-200">
                         <div>
                             <p className="text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:text-[#a3a3a3]">
                                 Barang Temuan Tersimpan
@@ -118,7 +118,7 @@ export default function Dashboard({
                         )}
                     </div>
 
-                    <div className="flex flex-col justify-between rounded-xl border border-[#ccd0da] bg-white p-6 shadow-sm transition-colors duration-200 dark:border-[#2a2a2a] dark:bg-[#1b1b1b]">
+                    <div className="glass-surface flex flex-col justify-between rounded-xl border p-6 transition-colors duration-200">
                         <div>
                             <p className="text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:text-[#a3a3a3]">
                                 Klaim Menunggu Verifikasi
@@ -144,7 +144,7 @@ export default function Dashboard({
                 </div>
 
                 {/* Menu Navigasi Halaman Pengelolaan */}
-                <div className="rounded-xl border border-[#ccd0da] bg-white p-6 shadow-sm transition-colors duration-200 dark:border-[#2a2a2a] dark:bg-[#1b1b1b]">
+                <div className="glass-surface rounded-xl border p-6 transition-colors duration-200">
                     <h2 className="text-base font-semibold text-[#1e1e2e] dark:text-[#f5f5f5]">
                         Menu Pengelolaan
                     </h2>
@@ -154,7 +154,7 @@ export default function Dashboard({
                                 <Link
                                     key={menu.judul}
                                     href={menu.href}
-                                    className="block rounded-lg border border-[#ccd0da] bg-[#f8fafc] p-4 transition hover:border-[#1e66f5]/50 hover:bg-[#eff6ff] dark:border-[#2a2a2a] dark:bg-[#111111] dark:hover:border-[#ff9e64]/60 dark:hover:bg-[#2a2a2a]/60"
+                                    className="glass-sub block rounded-lg border p-4 transition hover:border-[#1e66f5]/50 hover:bg-white/80 dark:hover:border-[#ff9e64]/60 dark:hover:bg-white/[0.08]"
                                 >
                                     <p className="font-medium text-[#1e1e2e] dark:text-[#f5f5f5]">
                                         {menu.judul}
@@ -166,7 +166,7 @@ export default function Dashboard({
                             ) : (
                                 <div
                                     key={menu.judul}
-                                    className="rounded-lg border border-dashed border-[#ccd0da] bg-[#f8fafc]/60 p-4 opacity-60 dark:border-[#2a2a2a] dark:bg-[#111111]/50"
+                                    className="rounded-lg border border-dashed border-[#ccd0da] bg-white/45 p-4 opacity-60 dark:border-[#2a2a2a] dark:bg-black/30"
                                 >
                                     <div className="flex items-center justify-between">
                                         <p className="font-medium text-[#5c5f77] dark:text-[#a3a3a3]">
@@ -186,7 +186,7 @@ export default function Dashboard({
                 </div>
 
                 {/* 5 Barang Temuan Terbaru */}
-                <div className="overflow-hidden rounded-xl border border-[#ccd0da] bg-white shadow-sm transition-colors duration-200 dark:border-[#2a2a2a] dark:bg-[#1b1b1b]">
+                <div className="glass-surface overflow-hidden rounded-xl border transition-colors duration-200">
                     <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e6e9ef] px-6 py-4 dark:border-[#2a2a2a]">
                         <h2 className="text-base font-semibold text-[#1e1e2e] dark:text-[#f5f5f5]">
                             5 Barang Temuan Terbaru
@@ -212,8 +212,8 @@ export default function Dashboard({
                     </div>
 
                     <div className="overflow-x-auto">
-                        <table className="min-w-full divide-y divide-[#ccd0da] dark:divide-[#2a2a2a]">
-                            <thead className="bg-[#f8fafc] dark:bg-[#090909]/60">
+                        <table className="min-w-full divide-y divide-slate-900/[0.08] dark:divide-white/[0.08]">
+                            <thead className="glass-thead">
                                 <tr>
                                     <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-[#5c5f77] dark:text-[#a3a3a3]">
                                         Barang Temuan
@@ -235,7 +235,7 @@ export default function Dashboard({
                                     </th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-[#e6e9ef] dark:divide-[#2a2a2a]">
+                            <tbody className="divide-y divide-slate-900/[0.06] dark:divide-white/[0.08]">
                                 {barangTemuanTerbaru.length === 0 ? (
                                     <tr>
                                         <td
@@ -249,7 +249,7 @@ export default function Dashboard({
                                     barangTemuanTerbaru.map((item) => (
                                         <tr
                                             key={item.id_barang}
-                                            className="transition hover:bg-[#f1f5f9]/80 dark:hover:bg-[#2a2a2a]/30"
+                                            className="transition hover:bg-white/55 dark:hover:bg-white/[0.045]"
                                         >
                                             <td className="max-w-xs truncate px-6 py-4 text-sm font-medium text-[#1e1e2e] dark:text-[#f5f5f5]">
                                                 {item.deskripsi_singkat}
@@ -305,7 +305,7 @@ export default function Dashboard({
                 </div>
 
                 {/* 5 Serah Terima Terbaru */}
-                <div className="overflow-hidden rounded-xl border border-[#ccd0da] bg-white shadow-sm transition-colors duration-200 dark:border-[#2a2a2a] dark:bg-[#1b1b1b]">
+                <div className="glass-surface overflow-hidden rounded-xl border transition-colors duration-200">
                     <div className="flex items-center justify-between border-b border-[#e6e9ef] px-6 py-4 dark:border-[#2a2a2a]">
                         <h2 className="text-base font-semibold text-[#1e1e2e] dark:text-[#f5f5f5]">
                             5 Serah Terima Terbaru
@@ -321,8 +321,8 @@ export default function Dashboard({
                     </div>
 
                     <div className="overflow-x-auto">
-                        <table className="min-w-full divide-y divide-[#ccd0da] dark:divide-[#2a2a2a]">
-                            <thead className="bg-[#f8fafc] dark:bg-[#090909]/60">
+                        <table className="min-w-full divide-y divide-slate-900/[0.08] dark:divide-white/[0.08]">
+                            <thead className="glass-thead">
                                 <tr>
                                     <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-[#5c5f77] dark:text-[#a3a3a3]">
                                         Kode Klaim
@@ -344,7 +344,7 @@ export default function Dashboard({
                                     </th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-[#e6e9ef] dark:divide-[#2a2a2a]">
+                            <tbody className="divide-y divide-slate-900/[0.06] dark:divide-white/[0.08]">
                                 {serahTerimaTerbaru.length === 0 ? (
                                     <tr>
                                         <td
@@ -358,7 +358,7 @@ export default function Dashboard({
                                     serahTerimaTerbaru.map((item) => (
                                         <tr
                                             key={item.id_serah_terima}
-                                            className="transition hover:bg-[#f1f5f9]/80 dark:hover:bg-[#2a2a2a]/30"
+                                            className="transition hover:bg-white/55 dark:hover:bg-white/[0.045]"
                                         >
                                             <td className="whitespace-nowrap px-6 py-4 font-mono text-sm text-[#1e1e2e] dark:text-[#f5f5f5]">
                                                 {item.kode_klaim}

@@ -82,10 +82,10 @@ export default function Index({ admins = [] }) {
                 )}
 
                 {/* Tabel Daftar Akun Admin */}
-                <div className="min-w-0 overflow-hidden rounded-2xl border border-[#ccd0da] bg-white shadow-xl shadow-slate-900/5 transition-colors duration-200 dark:border-[#2a2a2a] dark:bg-[#1b1b1b] dark:shadow-[#090909]/40">
+                <div className="glass-surface min-w-0 overflow-hidden rounded-2xl border transition-colors duration-200">
                     <div className="overflow-x-auto">
-                        <table className="w-full min-w-[680px] divide-y divide-[#ccd0da] text-left text-sm lg:min-w-0 dark:divide-[#2a2a2a]">
-                            <thead className="bg-[#f8fafc] text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:bg-[#090909]/60 dark:text-[#a3a3a3]">
+                        <table className="w-full min-w-[680px] divide-y divide-slate-900/[0.08] text-left text-sm lg:min-w-0 dark:divide-white/[0.08]">
+                            <thead className="glass-thead text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:text-[#a3a3a3]">
                                 <tr>
                                     <th
                                         scope="col"
@@ -121,11 +121,11 @@ export default function Index({ admins = [] }) {
                             </thead>
 
                             {admins.length > 0 && (
-                                <tbody className="divide-y divide-[#e6e9ef] text-[#1e1e2e] dark:divide-[#2a2a2a]/80 dark:text-[#f5f5f5]">
+                                <tbody className="divide-y divide-slate-900/[0.06] text-[#1e1e2e] dark:divide-white/[0.07] dark:text-[#f5f5f5]">
                                     {admins.map((admin, index) => (
                                         <tr
                                             key={admin.id_admin}
-                                            className="transition hover:bg-[#f1f5f9]/80 dark:hover:bg-[#2a2a2a]/35"
+                                            className="transition hover:bg-white/55 dark:hover:bg-white/[0.045]"
                                         >
                                             <td className="whitespace-nowrap px-4 py-3.5 text-xs text-[#5c5f77] dark:text-[#a3a3a3]">
                                                 {index + 1}
@@ -208,7 +208,7 @@ export default function Index({ admins = [] }) {
                         leaveFrom="opacity-100"
                         leaveTo="opacity-0"
                     >
-                        <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm dark:bg-[#090909]/75" />
+                        <div className="fixed inset-0 bg-slate-900/30 backdrop-blur-md dark:bg-black/65" />
                     </TransitionChild>
 
                     <div className="fixed inset-0 overflow-y-auto p-4">
@@ -222,7 +222,7 @@ export default function Index({ admins = [] }) {
                                 leaveFrom="opacity-100 translate-y-0 scale-100"
                                 leaveTo="opacity-0 translate-y-3 scale-95"
                             >
-                                <DialogPanel className="w-full max-w-sm rounded-2xl border border-[#ccd0da] bg-white p-6 text-[#1e1e2e] shadow-2xl shadow-slate-900/20 dark:border-[#2a2a2a] dark:bg-[#1b1b1b] dark:text-[#f5f5f5] dark:shadow-[#090909]/70">
+                                <DialogPanel className="glass-modal w-full max-w-sm rounded-2xl border p-6 text-[#1e1e2e] dark:text-[#f5f5f5]">
                                     <DialogTitle className="text-lg font-semibold text-[#1e1e2e] dark:text-[#f5f5f5]">
                                         Hapus Akun Admin
                                     </DialogTitle>

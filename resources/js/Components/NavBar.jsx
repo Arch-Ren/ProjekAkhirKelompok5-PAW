@@ -7,7 +7,6 @@ import {
     Transition,
     TransitionChild,
 } from '@headlessui/react';
-import LaravelLogo from '@/Components/LaravelLogo';
 import ThemeToggle from '@/Components/ThemeToggle';
 
 export default function Navbar() {
@@ -57,8 +56,8 @@ export default function Navbar() {
     const navButtonClass = (active) =>
         `whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition ${
             active
-                ? 'bg-[#dbeafe] text-[#1d4ed8] dark:bg-[#2a2a2a] dark:text-[#ff9e64]'
-                : 'text-[#4c4f69] hover:bg-[#e6e9ef] hover:text-[#1e1e2e] dark:text-[#a3a3a3] dark:hover:bg-[#2a2a2a] dark:hover:text-[#f5f5f5]'
+                ? 'bg-[#1e66f5]/[0.12] text-[#1d4ed8] dark:bg-white/[0.10] dark:text-[#ff9e64]'
+                : 'text-[#4c4f69] hover:bg-slate-900/[0.06] hover:text-[#1e1e2e] dark:text-[#a3a3a3] dark:hover:bg-white/[0.07] dark:hover:text-[#f5f5f5]'
         }`;
 
     const closeMobileMenu = () => setMobileMenuOpen(false);
@@ -99,17 +98,21 @@ export default function Navbar() {
                 />
             )}
 
-            <header className="sticky top-0 z-30 border-b border-[#ccd0da] bg-white/90 backdrop-blur-md transition-colors duration-200 dark:border-[#2a2a2a] dark:bg-[#1b1b1b]/90 print:hidden">
+            <header className="glass-nav sticky top-0 z-30 border-b transition-colors duration-200 print:hidden">
                 <nav className="mx-auto flex h-16 max-w-[1600px] items-center justify-between px-4 sm:px-6 lg:px-8 xl:px-6 2xl:px-8">
                     {/* Kiri: Logo + menu navigasi */}
-                    <div className="flex items-center gap-3 lg:gap-4">
+                    <div className="flex items-center gap-2 sm:gap-3 lg:gap-4">
                         <Link
                             href="/"
                             onClick={closeMobileMenu}
-                            className="flex items-center text-[#e11d48] transition hover:opacity-85 dark:text-[#f38ba8]"
-                            aria-label="Beranda"
+                            className="flex shrink-0 items-center transition hover:opacity-85"
+                            aria-label="Beranda FILKOM UB"
                         >
-                            <LaravelLogo className="h-8 w-auto" />
+                            <img
+                                src="/logo_filkom.webp"
+                                alt="Logo FILKOM UB"
+                                className="h-6 w-auto shrink-0 object-contain sm:h-8"
+                            />
                         </Link>
 
                         {isLoggedIn ? (
@@ -154,8 +157,8 @@ export default function Navbar() {
                                     href={route('profile.edit')}
                                     className={`whitespace-nowrap rounded-lg px-3.5 py-2 text-sm font-medium transition ${
                                         isProfile
-                                            ? 'bg-[#dbeafe] text-[#1d4ed8] dark:bg-[#2a2a2a] dark:text-[#ff9e64]'
-                                            : 'text-[#4c4f69] hover:bg-[#e6e9ef] hover:text-[#1d4ed8] dark:text-[#f5f5f5] dark:hover:bg-[#2a2a2a] dark:hover:text-[#ffb48a]'
+                                            ? 'bg-[#1e66f5]/[0.12] text-[#1d4ed8] dark:bg-white/[0.10] dark:text-[#ff9e64]'
+                                            : 'text-[#4c4f69] hover:bg-slate-900/[0.06] hover:text-[#1d4ed8] dark:text-[#f5f5f5] dark:hover:bg-white/[0.07] dark:hover:text-[#ffb48a]'
                                     }`}
                                 >
                                     Profil
@@ -173,7 +176,7 @@ export default function Navbar() {
                                 <button
                                     type="button"
                                     onClick={openLogoutModal}
-                                    className="whitespace-nowrap rounded-lg border border-[#ccd0da] bg-white px-3.5 py-2 text-sm font-medium text-[#e11d48] transition hover:border-[#e11d48]/40 hover:bg-[#ffe4e6]/70 dark:border-[#3f3f3f] dark:bg-transparent dark:text-[#f38ba8] dark:hover:border-[#3f3f3f] dark:hover:bg-[#2a2a2a]"
+                                    className="whitespace-nowrap rounded-lg border border-[#ccd0da]/80 bg-white/55 px-3.5 py-2 text-sm font-medium text-[#e11d48] transition hover:border-[#e11d48]/40 hover:bg-[#ffe4e6]/75 dark:border-white/[0.12] dark:bg-white/[0.04] dark:text-[#f38ba8] dark:hover:border-[#f38ba8]/40 dark:hover:bg-[#f38ba8]/10"
                                 >
                                     Log out
                                 </button>
@@ -189,7 +192,7 @@ export default function Navbar() {
                                     }
                                     aria-expanded={mobileMenuOpen}
                                     aria-label="Toggle menu navigasi"
-                                    className="inline-flex items-center justify-center rounded-lg border border-[#ccd0da] bg-white p-2 text-[#4c4f69] transition hover:bg-[#e6e9ef] hover:text-[#1d4ed8] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/40 dark:border-[#2a2a2a] dark:bg-[#1b1b1b] dark:text-[#f5f5f5] dark:hover:bg-[#2a2a2a] dark:hover:text-[#ff9e64] dark:focus:ring-[#ff9e64]/50"
+                                    className="glass-control inline-flex items-center justify-center rounded-lg border p-2 text-[#4c4f69] transition hover:bg-white/90 hover:text-[#1d4ed8] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/40 dark:text-[#f5f5f5] dark:hover:bg-white/[0.12] dark:hover:text-[#ff9e64] dark:focus:ring-[#ff9e64]/50"
                                 >
                                     {mobileMenuOpen ? (
                                         <svg
@@ -248,7 +251,7 @@ export default function Navbar() {
                         leaveFrom="opacity-100 translate-y-0"
                         leaveTo="opacity-0 -translate-y-2"
                     >
-                        <div className="absolute inset-x-0 top-full z-30 border-b border-[#ccd0da] bg-white/95 px-4 pb-4 pt-3 shadow-xl shadow-slate-900/10 backdrop-blur-md lg:hidden dark:border-[#2a2a2a] dark:bg-[#1b1b1b]/95 dark:shadow-[#090909]/60">
+                        <div className="glass-modal absolute inset-x-0 top-full z-30 border-b px-4 pb-4 pt-3 lg:hidden">
                             {/* Bagian Atas: Dashboard, Klaim, dst. */}
                             <div className="flex flex-col gap-1">
                                 {adminNavItems.map((item) => (
@@ -264,14 +267,14 @@ export default function Navbar() {
                             </div>
 
                             {/* Bagian Bawah Kanan: Profil, Register, Log out */}
-                            <div className="mt-3 flex flex-wrap items-center justify-end gap-2 border-t border-[#e6e9ef] pt-3 dark:border-[#2a2a2a]">
+                            <div className="mt-3 flex flex-wrap items-center justify-end gap-2 border-t border-slate-900/[0.08] pt-3 dark:border-white/[0.09]">
                                 <Link
                                     href={route('profile.edit')}
                                     onClick={closeMobileMenu}
                                     className={`rounded-lg px-3.5 py-2 text-sm font-medium transition ${
                                         isProfile
-                                            ? 'bg-[#dbeafe] text-[#1d4ed8] dark:bg-[#2a2a2a] dark:text-[#ff9e64]'
-                                            : 'text-[#4c4f69] hover:bg-[#e6e9ef] hover:text-[#1d4ed8] dark:text-[#f5f5f5] dark:hover:bg-[#2a2a2a] dark:hover:text-[#ffb48a]'
+                                            ? 'bg-[#1e66f5]/[0.12] text-[#1d4ed8] dark:bg-white/[0.10] dark:text-[#ff9e64]'
+                                            : 'text-[#4c4f69] hover:bg-slate-900/[0.06] hover:text-[#1d4ed8] dark:text-[#f5f5f5] dark:hover:bg-white/[0.07] dark:hover:text-[#ffb48a]'
                                     }`}
                                 >
                                     Profil
@@ -290,7 +293,7 @@ export default function Navbar() {
                                 <button
                                     type="button"
                                     onClick={openLogoutModal}
-                                    className="rounded-lg border border-[#ccd0da] bg-white px-3.5 py-2 text-sm font-medium text-[#e11d48] transition hover:border-[#e11d48]/40 hover:bg-[#ffe4e6]/70 dark:border-[#3f3f3f] dark:bg-transparent dark:text-[#f38ba8] dark:hover:border-[#3f3f3f] dark:hover:bg-[#2a2a2a]"
+                                    className="rounded-lg border border-[#ccd0da]/80 bg-white/55 px-3.5 py-2 text-sm font-medium text-[#e11d48] transition hover:border-[#e11d48]/40 hover:bg-[#ffe4e6]/75 dark:border-white/[0.12] dark:bg-white/[0.04] dark:text-[#f38ba8] dark:hover:border-[#f38ba8]/40 dark:hover:bg-[#f38ba8]/10"
                                 >
                                     Log out
                                 </button>
@@ -316,7 +319,7 @@ export default function Navbar() {
                         leaveFrom="opacity-100"
                         leaveTo="opacity-0"
                     >
-                        <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm dark:bg-[#090909]/75" />
+                        <div className="fixed inset-0 bg-slate-900/30 backdrop-blur-md dark:bg-black/65" />
                     </TransitionChild>
 
                     <div className="fixed inset-0 overflow-y-auto p-4">
@@ -330,7 +333,7 @@ export default function Navbar() {
                                 leaveFrom="opacity-100 translate-y-0 scale-100"
                                 leaveTo="opacity-0 translate-y-3 scale-95"
                             >
-                                <DialogPanel className="w-full max-w-sm rounded-2xl border border-[#ccd0da] bg-white p-6 text-[#1e1e2e] shadow-2xl shadow-slate-900/20 dark:border-[#2a2a2a] dark:bg-[#1b1b1b] dark:text-[#f5f5f5] dark:shadow-[#090909]/70">
+                                <DialogPanel className="glass-modal w-full max-w-sm rounded-2xl border p-6 text-[#1e1e2e] dark:text-[#f5f5f5]">
                                     <DialogTitle className="text-lg font-semibold text-[#1e1e2e] dark:text-[#f5f5f5]">
                                         Log out
                                     </DialogTitle>

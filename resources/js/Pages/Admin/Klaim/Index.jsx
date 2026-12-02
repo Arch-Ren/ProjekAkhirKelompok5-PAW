@@ -95,7 +95,7 @@ export default function Index({
                                 handleFilterStatus(value || null)
                             }
                         >
-                            <ListboxButton className="inline-flex min-w-[160px] items-center justify-between gap-2 rounded-lg border border-[#ccd0da] bg-white px-3.5 py-2 text-xs font-medium text-[#1e1e2e] transition hover:border-[#bcc0cc] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/40 sm:min-w-[190px] sm:text-sm dark:border-[#2a2a2a] dark:bg-[#1b1b1b] dark:text-[#f5f5f5] dark:hover:border-[#3f3f3f] dark:focus:ring-[#ff9e64]/50">
+                            <ListboxButton className="glass-control inline-flex min-w-[160px] items-center justify-between gap-2 rounded-lg border px-3.5 py-2 text-xs font-medium text-[#1e1e2e] transition hover:border-[#bcc0cc] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/40 sm:min-w-[190px] sm:text-sm dark:text-[#f5f5f5] dark:hover:border-[#3f3f3f] dark:focus:ring-[#ff9e64]/50">
                                 <span className="truncate">
                                     <span className="text-[#5c5f77] dark:text-[#a3a3a3]">
                                         Status:{' '}
@@ -120,7 +120,7 @@ export default function Index({
 
                             <ListboxOptions
                                 transition
-                                className="absolute left-0 top-full z-20 mt-2 w-48 origin-top-left rounded-xl border border-[#ccd0da] bg-white p-1.5 shadow-xl shadow-slate-900/10 transition duration-150 ease-out focus:outline-none data-[closed]:scale-95 data-[closed]:opacity-0 dark:border-[#2a2a2a] dark:bg-[#1b1b1b] dark:shadow-[#090909]/60"
+                                className="glass-modal absolute left-0 top-full z-20 mt-2 w-48 origin-top-left rounded-xl border p-1.5 transition duration-150 ease-out focus:outline-none data-[closed]:scale-95 data-[closed]:opacity-0"
                             >
                                 <ListboxOption
                                     value=""
@@ -178,7 +178,7 @@ export default function Index({
                             className={`rounded-lg border px-3.5 py-2 text-xs font-medium transition ${
                                 activeStatus === null
                                     ? 'border-[#1e66f5]/40 bg-[#dbeafe] text-[#1d4ed8] dark:border-[#ff9e64]/50 dark:bg-[#2a2a2a] dark:text-[#ff9e64]'
-                                    : 'border-[#ccd0da] bg-white text-[#5c5f77] hover:border-[#bcc0cc] hover:text-[#1e1e2e] dark:border-[#2a2a2a] dark:bg-[#1b1b1b] dark:text-[#a3a3a3] dark:hover:border-[#3f3f3f] dark:hover:text-[#f5f5f5]'
+                                    : 'glass-control text-[#5c5f77] hover:border-[#bcc0cc] hover:text-[#1e1e2e] dark:text-[#a3a3a3] dark:hover:border-[#3f3f3f] dark:hover:text-[#f5f5f5]'
                             }`}
                         >
                             Semua
@@ -194,7 +194,7 @@ export default function Index({
                                     className={`rounded-lg border px-3.5 py-2 text-xs font-medium transition ${
                                         isActive
                                             ? 'border-[#1e66f5]/40 bg-[#dbeafe] text-[#1d4ed8] dark:border-[#ff9e64]/50 dark:bg-[#2a2a2a] dark:text-[#ff9e64]'
-                                            : 'border-[#ccd0da] bg-white text-[#5c5f77] hover:border-[#bcc0cc] hover:text-[#1e1e2e] dark:border-[#2a2a2a] dark:bg-[#1b1b1b] dark:text-[#a3a3a3] dark:hover:border-[#3f3f3f] dark:hover:text-[#f5f5f5]'
+                                            : 'glass-control text-[#5c5f77] hover:border-[#bcc0cc] hover:text-[#1e1e2e] dark:text-[#a3a3a3] dark:hover:border-[#3f3f3f] dark:hover:text-[#f5f5f5]'
                                     }`}
                                 >
                                     {status}
@@ -213,10 +213,10 @@ export default function Index({
                 </div>
 
                 {/* Tabel Data Klaim */}
-                <div className="min-w-0 overflow-hidden rounded-2xl border border-[#ccd0da] bg-white shadow-xl shadow-slate-900/5 transition-colors duration-200 dark:border-[#2a2a2a] dark:bg-[#1b1b1b] dark:shadow-[#090909]/40">
+                <div className="glass-surface min-w-0 overflow-hidden rounded-2xl border transition-colors duration-200">
                     <div className="overflow-x-auto">
-                        <table className="w-full min-w-[1040px] divide-y divide-[#ccd0da] text-left text-xs xl:min-w-0 2xl:text-sm dark:divide-[#2a2a2a]">
-                            <thead className="bg-[#f8fafc] text-[11px] font-semibold uppercase tracking-wide text-[#5c5f77] 2xl:text-xs 2xl:tracking-wider dark:bg-[#090909]/60 dark:text-[#a3a3a3]">
+                        <table className="w-full min-w-[1040px] divide-y divide-slate-900/[0.08] text-left text-xs xl:min-w-0 2xl:text-sm dark:divide-white/[0.08]">
+                            <thead className="glass-thead text-[11px] font-semibold uppercase tracking-wide text-[#5c5f77] 2xl:text-xs 2xl:tracking-wider dark:text-[#a3a3a3]">
                                 <tr>
                                     <th scope="col" className="whitespace-nowrap px-2.5 py-3 2xl:px-3.5 2xl:py-3.5">
                                         Kode Klaim
@@ -252,7 +252,7 @@ export default function Index({
                             </thead>
 
                             {items.length > 0 && (
-                                <tbody className="divide-y divide-[#e6e9ef] text-[#1e1e2e] dark:divide-[#2a2a2a]/80 dark:text-[#f5f5f5]">
+                                <tbody className="divide-y divide-slate-900/[0.06] text-[#1e1e2e] dark:divide-white/[0.07] dark:text-[#f5f5f5]">
                                     {items.map((item) => {
                                         const fotoUrl = resolveFotoUrl(item.foto_bukti);
                                         const badgeClass =
@@ -262,7 +262,7 @@ export default function Index({
                                         return (
                                             <tr
                                                 key={item.id_klaim}
-                                                className="transition hover:bg-[#f1f5f9]/80 dark:hover:bg-[#2a2a2a]/35"
+                                                className="transition hover:bg-white/55 dark:hover:bg-white/[0.045]"
                                             >
                                                 <td className="whitespace-nowrap px-2.5 py-3 font-mono text-xs font-semibold 2xl:px-3.5 2xl:py-3.5">
                                                     <Link
@@ -455,7 +455,7 @@ export default function Index({
                                             className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
                                                 link.active
                                                     ? 'border-[#1e66f5] bg-[#1e66f5] text-white dark:border-[#ff9e64] dark:bg-[#ff9e64] dark:text-[#090909]'
-                                                    : 'border-[#ccd0da] bg-white text-[#1e1e2e] hover:border-[#bcc0cc] hover:bg-[#e6e9ef] dark:border-[#2a2a2a] dark:bg-[#1b1b1b] dark:text-[#f5f5f5] dark:hover:border-[#3f3f3f] dark:hover:bg-[#2a2a2a]'
+                                                    : 'glass-control text-[#1e1e2e] hover:border-[#bcc0cc] hover:bg-white/90 dark:text-[#f5f5f5] dark:hover:border-[#3f3f3f] dark:hover:bg-white/[0.10]'
                                             }`}
                                         >
                                             {label}

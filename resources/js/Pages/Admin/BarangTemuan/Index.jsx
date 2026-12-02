@@ -54,7 +54,7 @@ function FotoThumbnail({ item }) {
     if (!url || failed) {
         return (
             <div
-                className="flex h-11 w-14 items-center justify-center rounded-lg border border-dashed border-[#ccd0da] bg-[#f8fafc] text-[#8c8fa1] dark:border-[#3f3f3f] dark:bg-[#111111]/80 dark:text-[#737373]"
+                className="flex h-11 w-14 items-center justify-center rounded-lg border border-dashed border-[#ccd0da] bg-[#f8fafc] text-[#8c8fa1] dark:border-[#3f3f3f] dark:bg-black/30 dark:text-[#737373]"
                 title={item?.foto_barang || 'Foto belum tersedia'}
             >
                 <svg
@@ -226,7 +226,7 @@ export default function Index({
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
                             placeholder="Cari deskripsi barang, lokasi, atau nama penemu..."
-                            className="w-full rounded-lg border border-[#ccd0da] bg-white px-3.5 py-2 text-sm text-[#1e1e2e] placeholder-[#8c8fa1] transition focus:border-[#1e66f5] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/30 md:max-w-sm dark:border-[#2a2a2a] dark:bg-[#1b1b1b] dark:text-[#f5f5f5] dark:placeholder-[#737373] dark:focus:border-[#ff9e64] dark:focus:ring-[#ff9e64]/40"
+                            className="glass-control w-full rounded-lg border px-3.5 py-2 text-sm text-[#1e1e2e] placeholder-[#8c8fa1] transition focus:border-[#1e66f5] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/30 md:max-w-sm dark:text-[#f5f5f5] dark:placeholder-[#737373] dark:focus:border-[#ff9e64] dark:focus:ring-[#ff9e64]/40"
                         />
 
                         {/* Filter Lokasi */}
@@ -235,7 +235,7 @@ export default function Index({
                                 value={activeLokasi}
                                 onChange={handleLokasiChange}
                             >
-                                <ListboxButton className="inline-flex w-full min-w-[180px] items-center justify-between gap-2 rounded-lg border border-[#ccd0da] bg-white px-3.5 py-2 text-sm font-medium text-[#1e1e2e] transition hover:border-[#bcc0cc] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/40 md:w-auto dark:border-[#2a2a2a] dark:bg-[#1b1b1b] dark:text-[#f5f5f5] dark:hover:border-[#3f3f3f] dark:focus:ring-[#ff9e64]/50">
+                                <ListboxButton className="glass-control inline-flex w-full min-w-[180px] items-center justify-between gap-2 rounded-lg border px-3.5 py-2 text-sm font-medium text-[#1e1e2e] transition hover:border-[#bcc0cc] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/40 md:w-auto dark:text-[#f5f5f5] dark:hover:border-[#3f3f3f] dark:focus:ring-[#ff9e64]/50">
                                     <span className="truncate">
                                         <span className="text-[#5c5f77] dark:text-[#a3a3a3]">
                                             Lokasi:{' '}
@@ -260,7 +260,7 @@ export default function Index({
 
                                 <ListboxOptions
                                     transition
-                                    className="absolute left-0 top-full z-20 mt-2 max-h-64 w-56 origin-top-left overflow-y-auto rounded-xl border border-[#ccd0da] bg-white p-1.5 shadow-xl shadow-slate-900/10 transition duration-150 ease-out focus:outline-none data-[closed]:scale-95 data-[closed]:opacity-0 dark:border-[#2a2a2a] dark:bg-[#1b1b1b] dark:shadow-[#090909]/60"
+                                    className="glass-modal absolute left-0 top-full z-20 mt-2 max-h-64 w-56 origin-top-left overflow-y-auto rounded-xl border p-1.5 transition duration-150 ease-out focus:outline-none data-[closed]:scale-95 data-[closed]:opacity-0"
                                 >
                                     <ListboxOption
                                         value=""
@@ -299,7 +299,7 @@ export default function Index({
                                 value={activeStatus}
                                 onChange={handleStatusChange}
                             >
-                                <ListboxButton className="inline-flex w-full min-w-[180px] items-center justify-between gap-2 rounded-lg border border-[#ccd0da] bg-white px-3.5 py-2 text-sm font-medium text-[#1e1e2e] transition hover:border-[#bcc0cc] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/40 md:w-auto dark:border-[#2a2a2a] dark:bg-[#1b1b1b] dark:text-[#f5f5f5] dark:hover:border-[#3f3f3f] dark:focus:ring-[#ff9e64]/50">
+                                <ListboxButton className="glass-control inline-flex w-full min-w-[180px] items-center justify-between gap-2 rounded-lg border px-3.5 py-2 text-sm font-medium text-[#1e1e2e] transition hover:border-[#bcc0cc] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/40 md:w-auto dark:text-[#f5f5f5] dark:hover:border-[#3f3f3f] dark:focus:ring-[#ff9e64]/50">
                                     <span className="truncate">
                                         <span className="text-[#5c5f77] dark:text-[#a3a3a3]">
                                             Status:{' '}
@@ -324,7 +324,7 @@ export default function Index({
 
                                 <ListboxOptions
                                     transition
-                                    className="absolute left-0 top-full z-20 mt-2 w-56 origin-top-left rounded-xl border border-[#ccd0da] bg-white p-1.5 shadow-xl shadow-slate-900/10 transition duration-150 ease-out focus:outline-none data-[closed]:scale-95 data-[closed]:opacity-0 dark:border-[#2a2a2a] dark:bg-[#1b1b1b] dark:shadow-[#090909]/60"
+                                    className="glass-modal absolute left-0 top-full z-20 mt-2 w-56 origin-top-left rounded-xl border p-1.5 transition duration-150 ease-out focus:outline-none data-[closed]:scale-95 data-[closed]:opacity-0"
                                 >
                                     <ListboxOption
                                         value=""
@@ -377,10 +377,10 @@ export default function Index({
                 </div>
 
                 {/* Tabel Barang Temuan Admin */}
-                <div className="min-w-0 overflow-hidden rounded-2xl border border-[#ccd0da] bg-white shadow-xl shadow-slate-900/5 transition-colors duration-200 dark:border-[#2a2a2a] dark:bg-[#1b1b1b] dark:shadow-[#090909]/40">
+                <div className="glass-surface min-w-0 overflow-hidden rounded-2xl border transition-colors duration-200">
                     <div className="overflow-x-auto">
-                        <table className="w-full min-w-[960px] divide-y divide-[#ccd0da] text-left text-sm xl:min-w-0 dark:divide-[#2a2a2a]">
-                            <thead className="bg-[#f8fafc] text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:bg-[#090909]/60 dark:text-[#a3a3a3]">
+                        <table className="w-full min-w-[960px] divide-y divide-slate-900/[0.08] text-left text-sm xl:min-w-0 dark:divide-white/[0.08]">
+                            <thead className="glass-thead text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:text-[#a3a3a3]">
                                 <tr>
                                     <th className="w-12 whitespace-nowrap px-3 py-3 sm:px-4 sm:py-3.5">
                                         No
@@ -410,11 +410,11 @@ export default function Index({
                             </thead>
 
                             {items.length > 0 && (
-                                <tbody className="divide-y divide-[#e6e9ef] text-[#1e1e2e] dark:divide-[#2a2a2a]/80 dark:text-[#f5f5f5]">
+                                <tbody className="divide-y divide-slate-900/[0.06] text-[#1e1e2e] dark:divide-white/[0.07] dark:text-[#f5f5f5]">
                                     {items.map((item, index) => (
                                         <tr
                                             key={item.id_barang}
-                                            className="transition hover:bg-[#f1f5f9]/80 dark:hover:bg-[#2a2a2a]/35"
+                                            className="transition hover:bg-white/55 dark:hover:bg-white/[0.045]"
                                         >
                                             <td className="whitespace-nowrap px-3 py-3 text-xs text-[#5c5f77] sm:px-4 sm:py-3.5 dark:text-[#a3a3a3]">
                                                 {(currentPage - 1) * perPage +
@@ -598,7 +598,7 @@ export default function Index({
                                             className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
                                                 link.active
                                                     ? 'border-[#1e66f5] bg-[#1e66f5] text-white dark:border-[#ff9e64] dark:bg-[#ff9e64] dark:text-[#090909]'
-                                                    : 'border-[#ccd0da] bg-white text-[#1e1e2e] hover:border-[#bcc0cc] hover:bg-[#e6e9ef] dark:border-[#2a2a2a] dark:bg-[#1b1b1b] dark:text-[#f5f5f5] dark:hover:border-[#3f3f3f] dark:hover:bg-[#2a2a2a]'
+                                                    : 'glass-control text-[#1e1e2e] hover:border-[#bcc0cc] hover:bg-white/90 dark:text-[#f5f5f5] dark:hover:border-[#3f3f3f] dark:hover:bg-white/[0.10]'
                                             }`}
                                         >
                                             {label}
@@ -627,7 +627,7 @@ export default function Index({
                         leaveFrom="opacity-100"
                         leaveTo="opacity-0"
                     >
-                        <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm dark:bg-[#090909]/75" />
+                        <div className="fixed inset-0 bg-slate-900/30 backdrop-blur-md dark:bg-black/65" />
                     </TransitionChild>
 
                     <div className="fixed inset-0 overflow-y-auto p-4">
@@ -641,7 +641,7 @@ export default function Index({
                                 leaveFrom="opacity-100 translate-y-0 scale-100"
                                 leaveTo="opacity-0 translate-y-3 scale-95"
                             >
-                                <DialogPanel className="w-full max-w-md rounded-2xl border border-[#ccd0da] bg-white p-6 text-[#1e1e2e] shadow-2xl shadow-slate-900/20 dark:border-[#2a2a2a] dark:bg-[#1b1b1b] dark:text-[#f5f5f5] dark:shadow-[#090909]/70">
+                                <DialogPanel className="glass-modal w-full max-w-md rounded-2xl border p-6 text-[#1e1e2e] dark:text-[#f5f5f5]">
                                     <DialogTitle className="text-lg font-semibold text-[#1e1e2e] dark:text-[#f5f5f5]">
                                         Hapus Barang Temuan?
                                     </DialogTitle>

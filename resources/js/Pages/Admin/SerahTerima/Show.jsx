@@ -35,7 +35,7 @@ export default function Show({ serahTerima }) {
                     <div>
                         <Link
                             href={route('admin.serah-terima.index')}
-                            className="inline-flex items-center gap-2 rounded-lg border border-[#ccd0da] bg-white px-3.5 py-2 text-sm font-medium text-[#1e1e2e] shadow-sm transition hover:border-[#1e66f5]/50 hover:bg-[#dbeafe] hover:text-[#1d4ed8] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/40 dark:border-[#3f3f3f] dark:bg-[#1b1b1b] dark:text-[#f5f5f5] dark:hover:border-[#ff9e64]/60 dark:hover:bg-[#2a2a2a] dark:hover:text-[#ff9e64] dark:focus:ring-[#ff9e64]/40"
+                            className="glass-control inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-sm font-medium text-[#1e1e2e] transition hover:border-[#1e66f5]/50 hover:bg-[#dbeafe]/80 hover:text-[#1d4ed8] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/40 dark:text-[#f5f5f5] dark:hover:border-[#ff9e64]/60 dark:hover:bg-white/[0.10] dark:hover:text-[#ff9e64] dark:focus:ring-[#ff9e64]/40"
                         >
                             <svg
                                 className="h-4 w-4 shrink-0"
@@ -91,9 +91,9 @@ export default function Show({ serahTerima }) {
                 </div>
 
                 {/* Card Bukti Serah Terima (Light/Dark di layar, bersih putih saat print) */}
-                <div className="overflow-hidden rounded-2xl border border-[#ccd0da] bg-white shadow-xl shadow-slate-900/5 transition-colors duration-200 dark:border-[#2a2a2a] dark:bg-[#1b1b1b] dark:shadow-[#090909]/40 print:rounded-none print:border-gray-300 print:bg-white print:text-gray-900 print:shadow-none">
+                <div className="glass-surface overflow-hidden rounded-2xl border transition-colors duration-200 print:rounded-none print:border-gray-300 print:bg-white print:text-gray-900 print:shadow-none">
                     {/* Header Bukti */}
-                    <div className="border-b border-[#e6e9ef] bg-[#f8fafc] p-6 text-center dark:border-[#2a2a2a] dark:bg-[#090909]/40 print:border-b-2 print:border-gray-300 print:bg-white">
+                    <div className="glass-thead border-b border-slate-900/[0.08] p-6 text-center dark:border-white/[0.08] print:border-b-2 print:border-gray-300 print:bg-white">
                         <h2 className="text-xl font-bold tracking-wide text-[#1e1e2e] sm:text-2xl dark:text-[#f5f5f5] print:text-gray-900">
                             BUKTI SERAH TERIMA BARANG
                         </h2>
