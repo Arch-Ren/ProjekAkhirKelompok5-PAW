@@ -12,7 +12,7 @@ export default function Edit({ mustVerifyEmail, status }) {
                 <div>
                     <Link
                         href={route('dashboard')}
-                        className="inline-flex items-center gap-2 rounded-lg border border-[#ccd0da] bg-white px-3.5 py-2 text-sm font-medium text-[#1e1e2e] shadow-sm transition hover:border-[#1e66f5]/50 hover:bg-[#dbeafe] hover:text-[#1d4ed8] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/40 dark:border-[#3f3f3f] dark:bg-[#1b1b1b] dark:text-[#f5f5f5] dark:hover:border-[#ff9e64]/60 dark:hover:bg-[#2a2a2a] dark:hover:text-[#ff9e64] dark:focus:ring-[#ff9e64]/40"
+                        className="glass-control inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-sm font-medium text-[#1e1e2e] transition hover:border-[#1e66f5]/50 hover:bg-[#dbeafe]/80 hover:text-[#1d4ed8] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/40 dark:text-[#f5f5f5] dark:hover:border-[#ff9e64]/60 dark:hover:bg-white/[0.10] dark:hover:text-[#ff9e64] dark:focus:ring-[#ff9e64]/40"
                     >
                         <svg
                             className="h-4 w-4 shrink-0"
@@ -41,7 +41,7 @@ export default function Edit({ mustVerifyEmail, status }) {
                 </div>
 
                 {/* Data Diri */}
-                <div className="rounded-2xl border border-[#ccd0da] bg-white p-5 shadow-xl shadow-slate-900/5 transition-colors duration-200 sm:p-6 dark:border-[#2a2a2a] dark:bg-[#1b1b1b] dark:shadow-[#090909]/40">
+                <div className="glass-surface rounded-2xl border p-5 transition-colors duration-200 sm:p-6">
                     <UpdateProfileInformationForm
                         mustVerifyEmail={mustVerifyEmail}
                         status={status}
@@ -50,12 +50,12 @@ export default function Edit({ mustVerifyEmail, status }) {
                 </div>
 
                 {/* Ubah Kata Sandi */}
-                <div className="rounded-2xl border border-[#ccd0da] bg-white p-5 shadow-xl shadow-slate-900/5 transition-colors duration-200 sm:p-6 dark:border-[#2a2a2a] dark:bg-[#1b1b1b] dark:shadow-[#090909]/40">
+                <div className="glass-surface rounded-2xl border p-5 transition-colors duration-200 sm:p-6">
                     <UpdatePasswordForm className="max-w-xl" />
                 </div>
 
                 {/* Informasi Penghapusan Akun */}
-                <div className="rounded-2xl border border-[#ccd0da] bg-white p-5 shadow-xl shadow-slate-900/5 transition-colors duration-200 sm:p-6 dark:border-[#2a2a2a] dark:bg-[#1b1b1b] dark:shadow-[#090909]/40">
+                <div className="glass-surface rounded-2xl border p-5 transition-colors duration-200 sm:p-6">
                     <DeleteUserForm className="max-w-xl" />
                 </div>
             </div>

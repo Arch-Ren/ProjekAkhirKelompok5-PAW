@@ -52,7 +52,7 @@ function FotoThumbnail({ path, alt }) {
     if (!url || failed) {
         return (
             <div
-                className="flex h-11 w-14 items-center justify-center rounded-lg border border-dashed border-[#ccd0da] bg-[#f8fafc] text-[#8c8fa1] dark:border-[#3f3f3f] dark:bg-[#111111]/80 dark:text-[#737373]"
+                className="flex h-11 w-14 items-center justify-center rounded-lg border border-dashed border-[#ccd0da]/80 bg-white/45 text-[#8c8fa1] dark:border-white/[0.14] dark:bg-black/30 dark:text-[#737373]"
                 title={path || 'Foto belum tersedia'}
             >
                 <svg
@@ -89,7 +89,7 @@ function ModalFotoPreview({ path, alt }) {
 
     if (!url || failed) {
         return (
-            <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[#ccd0da] bg-[#f8fafc] px-4 py-8 text-center dark:border-[#3f3f3f] dark:bg-[#111111]/70">
+            <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[#ccd0da]/80 bg-white/45 px-4 py-8 text-center dark:border-white/[0.14] dark:bg-black/30">
                 <svg
                     className="h-8 w-8 text-[#8c8fa1] dark:text-[#737373]"
                     fill="none"
@@ -228,7 +228,7 @@ export default function BarangTemuanDashboardTable({
                     </p>
                     <Link
                         href={route('klaim.cek')}
-                        className="inline-flex shrink-0 items-center rounded-lg border border-[#ccd0da] bg-white px-3.5 py-2 text-xs font-medium text-[#1e1e2e] shadow-sm transition hover:border-[#1e66f5]/50 hover:bg-[#dbeafe] hover:text-[#1d4ed8] sm:text-sm dark:border-[#3f3f3f] dark:bg-[#2a2a2a] dark:text-[#f5f5f5] dark:hover:border-[#ff9e64]/60 dark:hover:bg-[#2a2a2a] dark:hover:text-[#ff9e64]"
+                        className="glass-control inline-flex shrink-0 items-center rounded-lg border px-3.5 py-2 text-xs font-medium text-[#1e1e2e] transition hover:border-[#1e66f5]/50 hover:bg-[#dbeafe]/80 hover:text-[#1d4ed8] sm:text-sm dark:text-[#f5f5f5] dark:hover:border-[#ff9e64]/50 dark:hover:bg-white/[0.10] dark:hover:text-[#ff9e64]"
                     >
                         Cek Status Klaim
                     </Link>
@@ -246,7 +246,7 @@ export default function BarangTemuanDashboardTable({
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
                         placeholder="Cari deskripsi barang atau lokasi ditemukan..."
-                        className="w-full rounded-lg border border-[#ccd0da] bg-white px-3.5 py-2 text-sm text-[#1e1e2e] placeholder-[#8c8fa1] transition focus:border-[#1e66f5] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/30 sm:min-w-[220px] sm:flex-1 dark:border-[#2a2a2a] dark:bg-[#1b1b1b] dark:text-[#f5f5f5] dark:placeholder-[#737373] dark:focus:border-[#ff9e64] dark:focus:ring-[#ff9e64]/40"
+                        className="glass-control w-full rounded-lg border px-3.5 py-2 text-sm text-[#1e1e2e] placeholder-[#8c8fa1] transition focus:border-[#1e66f5] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/30 sm:min-w-[220px] sm:flex-1 dark:text-[#f5f5f5] dark:placeholder-[#737373] dark:focus:border-[#ff9e64] dark:focus:ring-[#ff9e64]/40"
                     />
 
                     {/* Dropdown Filter Lokasi */}
@@ -255,7 +255,7 @@ export default function BarangTemuanDashboardTable({
                             value={activeLokasi}
                             onChange={handleLokasiChange}
                         >
-                            <ListboxButton className="inline-flex w-full min-w-[190px] items-center justify-between gap-2 rounded-lg border border-[#ccd0da] bg-white px-3.5 py-2 text-sm font-medium text-[#1e1e2e] transition hover:border-[#bcc0cc] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/40 sm:w-auto dark:border-[#2a2a2a] dark:bg-[#1b1b1b] dark:text-[#f5f5f5] dark:hover:border-[#3f3f3f] dark:focus:ring-[#ff9e64]/50">
+                            <ListboxButton className="glass-control inline-flex w-full min-w-[190px] items-center justify-between gap-2 rounded-lg border px-3.5 py-2 text-sm font-medium text-[#1e1e2e] transition hover:border-[#bcc0cc] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/40 sm:w-auto dark:text-[#f5f5f5] dark:hover:border-white/[0.20] dark:focus:ring-[#ff9e64]/50">
                                 <span className="truncate">
                                     <span className="text-[#5c5f77] dark:text-[#a3a3a3]">
                                         Lokasi:{' '}
@@ -280,7 +280,7 @@ export default function BarangTemuanDashboardTable({
 
                             <ListboxOptions
                                 transition
-                                className="absolute left-0 top-full z-20 mt-2 max-h-64 w-56 origin-top-left overflow-y-auto rounded-xl border border-[#ccd0da] bg-white p-1.5 shadow-xl shadow-slate-900/10 transition duration-150 ease-out focus:outline-none data-[closed]:scale-95 data-[closed]:opacity-0 dark:border-[#2a2a2a] dark:bg-[#1b1b1b] dark:shadow-[#090909]/60"
+                                className="glass-modal absolute left-0 top-full z-20 mt-2 max-h-64 w-56 origin-top-left overflow-y-auto rounded-xl border p-1.5 transition duration-150 ease-out focus:outline-none data-[closed]:scale-95 data-[closed]:opacity-0"
                             >
                                 <ListboxOption
                                     value=""
@@ -338,13 +338,13 @@ export default function BarangTemuanDashboardTable({
                         onChange={(e) => handleTanggalChange(e.target.value)}
                         aria-label="Filter tanggal ditemukan"
                         title="Filter tanggal ditemukan"
-                        className="w-full shrink-0 rounded-lg border border-[#ccd0da] bg-white px-3.5 py-2 text-sm text-[#1e1e2e] transition [color-scheme:light] focus:border-[#1e66f5] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/30 sm:w-auto dark:border-[#2a2a2a] dark:bg-[#1b1b1b] dark:text-[#f5f5f5] dark:[color-scheme:dark] dark:focus:border-[#ff9e64] dark:focus:ring-[#ff9e64]/40"
+                        className="glass-control w-full shrink-0 rounded-lg border px-3.5 py-2 text-sm text-[#1e1e2e] transition [color-scheme:light] focus:border-[#1e66f5] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/30 sm:w-auto dark:text-[#f5f5f5] dark:[color-scheme:dark] dark:focus:border-[#ff9e64] dark:focus:ring-[#ff9e64]/40"
                     />
 
                     <div className="flex items-center gap-2">
                         <button
                             type="submit"
-                            className="shrink-0 rounded-lg border border-[#ccd0da] bg-white px-4 py-2 text-sm font-medium text-[#1e1e2e] transition hover:border-[#1e66f5]/50 hover:bg-[#dbeafe] hover:text-[#1d4ed8] dark:border-[#3f3f3f] dark:bg-[#2a2a2a] dark:text-[#f5f5f5] dark:hover:border-[#ff9e64]/50 dark:hover:bg-[#2a2a2a] dark:hover:text-[#ff9e64]"
+                            className="glass-control shrink-0 rounded-lg border px-4 py-2 text-sm font-medium text-[#1e1e2e] transition hover:border-[#1e66f5]/50 hover:bg-[#dbeafe]/80 hover:text-[#1d4ed8] dark:text-[#f5f5f5] dark:hover:border-[#ff9e64]/50 dark:hover:bg-white/[0.10] dark:hover:text-[#ff9e64]"
                         >
                             Cari
                         </button>
@@ -353,7 +353,7 @@ export default function BarangTemuanDashboardTable({
                             <button
                                 type="button"
                                 onClick={handleReset}
-                                className="shrink-0 rounded-lg border border-[#ccd0da] px-3 py-2 text-xs font-medium text-[#5c5f77] transition hover:bg-[#e6e9ef] hover:text-[#1e1e2e] dark:border-[#2a2a2a] dark:text-[#a3a3a3] dark:hover:bg-[#2a2a2a] dark:hover:text-[#f5f5f5]"
+                                className="glass-control shrink-0 rounded-lg border px-3 py-2 text-xs font-medium text-[#5c5f77] transition hover:bg-white/90 hover:text-[#1e1e2e] dark:text-[#a3a3a3] dark:hover:bg-white/[0.10] dark:hover:text-[#f5f5f5]"
                             >
                                 Reset
                             </button>
@@ -368,10 +368,10 @@ export default function BarangTemuanDashboardTable({
             </div>
 
             {/* Tabel Barang Temuan Publik */}
-            <div className="min-w-0 overflow-hidden rounded-2xl border border-[#ccd0da] bg-white shadow-xl shadow-slate-900/5 transition-colors duration-200 dark:border-[#2a2a2a] dark:bg-[#1b1b1b] dark:shadow-[#090909]/40">
+            <div className="glass-surface min-w-0 overflow-hidden rounded-2xl border transition-colors duration-200">
                 <div className="overflow-x-auto">
-                    <table className="w-full min-w-[820px] divide-y divide-[#ccd0da] text-left text-sm lg:min-w-0 dark:divide-[#2a2a2a]">
-                        <thead className="bg-[#f8fafc] text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:bg-[#090909]/60 dark:text-[#a3a3a3]">
+                    <table className="w-full min-w-[820px] divide-y divide-slate-900/[0.08] text-left text-sm lg:min-w-0 dark:divide-white/[0.08]">
+                        <thead className="glass-thead text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:text-[#a3a3a3]">
                             <tr>
                                 <th
                                     scope="col"
@@ -413,11 +413,11 @@ export default function BarangTemuanDashboardTable({
                         </thead>
 
                         {items.length > 0 && (
-                            <tbody className="divide-y divide-[#e6e9ef] text-[#1e1e2e] dark:divide-[#2a2a2a]/80 dark:text-[#f5f5f5]">
+                            <tbody className="divide-y divide-slate-900/[0.06] text-[#1e1e2e] dark:divide-white/[0.07] dark:text-[#f5f5f5]">
                                 {items.map((item, index) => (
                                     <tr
                                         key={item.id_barang}
-                                        className="transition hover:bg-[#f1f5f9]/80 dark:hover:bg-[#2a2a2a]/35"
+                                        className="transition hover:bg-white/55 dark:hover:bg-white/[0.045]"
                                     >
                                         <td className="whitespace-nowrap px-3 py-3 text-xs text-[#5c5f77] sm:px-4 sm:py-3.5 dark:text-[#a3a3a3]">
                                             {(currentPage - 1) * perPage +
@@ -439,7 +439,7 @@ export default function BarangTemuanDashboardTable({
                                             </p>
                                         </td>
                                         <td className="whitespace-nowrap px-3 py-3 text-[#5c5f77] sm:px-4 sm:py-3.5 dark:text-[#a3a3a3]">
-                                            <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#ccd0da] bg-[#f8fafc] px-2.5 py-1 text-xs text-[#1e1e2e] dark:border-[#2a2a2a] dark:bg-[#111111] dark:text-[#f5f5f5]">
+                                            <span className="glass-sub inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs text-[#1e1e2e] dark:text-[#f5f5f5]">
                                                 <svg
                                                     className="h-3.5 w-3.5 shrink-0 text-[#1e66f5] dark:text-[#ff9e64]"
                                                     fill="none"
@@ -574,7 +574,7 @@ export default function BarangTemuanDashboardTable({
                                         className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
                                             link.active
                                                 ? 'border-[#1e66f5] bg-[#1e66f5] text-white dark:border-[#ff9e64] dark:bg-[#ff9e64] dark:text-[#090909]'
-                                                : 'border-[#ccd0da] bg-white text-[#1e1e2e] hover:border-[#bcc0cc] hover:bg-[#e6e9ef] dark:border-[#2a2a2a] dark:bg-[#1b1b1b] dark:text-[#f5f5f5] dark:hover:border-[#3f3f3f] dark:hover:bg-[#2a2a2a]'
+                                                : 'glass-control text-[#1e1e2e] hover:border-[#bcc0cc] hover:bg-white/90 dark:text-[#f5f5f5] dark:hover:border-white/[0.20] dark:hover:bg-white/[0.10]'
                                         }`}
                                     >
                                         {label}
@@ -602,7 +602,7 @@ export default function BarangTemuanDashboardTable({
                         leaveFrom="opacity-100"
                         leaveTo="opacity-0"
                     >
-                        <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm dark:bg-[#090909]/75" />
+                        <div className="fixed inset-0 bg-slate-900/30 backdrop-blur-md dark:bg-black/65" />
                     </TransitionChild>
 
                     <div className="fixed inset-0 overflow-y-auto p-4">
@@ -616,8 +616,8 @@ export default function BarangTemuanDashboardTable({
                                 leaveFrom="opacity-100 translate-y-0 scale-100"
                                 leaveTo="opacity-0 translate-y-3 scale-95"
                             >
-                                <DialogPanel className="w-full max-w-lg rounded-2xl border border-[#ccd0da] bg-white p-6 text-[#1e1e2e] shadow-2xl shadow-slate-900/20 dark:border-[#2a2a2a] dark:bg-[#1b1b1b] dark:text-[#f5f5f5] dark:shadow-[#090909]/70">
-                                    <div className="flex items-start justify-between gap-4 border-b border-[#e6e9ef] pb-4 dark:border-[#2a2a2a]">
+                                <DialogPanel className="glass-modal w-full max-w-lg rounded-2xl border p-6 text-[#1e1e2e] dark:text-[#f5f5f5]">
+                                    <div className="flex items-start justify-between gap-4 border-b border-slate-900/[0.08] pb-4 dark:border-white/[0.09]">
                                         <div>
                                             <DialogTitle className="text-lg font-semibold text-[#1e1e2e] dark:text-[#f5f5f5]">
                                                 Detail Barang Temuan
@@ -689,7 +689,7 @@ export default function BarangTemuanDashboardTable({
                                                 </div>
                                             </dl>
 
-                                            <div className="rounded-xl border border-dashed border-[#ccd0da] bg-[#f8fafc] px-4 py-3 text-xs text-[#5c5f77] dark:border-[#3f3f3f] dark:bg-[#111111]/70 dark:text-[#a3a3a3]">
+                                            <div className="rounded-xl border border-dashed border-[#ccd0da]/80 bg-white/45 px-4 py-3 text-xs text-[#5c5f77] dark:border-white/[0.14] dark:bg-black/30 dark:text-[#a3a3a3]">
                                                 Merasa barang ini milik Anda?
                                                 Siapkan NIM, deskripsi ciri
                                                 khusus, dan foto bukti

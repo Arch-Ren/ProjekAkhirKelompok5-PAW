@@ -23,7 +23,7 @@ export default function Sukses({ klaim }) {
     return (
         <MainLayout title="Pengajuan Klaim Berhasil">
             <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center px-4 py-8 sm:px-6 lg:px-8">
-                <div className="w-full max-w-2xl rounded-2xl border border-[#ccd0da] bg-white p-6 shadow-xl shadow-slate-900/5 transition-colors duration-200 sm:p-8 dark:border-[#2a2a2a] dark:bg-[#1b1b1b] dark:shadow-[#090909]/50">
+                <div className="glass-surface w-full max-w-2xl rounded-2xl border p-6 transition-colors duration-200 sm:p-8">
                     <div className="flex flex-col items-center text-center">
                         <div className="flex h-14 w-14 items-center justify-center rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:border-[#a6e3a1]/30 dark:bg-[#a6e3a1]/15 dark:text-[#a6e3a1]">
                             <svg
@@ -64,7 +64,7 @@ export default function Sukses({ klaim }) {
                             <button
                                 type="button"
                                 onClick={handleCopy}
-                                className="rounded-lg border border-[#1e66f5]/40 bg-white px-4 py-2 text-xs font-semibold text-[#1d4ed8] transition hover:bg-[#dbeafe] dark:border-[#ff9e64]/50 dark:bg-[#1b1b1b] dark:text-[#ff9e64] dark:hover:bg-[#2a2a2a]"
+                                className="glass-control rounded-lg border border-[#1e66f5]/40 px-4 py-2 text-xs font-semibold text-[#1d4ed8] transition hover:bg-[#dbeafe]/80 dark:border-[#ff9e64]/50 dark:text-[#ff9e64] dark:hover:bg-white/[0.10]"
                             >
                                 {copied ? 'Tersalin!' : 'Salin Kode'}
                             </button>
@@ -72,7 +72,7 @@ export default function Sukses({ klaim }) {
                     </div>
 
                     {/* Ringkasan Klaim */}
-                    <dl className="mt-6 grid grid-cols-1 gap-4 rounded-xl border border-[#e6e9ef] bg-[#f8fafc] p-4 text-sm sm:grid-cols-2 dark:border-[#2a2a2a] dark:bg-[#111111]/70">
+                    <dl className="glass-sub mt-6 grid grid-cols-1 gap-4 rounded-xl border p-4 text-sm sm:grid-cols-2">
                         <div>
                             <dt className="text-xs text-[#5c5f77] dark:text-[#a3a3a3]">
                                 Nama Pengklaim

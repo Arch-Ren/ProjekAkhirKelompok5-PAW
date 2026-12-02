@@ -40,7 +40,7 @@ function FotoPreview({ barang }) {
 
     if (!url || failed) {
         return (
-            <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[#ccd0da] bg-[#f8fafc] px-4 py-10 text-center dark:border-[#3f3f3f] dark:bg-[#111111]/70">
+            <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[#ccd0da] bg-[#f8fafc] px-4 py-10 text-center dark:border-[#3f3f3f] dark:bg-black/30">
                 <svg
                     className="h-9 w-9 text-[#8c8fa1] dark:text-[#737373]"
                     fill="none"
@@ -149,7 +149,7 @@ export default function Show({
                     <div>
                         <Link
                             href={route('admin.barang-temuan.index')}
-                            className="inline-flex items-center gap-2 rounded-lg border border-[#ccd0da] bg-white px-3.5 py-2 text-sm font-medium text-[#1e1e2e] shadow-sm transition hover:border-[#1e66f5]/50 hover:bg-[#dbeafe] hover:text-[#1d4ed8] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/40 dark:border-[#3f3f3f] dark:bg-[#1b1b1b] dark:text-[#f5f5f5] dark:hover:border-[#ff9e64]/60 dark:hover:bg-[#2a2a2a] dark:hover:text-[#ff9e64] dark:focus:ring-[#ff9e64]/40"
+                            className="glass-control inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-sm font-medium text-[#1e1e2e] transition hover:border-[#1e66f5]/50 hover:bg-[#dbeafe]/80 hover:text-[#1d4ed8] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/40 dark:text-[#f5f5f5] dark:hover:border-[#ff9e64]/60 dark:hover:bg-white/[0.10] dark:hover:text-[#ff9e64] dark:focus:ring-[#ff9e64]/40"
                         >
                             <svg
                                 className="h-4 w-4 shrink-0"
@@ -220,7 +220,7 @@ export default function Show({
                 {/* Konten Utama 2 Kolom */}
                 <div className="grid grid-cols-1 gap-6 lg:grid-cols-5">
                     {/* Kolom Kiri: Foto & Detail Barang */}
-                    <section className="flex flex-col gap-5 rounded-2xl border border-[#ccd0da] bg-white p-5 shadow-xl shadow-slate-900/5 transition-colors duration-200 sm:p-6 lg:col-span-3 dark:border-[#2a2a2a] dark:bg-[#1b1b1b] dark:shadow-[#090909]/40">
+                    <section className="glass-surface flex flex-col gap-5 rounded-2xl border p-5 transition-colors duration-200 sm:p-6 lg:col-span-3">
                         <div className="flex items-center justify-between border-b border-[#e6e9ef] pb-4 dark:border-[#2a2a2a]">
                             <div>
                                 <h2 className="text-base font-semibold text-[#1e1e2e] dark:text-[#f5f5f5]">
@@ -308,7 +308,7 @@ export default function Show({
                     {/* Kolom Kanan: Data Penemu + Riwayat Klaim */}
                     <div className="flex flex-col gap-6 lg:col-span-2">
                         {/* Kartu Penemu */}
-                        <section className="rounded-2xl border border-[#ccd0da] bg-white p-5 shadow-xl shadow-slate-900/5 transition-colors duration-200 sm:p-6 dark:border-[#2a2a2a] dark:bg-[#1b1b1b] dark:shadow-[#090909]/40">
+                        <section className="glass-surface rounded-2xl border p-5 transition-colors duration-200 sm:p-6">
                             <div className="border-b border-[#e6e9ef] pb-3 dark:border-[#2a2a2a]">
                                 <h2 className="text-base font-semibold text-[#1e1e2e] dark:text-[#f5f5f5]">
                                     Data Penemu (Privat)
@@ -352,7 +352,7 @@ export default function Show({
                         </section>
 
                         {/* Kartu Daftar Klaim untuk Barang Ini */}
-                        <section className="flex flex-1 flex-col rounded-2xl border border-[#ccd0da] bg-white p-5 shadow-xl shadow-slate-900/5 transition-colors duration-200 sm:p-6 dark:border-[#2a2a2a] dark:bg-[#1b1b1b] dark:shadow-[#090909]/40">
+                        <section className="glass-surface flex flex-1 flex-col rounded-2xl border p-5 transition-colors duration-200 sm:p-6">
                             <div className="flex items-center justify-between border-b border-[#e6e9ef] pb-3 dark:border-[#2a2a2a]">
                                 <div>
                                     <h2 className="text-base font-semibold text-[#1e1e2e] dark:text-[#f5f5f5]">
@@ -393,7 +393,7 @@ export default function Show({
                                         return (
                                             <li
                                                 key={klaim.id_klaim}
-                                                className="rounded-xl border border-[#e6e9ef] bg-[#f8fafc] p-3.5 transition hover:border-[#ccd0da] dark:border-[#2a2a2a] dark:bg-[#111111]/70 dark:hover:border-[#3f3f3f]"
+                                                className="glass-sub rounded-xl border p-3.5 transition hover:border-[#ccd0da] dark:hover:border-[#3f3f3f]"
                                             >
                                                 <div className="flex items-start justify-between gap-2">
                                                     <div>
@@ -460,7 +460,7 @@ export default function Show({
                         leaveFrom="opacity-100"
                         leaveTo="opacity-0"
                     >
-                        <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm dark:bg-[#090909]/75" />
+                        <div className="fixed inset-0 bg-slate-900/30 backdrop-blur-md dark:bg-black/65" />
                     </TransitionChild>
 
                     <div className="fixed inset-0 overflow-y-auto p-4">
@@ -474,7 +474,7 @@ export default function Show({
                                 leaveFrom="opacity-100 translate-y-0 scale-100"
                                 leaveTo="opacity-0 translate-y-3 scale-95"
                             >
-                                <DialogPanel className="w-full max-w-md rounded-2xl border border-[#ccd0da] bg-white p-6 text-[#1e1e2e] shadow-2xl shadow-slate-900/20 dark:border-[#2a2a2a] dark:bg-[#1b1b1b] dark:text-[#f5f5f5] dark:shadow-[#090909]/70">
+                                <DialogPanel className="glass-modal w-full max-w-md rounded-2xl border p-6 text-[#1e1e2e] dark:text-[#f5f5f5]">
                                     <DialogTitle className="text-lg font-semibold text-[#1e1e2e] dark:text-[#f5f5f5]">
                                         Hapus Barang Temuan?
                                     </DialogTitle>

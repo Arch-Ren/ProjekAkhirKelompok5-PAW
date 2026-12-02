@@ -8,14 +8,20 @@ export default function MainLayout({ title, children }) {
         <>
             {title && <Head title={title} />}
 
-            <div className="flex min-h-screen min-w-[320px] flex-col bg-[#eff1f5] text-[#1e1e2e] transition-colors duration-200 selection:bg-[#1e66f5] selection:text-white dark:bg-[#111111] dark:text-[#f5f5f5] dark:selection:bg-[#ff9e64] dark:selection:text-[#090909] print:min-w-0 print:bg-white print:text-gray-900">
+            <div className="relative isolate flex min-h-screen min-w-[320px] flex-col text-[#1e1e2e] transition-colors duration-200 selection:bg-[#1e66f5] selection:text-white dark:text-[#f5f5f5] dark:selection:bg-[#ff9e64] dark:selection:text-[#090909] print:min-w-0 print:bg-white print:text-gray-900">
+                {/* Latar ambient mesh untuk efek glassmorphism */}
+                <div
+                    aria-hidden="true"
+                    className="glass-canvas pointer-events-none fixed inset-0 -z-10 transition-colors duration-300 print:hidden"
+                />
+
                 {/* Navbar dari file tersendiri */}
                 <Navbar />
 
                 {/* Flash message sukses & error */}
                 {flash?.success && (
                     <div className="mx-auto mt-4 w-full max-w-[1600px] px-4 sm:px-6 lg:px-8 xl:px-6 2xl:px-8 print:hidden">
-                        <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-700 dark:border-[#a6e3a1]/30 dark:bg-[#a6e3a1]/10 dark:text-[#a6e3a1]">
+                        <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/15 px-4 py-3 text-sm text-emerald-800 backdrop-blur-md dark:border-[#a6e3a1]/30 dark:bg-[#a6e3a1]/10 dark:text-[#a6e3a1]">
                             {flash.success}
                         </div>
                     </div>
@@ -23,7 +29,7 @@ export default function MainLayout({ title, children }) {
 
                 {flash?.error && (
                     <div className="mx-auto mt-4 w-full max-w-[1600px] px-4 sm:px-6 lg:px-8 xl:px-6 2xl:px-8 print:hidden">
-                        <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-700 dark:border-[#f38ba8]/30 dark:bg-[#f38ba8]/10 dark:text-[#f38ba8]">
+                        <div className="rounded-xl border border-rose-500/30 bg-rose-500/15 px-4 py-3 text-sm text-rose-800 backdrop-blur-md dark:border-[#f38ba8]/30 dark:bg-[#f38ba8]/10 dark:text-[#f38ba8]">
                             {flash.error}
                         </div>
                     </div>
