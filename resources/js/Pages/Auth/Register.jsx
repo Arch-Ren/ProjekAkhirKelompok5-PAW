@@ -29,7 +29,7 @@ export default function Register() {
 
     return (
         <MainLayout title="Daftarkan Akun Admin">
-            <div className="flex flex-1 flex-col items-center justify-center px-4 py-8 sm:px-6 sm:py-10">
+            <div className="mx-auto flex w-full max-w-[1600px] flex-1 flex-col items-center justify-center px-4 py-8 sm:px-6 sm:py-10 lg:px-8 xl:px-6 2xl:px-8">
                 <div>
                     <Link href={route('dashboard')}>
                         <ApplicationLogo className="h-20 w-20 fill-current text-[#e11d48] dark:text-[#f38ba8]" />

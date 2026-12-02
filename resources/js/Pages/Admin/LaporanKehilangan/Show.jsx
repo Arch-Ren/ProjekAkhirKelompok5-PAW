@@ -45,7 +45,63 @@ function formatWaktu(value) {
     }).format(parsed);
 }
 
-export default function Show({ laporan }) {
+function resolveFotoUrl(item) {
+    if (item?.foto_url) {
+        return item.foto_url;
+    }
+
+    const path = item?.foto_barang;
+    if (!path) {
+        return null;
+    }
+
+    if (
+        path.startsWith('http://') ||
+        path.startsWith('https://') ||
+        path.startsWith('/')
+    ) {
+        return path;
+    }
+
+    return `/storage/${path}`;
+}
+
+function SimilarThumb({ item }) {
+    const [failed, setFailed] = useState(false);
+    const url = resolveFotoUrl(item);
+
+    if (!url || failed) {
+        return (
+            <div className="flex h-16 w-20 shrink-0 items-center justify-center rounded-xl border border-dashed border-[#ccd0da] bg-[#f8fafc] text-[#8c8fa1] dark:border-[#45475a] dark:bg-[#1e1e2e]/80 dark:text-[#6c7086]">
+                <svg
+                    className="h-6 w-6"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    strokeWidth={1.6}
+                    stroke="currentColor"
+                    aria-hidden="true"
+                >
+                    <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"
+                    />
+                </svg>
+            </div>
+        );
+    }
+
+    return (
+        <img
+            src={url}
+            alt={item?.deskripsi_singkat || 'Foto barang temuan'}
+            onError={() => setFailed(true)}
+            className="h-16 w-20 shrink-0 rounded-xl border border-[#ccd0da] bg-[#f8fafc] object-cover dark:border-[#313244] dark:bg-[#11111b]"
+        />
+    );
+}
+
+export default function Show({ laporan, barangMirip = [] }) {
     const [showDeleteModal, setShowDeleteModal] = useState(false);
     const [deleting, setDeleting] = useState(false);
 
@@ -70,7 +126,7 @@ export default function Show({ laporan }) {
 
     return (
         <MainLayout title="Detail Laporan Kehilangan">
-            <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-4 py-6 sm:px-6 sm:py-8">
+            <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-6 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                     <div>
                         <Link
@@ -173,14 +229,101 @@ export default function Show({ laporan }) {
                     </dl>
                 </div>
 
-                {/* Catatan integrasi Barang Temuan */}
-                <div className="rounded-xl border border-dashed border-[#ccd0da] bg-white/70 px-4 py-3 text-xs text-[#5c5f77] dark:border-[#45475a] dark:bg-[#181825]/60 dark:text-[#a6adc8]">
-                    Daftar barang temuan yang mirip akan ditampilkan di bawah ini setelah modul{' '}
-                    <span className="font-medium text-[#1e1e2e] dark:text-[#cdd6f4]">
-                        Barang Temuan
-                    </span>{' '}
-                    tersedia.
-                </div>
+                {/* Daftar Barang Temuan yang Mirip (Tersimpan) */}
+                <section className="rounded-2xl border border-[#ccd0da] bg-white p-5 shadow-xl shadow-slate-900/5 transition-colors duration-200 sm:p-6 dark:border-[#313244] dark:bg-[#181825] dark:shadow-[#11111b]/40">
+                    <div className="flex flex-col gap-2 border-b border-[#e6e9ef] pb-4 sm:flex-row sm:items-center sm:justify-between dark:border-[#313244]">
+                        <div>
+                            <h2 className="text-base font-semibold text-[#1e1e2e] dark:text-[#cdd6f4]">
+                                Barang Temuan yang Mirip (Tersimpan)
+                            </h2>
+                            <p className="mt-0.5 text-xs text-[#5c5f77] dark:text-[#a6adc8]">
+                                Pencocokan otomatis berdasarkan kata kunci
+                                deskripsi/ciri khusus dan perkiraan lokasi
+                                kehilangan.
+                            </p>
+                        </div>
+                        <Link
+                            href={route('admin.barang-temuan.index')}
+                            className="shrink-0 text-xs font-medium text-[#1e66f5] transition hover:text-[#1d4ed8] dark:text-[#cba6f7] dark:hover:text-[#b4befe]"
+                        >
+                            Lihat Semua Barang Temuan →
+                        </Link>
+                    </div>
+
+                    {barangMirip.length === 0 ? (
+                        <div className="py-8 text-center">
+                            <p className="text-sm font-medium text-[#1e1e2e] dark:text-[#cdd6f4]">
+                                Belum ada barang temuan yang mirip
+                            </p>
+                            <p className="mt-1 text-xs text-[#5c5f77] dark:text-[#a6adc8]">
+                                Tidak ditemukan barang berstatus Tersimpan yang
+                                cocok dengan deskripsi maupun perkiraan lokasi
+                                laporan ini.
+                            </p>
+                        </div>
+                    ) : (
+                        <ul className="mt-4 space-y-3">
+                            {barangMirip.map((item) => (
+                                <li
+                                    key={item.id_barang}
+                                    className="flex flex-col gap-4 rounded-xl border border-[#e6e9ef] bg-[#f8fafc] p-4 transition hover:border-[#ccd0da] sm:flex-row sm:items-center sm:justify-between dark:border-[#313244] dark:bg-[#1e1e2e]/70 dark:hover:border-[#45475a]"
+                                >
+                                    <div className="flex items-start gap-3.5">
+                                        <SimilarThumb item={item} />
+                                        <div className="min-w-0 space-y-1">
+                                            <p className="text-sm font-semibold text-[#1e1e2e] dark:text-[#cdd6f4]">
+                                                {item.deskripsi_singkat}
+                                            </p>
+                                            {item.ciri_khusus && (
+                                                <p className="line-clamp-1 text-xs text-[#5c5f77] dark:text-[#a6adc8]">
+                                                    Ciri khusus (privat):{' '}
+                                                    {item.ciri_khusus}
+                                                </p>
+                                            )}
+                                            <p className="text-xs text-[#5c5f77] dark:text-[#a6adc8]">
+                                                Lokasi:{' '}
+                                                <span className="text-[#1e1e2e] dark:text-[#cdd6f4]">
+                                                    {item.lokasi_ditemukan}
+                                                </span>{' '}
+                                                •{' '}
+                                                {formatWaktu(
+                                                    item.waktu_ditemukan,
+                                                )}
+                                            </p>
+                                            <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                                                {item.cocok_lokasi && (
+                                                    <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:border-[#a6e3a1]/30 dark:bg-[#a6e3a1]/10 dark:text-[#a6e3a1]">
+                                                        Lokasi cocok
+                                                    </span>
+                                                )}
+                                                {(item.kata_cocok ?? []).map(
+                                                    (kata) => (
+                                                        <span
+                                                            key={kata}
+                                                            className="rounded-full border border-[#1e66f5]/30 bg-[#1e66f5]/10 px-2 py-0.5 text-[11px] font-medium text-[#1d4ed8] dark:border-[#cba6f7]/30 dark:bg-[#cba6f7]/10 dark:text-[#cba6f7]"
+                                                        >
+                                                            Kata: {kata}
+                                                        </span>
+                                                    ),
+                                                )}
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <Link
+                                        href={route(
+                                            'admin.barang-temuan.show',
+                                            item.id_barang,
+                                        )}
+                                        className="inline-flex shrink-0 items-center justify-center rounded-lg border border-[#ccd0da] bg-white px-3.5 py-2 text-xs font-medium text-[#2563eb] transition hover:border-[#2563eb]/40 hover:bg-[#eff6ff] dark:border-[#45475a] dark:bg-[#313244] dark:text-[#89b4fa] dark:hover:border-[#89b4fa]/60 dark:hover:text-[#b4befe]"
+                                    >
+                                        Detail Barang →
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                    )}
+                </section>
             </div>
 
             {/* Modal Konfirmasi Hapus */}

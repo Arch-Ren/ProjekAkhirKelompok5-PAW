@@ -27,7 +27,7 @@ export default function Login({ status, canResetPassword }) {
         'mt-1 block w-full !border-[#ccd0da] !bg-[#f8fafc] !text-[#1e1e2e] placeholder:!text-[#8c8fa1] focus:!border-[#1e66f5] focus:!ring-[#1e66f5] dark:!border-[#45475a] dark:!bg-[#1e1e2e] dark:!text-[#cdd6f4] dark:placeholder:!text-[#6c7086] dark:focus:!border-[#89b4fa] dark:focus:!ring-[#89b4fa]';
 
     return (
-        <div className="relative flex min-h-screen flex-col items-center justify-center bg-[#eff1f5] px-4 py-8 text-[#1e1e2e] transition-colors duration-200 selection:bg-[#1e66f5] selection:text-white sm:px-6 sm:py-10 dark:bg-[#1e1e2e] dark:text-[#cdd6f4] dark:selection:bg-[#89b4fa] dark:selection:text-[#11111b]">
+        <div className="relative flex min-h-screen min-w-[320px] flex-col items-center justify-center bg-[#eff1f5] px-4 py-8 text-[#1e1e2e] transition-colors duration-200 selection:bg-[#1e66f5] selection:text-white sm:px-6 sm:py-10 dark:bg-[#1e1e2e] dark:text-[#cdd6f4] dark:selection:bg-[#89b4fa] dark:selection:text-[#11111b]">
             <Head title="Log in" />
 
             <div className="fixed right-4 top-4 sm:right-6 sm:top-6">

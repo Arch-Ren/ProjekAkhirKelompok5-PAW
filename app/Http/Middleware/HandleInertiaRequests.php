@@ -42,6 +42,12 @@ class HandleInertiaRequests extends Middleware
             ],
             'flash' => [
                 'success' => fn() => $request->session()->get('success'),
+                'error' => fn() => $request->session()->get('error'),
+            ],
+            'imageConfig' => [
+                'quality' => (int) config('lostfound.image.quality', 82),
+                'max_dimension' => (int) config('lostfound.image.max_dimension', 1600),
+                'max_kb' => (int) config('lostfound.image.max_kb', 2048),
             ],
         ];
     }

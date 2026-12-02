@@ -1,18 +1,436 @@
 import MainLayout from '@/Layouts/MainLayout';
-import LaravelLogo from '@/Components/LaravelLogo';
+import { Link, usePage } from '@inertiajs/react';
 
-export default function Dashboard() {
+export default function Dashboard({
+    klaimMenunggu = 0,
+    barangTersimpan = 0,
+    totalBarangTemuan = 0,
+    barangTemuanTerbaru = [],
+    serahTerimaTerbaru = [],
+    statusBarangList = [],
+    links = {},
+}) {
+    const { auth } = usePage().props;
+
+    const formatTanggal = (dateStr) => {
+        if (!dateStr) {
+            return '-';
+        }
+
+        const parsed = new Date(dateStr);
+        if (Number.isNaN(parsed.getTime())) {
+            return dateStr;
+        }
+
+        return parsed.toLocaleString('id-ID', {
+            day: 'numeric',
+            month: 'short',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+        });
+    };
+
+    const labelMetode = (metode) =>
+        metode === 'qr_form' || metode === 'Scan QR' ? 'QR Form' : 'KTM';
+
+    const statusBarangBadgeMap = {
+        [statusBarangList[0]]:
+            'border-[#a6e3a1]/30 bg-[#a6e3a1]/15 text-[#a6e3a1]',
+        [statusBarangList[1]]:
+            'border-[#cba6f7]/30 bg-[#cba6f7]/15 text-[#cba6f7]',
+        [statusBarangList[2]]:
+            'border-[#f38ba8]/30 bg-[#f38ba8]/15 text-[#f38ba8]',
+    };
+
+    const menuPengelolaan = [
+        {
+            judul: 'Kelola Akun Admin',
+            deskripsi: 'Tambah, ubah, dan hapus akun petugas admin.',
+            href: links.akunAdmin,
+        },
+        {
+            judul: 'Catat Serah Terima',
+            deskripsi: 'Input penyerahan barang untuk klaim disetujui.',
+            href: links.serahTerimaCreate,
+        },
+        {
+            judul: 'Riwayat Serah Terima',
+            deskripsi: 'Lihat daftar dan bukti serah terima barang.',
+            href: links.serahTerima,
+        },
+        {
+            judul: 'Verifikasi Klaim',
+            deskripsi: 'Tinjau, setujui, atau tolak pengajuan klaim.',
+            href: links.klaim,
+        },
+        {
+            judul: 'Barang Temuan',
+            deskripsi: 'Kelola daftar barang temuan di pos keamanan.',
+            href: links.barangTemuan,
+        },
+        {
+            judul: 'Laporan Kehilangan',
+            deskripsi: 'Kelola laporan kehilangan barang dari mahasiswa.',
+            href: links.laporanKehilangan,
+        },
+    ];
+
     return (
-        <MainLayout title="Dashboard">
-            <div className="flex flex-1 flex-col items-center justify-center px-6 text-center">
-                <div className="flex flex-col items-center gap-5">
-                    <div className="rounded-2xl border border-[#ccd0da] bg-white p-6 shadow-xl shadow-slate-900/5 transition-colors duration-200 dark:border-[#313244] dark:bg-[#181825] dark:shadow-[#11111b]/50">
-                        <LaravelLogo className="h-16 w-auto text-[#e11d48] dark:text-[#f38ba8]" />
+        <MainLayout title="Dashboard Admin">
+            <div className="mx-auto w-full max-w-[1600px] space-y-6 px-4 py-4 sm:px-6 lg:px-8 xl:px-6 2xl:px-8">
+                {/* Sambutan, Barang Tersimpan, & Ringkasan Klaim Menunggu */}
+                <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+                    <div className="flex flex-col justify-between rounded-xl border border-[#313244] bg-[#181825] p-6 shadow-sm md:col-span-2">
+                        <div>
+                            <h1 className="text-xl font-semibold text-[#cdd6f4]">
+                                Selamat datang,{' '}
+                                {auth.user?.nama_admin ?? auth.user?.name}
+                            </h1>
+                            <p className="mt-1 text-sm text-[#a6adc8]">
+                                Sistem Pengelolaan Barang Temuan &amp;
+                                Kehilangan FILKOM UB (Pos Keamanan Gedung F
+                                Lantai 1).
+                            </p>
+                        </div>
+                        <div className="mt-6 flex flex-wrap items-center gap-4">
+                            {links.profil && (
+                                <Link
+                                    href={links.profil}
+                                    className="inline-flex items-center text-sm font-medium text-[#cba6f7] transition hover:text-[#b4befe]"
+                                >
+                                    Kelola Profil &amp; Ubah Kata Sandi &rarr;
+                                </Link>
+                            )}
+                            <Link
+                                href="/"
+                                className="inline-flex items-center text-sm font-medium text-[#89b4fa] transition hover:text-[#b4befe]"
+                            >
+                                Lihat Katalog Publik &rarr;
+                            </Link>
+                        </div>
                     </div>
 
-                    <p className="text-lg font-medium tracking-wide text-[#1e1e2e] dark:text-[#cdd6f4]">
-                        anda sekarang di dashboard
-                    </p>
+                    <div className="flex flex-col justify-between rounded-xl border border-[#313244] bg-[#181825] p-6 shadow-sm">
+                        <div>
+                            <p className="text-xs font-semibold uppercase tracking-wider text-[#a6adc8]">
+                                Barang Temuan Tersimpan
+                            </p>
+                            <p className="mt-2 text-3xl font-bold text-[#a6e3a1]">
+                                {barangTersimpan}
+                            </p>
+                            <p className="mt-1 text-xs text-[#a6adc8]">
+                                Dari total {totalBarangTemuan} barang temuan
+                                tercatat.
+                            </p>
+                        </div>
+                        {links.barangTemuan && (
+                            <div className="mt-6">
+                                <Link
+                                    href={links.barangTemuan}
+                                    className="inline-flex items-center text-sm font-medium text-[#cba6f7] transition hover:text-[#b4befe]"
+                                >
+                                    Kelola Barang Temuan &rarr;
+                                </Link>
+                            </div>
+                        )}
+                    </div>
+
+                    <div className="flex flex-col justify-between rounded-xl border border-[#313244] bg-[#181825] p-6 shadow-sm">
+                        <div>
+                            <p className="text-xs font-semibold uppercase tracking-wider text-[#a6adc8]">
+                                Klaim Menunggu Verifikasi
+                            </p>
+                            <p className="mt-2 text-3xl font-bold text-[#f9e2af]">
+                                {klaimMenunggu}
+                            </p>
+                            <p className="mt-1 text-xs text-[#a6adc8]">
+                                Klaim berstatus Diajukan yang perlu ditinjau.
+                            </p>
+                        </div>
+                        {links.klaim && (
+                            <div className="mt-6">
+                                <Link
+                                    href={links.klaim}
+                                    className="inline-flex items-center text-sm font-medium text-[#cba6f7] transition hover:text-[#b4befe]"
+                                >
+                                    Lihat Daftar Klaim &rarr;
+                                </Link>
+                            </div>
+                        )}
+                    </div>
+                </div>
+
+                {/* Menu Navigasi Halaman Pengelolaan */}
+                <div className="rounded-xl border border-[#313244] bg-[#181825] p-6 shadow-sm">
+                    <h2 className="text-base font-semibold text-[#cdd6f4]">
+                        Menu Pengelolaan
+                    </h2>
+                    <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                        {menuPengelolaan.map((menu) =>
+                            menu.href ? (
+                                <Link
+                                    key={menu.judul}
+                                    href={menu.href}
+                                    className="block rounded-lg border border-[#313244] bg-[#1e1e2e] p-4 transition hover:border-[#cba6f7]/60 hover:bg-[#313244]/60"
+                                >
+                                    <p className="font-medium text-[#cdd6f4]">
+                                        {menu.judul}
+                                    </p>
+                                    <p className="mt-1 text-xs text-[#a6adc8]">
+                                        {menu.deskripsi}
+                                    </p>
+                                </Link>
+                            ) : (
+                                <div
+                                    key={menu.judul}
+                                    className="rounded-lg border border-dashed border-[#313244] bg-[#1e1e2e]/50 p-4 opacity-60"
+                                >
+                                    <div className="flex items-center justify-between">
+                                        <p className="font-medium text-[#a6adc8]">
+                                            {menu.judul}
+                                        </p>
+                                        <span className="rounded bg-[#313244] px-2 py-0.5 text-[10px] font-medium text-[#a6adc8]">
+                                            Belum tersedia
+                                        </span>
+                                    </div>
+                                    <p className="mt-1 text-xs text-[#6c7086]">
+                                        {menu.deskripsi}
+                                    </p>
+                                </div>
+                            ),
+                        )}
+                    </div>
+                </div>
+
+                {/* 5 Barang Temuan Terbaru */}
+                <div className="overflow-hidden rounded-xl border border-[#313244] bg-[#181825] shadow-sm">
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#313244] px-6 py-4">
+                        <h2 className="text-base font-semibold text-[#cdd6f4]">
+                            5 Barang Temuan Terbaru
+                        </h2>
+                        <div className="flex items-center gap-3">
+                            {links.barangTemuanCreate && (
+                                <Link
+                                    href={links.barangTemuanCreate}
+                                    className="rounded-lg bg-[#cba6f7] px-3 py-1.5 text-xs font-semibold text-[#11111b] transition hover:bg-[#b4befe]"
+                                >
+                                    + Catat Barang
+                                </Link>
+                            )}
+                            {links.barangTemuan && (
+                                <Link
+                                    href={links.barangTemuan}
+                                    className="text-sm font-medium text-[#cba6f7] transition hover:text-[#b4befe]"
+                                >
+                                    Lihat Semua &rarr;
+                                </Link>
+                            )}
+                        </div>
+                    </div>
+
+                    <div className="overflow-x-auto">
+                        <table className="min-w-full divide-y divide-[#313244]">
+                            <thead className="bg-[#11111b]/60">
+                                <tr>
+                                    <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-[#a6adc8]">
+                                        Barang Temuan
+                                    </th>
+                                    <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-[#a6adc8]">
+                                        Lokasi
+                                    </th>
+                                    <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-[#a6adc8]">
+                                        Penemu
+                                    </th>
+                                    <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-[#a6adc8]">
+                                        Waktu Ditemukan
+                                    </th>
+                                    <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-[#a6adc8]">
+                                        Status
+                                    </th>
+                                    <th className="px-6 py-3 text-right text-xs font-medium uppercase tracking-wider text-[#a6adc8]">
+                                        Aksi
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody className="divide-y divide-[#313244]">
+                                {barangTemuanTerbaru.length === 0 ? (
+                                    <tr>
+                                        <td
+                                            colSpan={6}
+                                            className="px-6 py-8 text-center text-sm text-[#a6adc8]"
+                                        >
+                                            Belum ada data barang temuan.
+                                        </td>
+                                    </tr>
+                                ) : (
+                                    barangTemuanTerbaru.map((item) => (
+                                        <tr
+                                            key={item.id_barang}
+                                            className="hover:bg-[#313244]/30"
+                                        >
+                                            <td className="max-w-xs truncate px-6 py-4 text-sm font-medium text-[#cdd6f4]">
+                                                {item.deskripsi_singkat}
+                                            </td>
+                                            <td className="whitespace-nowrap px-6 py-4 text-sm text-[#a6adc8]">
+                                                {item.lokasi_ditemukan}
+                                            </td>
+                                            <td className="whitespace-nowrap px-6 py-4 text-sm text-[#cdd6f4]">
+                                                <div>
+                                                    {item.nama_penemu || '-'}
+                                                </div>
+                                                <div className="text-xs text-[#a6adc8]">
+                                                    {item.status_penemu || ''}
+                                                </div>
+                                            </td>
+                                            <td className="whitespace-nowrap px-6 py-4 text-sm text-[#a6adc8]">
+                                                {formatTanggal(
+                                                    item.waktu_ditemukan,
+                                                )}
+                                            </td>
+                                            <td className="whitespace-nowrap px-6 py-4 text-sm">
+                                                <span
+                                                    className={`inline-flex rounded-full border px-2.5 py-0.5 text-xs font-medium ${
+                                                        statusBarangBadgeMap[
+                                                            item.status_barang
+                                                        ] ??
+                                                        'border-[#45475a] bg-[#313244] text-[#cdd6f4]'
+                                                    }`}
+                                                >
+                                                    {item.status_barang}
+                                                </span>
+                                            </td>
+                                            <td className="whitespace-nowrap px-6 py-4 text-right text-sm">
+                                                {item.show_url ? (
+                                                    <Link
+                                                        href={item.show_url}
+                                                        className="font-medium text-[#89b4fa] hover:text-[#b4befe]"
+                                                    >
+                                                        Detail
+                                                    </Link>
+                                                ) : (
+                                                    <span className="text-[#6c7086]">
+                                                        -
+                                                    </span>
+                                                )}
+                                            </td>
+                                        </tr>
+                                    ))
+                                )}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                {/* 5 Serah Terima Terbaru */}
+                <div className="overflow-hidden rounded-xl border border-[#313244] bg-[#181825] shadow-sm">
+                    <div className="flex items-center justify-between border-b border-[#313244] px-6 py-4">
+                        <h2 className="text-base font-semibold text-[#cdd6f4]">
+                            5 Serah Terima Terbaru
+                        </h2>
+                        {links.serahTerima && (
+                            <Link
+                                href={links.serahTerima}
+                                className="text-sm font-medium text-[#cba6f7] transition hover:text-[#b4befe]"
+                            >
+                                Lihat Semua &rarr;
+                            </Link>
+                        )}
+                    </div>
+
+                    <div className="overflow-x-auto">
+                        <table className="min-w-full divide-y divide-[#313244]">
+                            <thead className="bg-[#11111b]/60">
+                                <tr>
+                                    <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-[#a6adc8]">
+                                        Kode Klaim
+                                    </th>
+                                    <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-[#a6adc8]">
+                                        Barang
+                                    </th>
+                                    <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-[#a6adc8]">
+                                        Pengambil
+                                    </th>
+                                    <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-[#a6adc8]">
+                                        Metode
+                                    </th>
+                                    <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-[#a6adc8]">
+                                        Waktu Serah
+                                    </th>
+                                    <th className="px-6 py-3 text-right text-xs font-medium uppercase tracking-wider text-[#a6adc8]">
+                                        Aksi
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody className="divide-y divide-[#313244]">
+                                {serahTerimaTerbaru.length === 0 ? (
+                                    <tr>
+                                        <td
+                                            colSpan={6}
+                                            className="px-6 py-8 text-center text-sm text-[#a6adc8]"
+                                        >
+                                            Belum ada data serah terima terbaru.
+                                        </td>
+                                    </tr>
+                                ) : (
+                                    serahTerimaTerbaru.map((item) => (
+                                        <tr
+                                            key={item.id_serah_terima}
+                                            className="hover:bg-[#313244]/30"
+                                        >
+                                            <td className="whitespace-nowrap px-6 py-4 font-mono text-sm text-[#cdd6f4]">
+                                                {item.kode_klaim}
+                                            </td>
+                                            <td className="max-w-xs truncate px-6 py-4 text-sm text-[#cdd6f4]">
+                                                {item.deskripsi_singkat}
+                                            </td>
+                                            <td className="whitespace-nowrap px-6 py-4 text-sm text-[#cdd6f4]">
+                                                <div>{item.nama_pengambil}</div>
+                                                <div className="text-xs text-[#a6adc8]">
+                                                    {item.nim_pengambil}
+                                                </div>
+                                            </td>
+                                            <td className="whitespace-nowrap px-6 py-4 text-sm">
+                                                <span
+                                                    className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium ${
+                                                        item.metode_validasi ===
+                                                            'qr_form' ||
+                                                        item.metode_validasi ===
+                                                            'Scan QR'
+                                                            ? 'bg-[#89b4fa]/15 text-[#89b4fa]'
+                                                            : 'bg-[#cba6f7]/15 text-[#cba6f7]'
+                                                    }`}
+                                                >
+                                                    {labelMetode(
+                                                        item.metode_validasi,
+                                                    )}
+                                                </span>
+                                            </td>
+                                            <td className="whitespace-nowrap px-6 py-4 text-sm text-[#a6adc8]">
+                                                {formatTanggal(
+                                                    item.waktu_serah_terima,
+                                                )}
+                                            </td>
+                                            <td className="whitespace-nowrap px-6 py-4 text-right text-sm">
+                                                {item.show_url ? (
+                                                    <Link
+                                                        href={item.show_url}
+                                                        className="font-medium text-[#cba6f7] hover:text-[#b4befe]"
+                                                    >
+                                                        Lihat Bukti
+                                                    </Link>
+                                                ) : (
+                                                    <span className="text-[#6c7086]">
+                                                        -
+                                                    </span>
+                                                )}
+                                            </td>
+                                        </tr>
+                                    ))
+                                )}
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
         </MainLayout>

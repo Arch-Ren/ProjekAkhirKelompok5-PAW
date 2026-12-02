@@ -27,6 +27,9 @@ export default function Navbar() {
     const isBarangTemuan =
         url.startsWith('/barang-temuan') ||
         url.startsWith('/admin/barang-temuan');
+    const isSerahTerima =
+        url.startsWith('/serah-terima') ||
+        url.startsWith('/admin/serah-terima');
     const isRegister = url.startsWith('/register');
     const isProfile = url.startsWith('/profile');
 
@@ -44,10 +47,15 @@ export default function Navbar() {
             href: '/admin/barang-temuan',
             active: isBarangTemuan,
         },
+        {
+            label: 'Serah Terima',
+            href: '/admin/serah-terima',
+            active: isSerahTerima,
+        },
     ];
 
     const navButtonClass = (active) =>
-        `whitespace-nowrap rounded-lg px-3.5 py-2 text-sm font-medium transition ${
+        `whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition ${
             active
                 ? 'bg-[#dbeafe] text-[#1d4ed8] dark:bg-[#313244] dark:text-[#89b4fa]'
                 : 'text-[#4c4f69] hover:bg-[#e6e9ef] hover:text-[#1e1e2e] dark:text-[#a6adc8] dark:hover:bg-[#313244] dark:hover:text-[#cdd6f4]'
@@ -91,10 +99,10 @@ export default function Navbar() {
                 />
             )}
 
-            <header className="sticky top-0 z-30 border-b border-[#ccd0da] bg-white/90 backdrop-blur-md transition-colors duration-200 dark:border-[#313244] dark:bg-[#181825]/90">
-                <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+            <header className="sticky top-0 z-30 border-b border-[#ccd0da] bg-white/90 backdrop-blur-md transition-colors duration-200 dark:border-[#313244] dark:bg-[#181825]/90 print:hidden">
+                <nav className="mx-auto flex h-16 max-w-[1600px] items-center justify-between px-4 sm:px-6 lg:px-8 xl:px-6 2xl:px-8">
                     {/* Kiri: Logo + menu navigasi */}
-                    <div className="flex items-center gap-3 lg:gap-6">
+                    <div className="flex items-center gap-3 lg:gap-4">
                         <Link
                             href="/"
                             onClick={closeMobileMenu}
@@ -118,13 +126,19 @@ export default function Navbar() {
                                 ))}
                             </div>
                         ) : (
-                            /* Belum login: Dashboard selalu menempel di kiri (tanpa hamburger) */
+                            /* Belum login: Dashboard & Cek Klaim selalu menempel di kiri (tanpa hamburger) */
                             <div className="flex items-center gap-1">
                                 <Link
                                     href="/"
                                     className={navButtonClass(isDashboard)}
                                 >
                                     Dashboard
+                                </Link>
+                                <Link
+                                    href={route('klaim.cek')}
+                                    className={navButtonClass(isKlaim)}
+                                >
+                                    Cek Klaim
                                 </Link>
                             </div>
                         )}

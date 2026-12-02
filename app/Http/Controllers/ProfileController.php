@@ -3,18 +3,22 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ProfileUpdateRequest;
+use App\Services\AkunAdminService;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
 use Inertia\Inertia;
 use Inertia\Response;
 
 class ProfileController extends Controller
 {
+    public function __construct(
+        private readonly AkunAdminService $akunAdminService,
+    ) {}
+
     /**
-     * Display the user's profile form.
+     * Tampilkan halaman profil admin.
      */
     public function edit(Request $request): Response
     {
@@ -25,39 +29,30 @@ class ProfileController extends Controller
     }
 
     /**
-     * Update the user's profile information.
+     * Perbarui informasi profil admin yang sedang login.
      */
     public function update(ProfileUpdateRequest $request): RedirectResponse
     {
-        $request->user()->fill($request->validated());
+        $request->user()->update($request->validated());
 
-        if ($request->user()->isDirty('email')) {
-            $request->user()->email_verified_at = null;
-        }
-
-        $request->user()->save();
-
-        return Redirect::route('profile.edit');
+        return Redirect::route('profile.edit')
+            ->with('success', 'Profil berhasil diperbarui.');
     }
 
     /**
-     * Delete the user's account.
+     * Tolak penghapusan akun sendiri lewat halaman profil agar konsisten dengan
+     * aturan bisnis: admin tidak boleh menghapus dirinya sendiri maupun admin terakhir.
+     * Route tetap dipertahankan sementara agar komponen UI bawaan tidak error.
      */
     public function destroy(Request $request): RedirectResponse
     {
-        $request->validate([
-            'password' => ['required', 'current_password'],
-        ]);
-
         $user = $request->user();
+        $error = $user
+            ? ($this->akunAdminService->delete($user, $user) ?? 'Akun admin tidak dapat dihapus melalui halaman profil.')
+            : 'Akun admin tidak dapat dihapus melalui halaman profil.';
 
-        Auth::logout();
-
-        $user->delete();
-
-        $request->session()->invalidate();
-        $request->session()->regenerateToken();
-
-        return Redirect::to('/');
+        return Redirect::route('profile.edit')
+            ->withErrors(['password' => $error])
+            ->with('error', $error);
     }
 }
