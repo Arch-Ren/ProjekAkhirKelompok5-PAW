@@ -1,4 +1,3 @@
-import ApplicationLogo from '@/Components/ApplicationLogo';
 import Checkbox from '@/Components/Checkbox';
 import InputError from '@/Components/InputError';
 import InputLabel from '@/Components/InputLabel';
@@ -6,7 +5,7 @@ import PasswordInput from '@/Components/PasswordInput';
 import PrimaryButton from '@/Components/PrimaryButton';
 import TextInput from '@/Components/TextInput';
 import ThemeToggle from '@/Components/ThemeToggle';
-import { Head, Link, useForm } from '@inertiajs/react';
+import { Head, useForm } from '@inertiajs/react';
 
 export default function Login({ status }) {
     const { data, setData, post, processing, errors, reset } = useForm({
@@ -39,13 +38,7 @@ export default function Login({ status }) {
                 <ThemeToggle />
             </div>
 
-            <div>
-                <Link href="/">
-                    <ApplicationLogo className="h-20 w-20 fill-current text-[#e11d48] dark:text-[#f38ba8]" />
-                </Link>
-            </div>
-
-            <div className="glass-surface mt-6 w-full max-w-md overflow-hidden rounded-2xl border px-6 py-5 transition-colors duration-200">
+            <div className="glass-surface w-full max-w-md overflow-hidden rounded-2xl border px-6 py-5 transition-colors duration-200">
                 {status && (
                     <div className="mb-4 text-sm font-medium text-emerald-600 dark:text-[#a6e3a1]">
                         {status}
