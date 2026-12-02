@@ -63,7 +63,7 @@ export default function Create({
     };
 
     const inputClass =
-        'mt-1.5 block w-full rounded-lg border border-[#45475a] bg-[#1e1e2e] px-3.5 py-2.5 text-sm text-[#cdd6f4] placeholder-[#6c7086] shadow-sm transition focus:border-[#cba6f7] focus:outline-none focus:ring-2 focus:ring-[#cba6f7]/40 [color-scheme:dark]';
+        'mt-1.5 block w-full rounded-lg border border-[#ccd0da] bg-[#f8fafc] px-3.5 py-2.5 text-sm text-[#1e1e2e] placeholder-[#8c8fa1] shadow-sm transition focus:border-[#1e66f5] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/30 [color-scheme:light] dark:border-[#45475a] dark:bg-[#1e1e2e] dark:text-[#cdd6f4] dark:placeholder-[#6c7086] dark:focus:border-[#89b4fa] dark:focus:ring-[#89b4fa]/40 dark:[color-scheme:dark]';
 
     return (
         <MainLayout title="Catat Serah Terima">
@@ -71,7 +71,7 @@ export default function Create({
                 <div>
                     <Link
                         href={route('admin.serah-terima.index')}
-                        className="inline-flex items-center gap-2 rounded-lg border border-[#45475a] bg-[#181825] px-3.5 py-2 text-sm font-medium text-[#cdd6f4] shadow-sm transition hover:border-[#cba6f7]/60 hover:bg-[#313244] hover:text-[#cba6f7] focus:outline-none focus:ring-2 focus:ring-[#cba6f7]/40"
+                        className="inline-flex items-center gap-2 rounded-lg border border-[#ccd0da] bg-white px-3.5 py-2 text-sm font-medium text-[#1e1e2e] shadow-sm transition hover:border-[#1e66f5]/50 hover:bg-[#dbeafe] hover:text-[#1d4ed8] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/40 dark:border-[#45475a] dark:bg-[#181825] dark:text-[#cdd6f4] dark:hover:border-[#89b4fa]/60 dark:hover:bg-[#313244] dark:hover:text-[#89b4fa] dark:focus:ring-[#89b4fa]/40"
                     >
                         <svg
                             className="h-4 w-4 shrink-0"
@@ -90,18 +90,18 @@ export default function Create({
                         <span>Kembali ke Daftar Serah Terima</span>
                     </Link>
 
-                    <h1 className="mt-4 text-xl font-bold tracking-tight text-[#cdd6f4] sm:text-2xl">
+                    <h1 className="mt-4 text-xl font-bold tracking-tight text-[#1e1e2e] sm:text-2xl dark:text-[#cdd6f4]">
                         Catat Serah Terima
                     </h1>
-                    <p className="mt-1 text-sm text-[#a6adc8]">
+                    <p className="mt-1 text-sm text-[#5c5f77] dark:text-[#a6adc8]">
                         Pilih klaim yang sudah disetujui dan lengkapi data pengambil dari hasil scan QR atau KTM.
                     </p>
                 </div>
 
-                <div className="rounded-2xl border border-[#313244] bg-[#181825] p-5 shadow-xl shadow-[#11111b]/40 sm:p-6">
+                <div className="rounded-2xl border border-[#ccd0da] bg-white p-5 shadow-xl shadow-slate-900/5 transition-colors duration-200 sm:p-6 dark:border-[#313244] dark:bg-[#181825] dark:shadow-[#11111b]/40">
                     {klaimDisetujui.length === 0 ? (
                         <div className="space-y-4">
-                            <div className="rounded-xl border border-[#f9e2af]/30 bg-[#f9e2af]/10 p-4 text-sm text-[#f9e2af]">
+                            <div className="rounded-xl border border-amber-500/30 bg-amber-50 p-4 text-sm text-amber-800 dark:border-[#f9e2af]/30 dark:bg-[#f9e2af]/10 dark:text-[#f9e2af]">
                                 Tidak ada klaim berstatus{' '}
                                 <span className="font-semibold">Disetujui</span>{' '}
                                 yang belum dicatat serah terimanya.
@@ -109,7 +109,7 @@ export default function Create({
                             <div className="flex flex-wrap items-center justify-end gap-3">
                                 <Link
                                     href={route('admin.klaim.index')}
-                                    className="rounded-lg border border-[#45475a] bg-[#313244] px-4 py-2 text-sm font-medium text-[#cdd6f4] transition hover:border-[#cba6f7]/50 hover:text-[#cba6f7]"
+                                    className="rounded-lg border border-[#ccd0da] bg-white px-4 py-2 text-sm font-medium text-[#1e1e2e] transition hover:border-[#1e66f5]/50 hover:bg-[#dbeafe] hover:text-[#1d4ed8] dark:border-[#45475a] dark:bg-[#313244] dark:text-[#cdd6f4] dark:hover:border-[#89b4fa]/50 dark:hover:bg-[#313244] dark:hover:text-[#89b4fa]"
                                 >
                                     Lihat Daftar Klaim
                                 </Link>
@@ -122,7 +122,7 @@ export default function Create({
                                 <InputLabel
                                     htmlFor="id_klaim"
                                     value="Pilih Klaim Disetujui"
-                                    className="!text-[#cdd6f4]"
+                                    className="!text-[#1e1e2e] dark:!text-[#cdd6f4]"
                                 />
                                 <select
                                     id="id_klaim"
@@ -148,21 +148,21 @@ export default function Create({
                                 </select>
                                 <InputError
                                     message={errors.id_klaim}
-                                    className="mt-2 !text-[#f38ba8]"
+                                    className="mt-2 !text-[#e11d48] dark:!text-[#f38ba8]"
                                 />
                             </div>
 
                             {/* Ringkasan barang dan pengklaim (otomatis terisi) */}
                             {klaimDipilih && (
-                                <div className="space-y-1 rounded-xl border border-[#89b4fa]/30 bg-[#89b4fa]/10 p-4 text-sm text-[#cdd6f4]">
+                                <div className="space-y-1 rounded-xl border border-[#1e66f5]/30 bg-[#eff6ff] p-4 text-sm text-[#1e1e2e] dark:border-[#89b4fa]/30 dark:bg-[#89b4fa]/10 dark:text-[#cdd6f4]">
                                     <p>
-                                        <span className="font-semibold text-[#89b4fa]">
+                                        <span className="font-semibold text-[#1d4ed8] dark:text-[#89b4fa]">
                                             Barang:
                                         </span>{' '}
                                         {klaimDipilih.deskripsi_singkat}
                                     </p>
                                     <p>
-                                        <span className="font-semibold text-[#89b4fa]">
+                                        <span className="font-semibold text-[#1d4ed8] dark:text-[#89b4fa]">
                                             Pemilik:
                                         </span>{' '}
                                         {klaimDipilih.nama_pengklaim} (
@@ -179,7 +179,7 @@ export default function Create({
                                 <InputLabel
                                     htmlFor="nim_pengambil"
                                     value="NIM Pengambil"
-                                    className="!text-[#cdd6f4]"
+                                    className="!text-[#1e1e2e] dark:!text-[#cdd6f4]"
                                 />
                                 <input
                                     id="nim_pengambil"
@@ -193,12 +193,12 @@ export default function Create({
                                     required
                                     className={inputClass}
                                 />
-                                <p className="mt-1.5 text-xs text-[#a6adc8]">
+                                <p className="mt-1.5 text-xs text-[#5c5f77] dark:text-[#a6adc8]">
                                     Terisi otomatis dari pengklaim. Ubah jika pengambil berbeda (perwakilan yang terdaftar di data mahasiswa).
                                 </p>
                                 <InputError
                                     message={errors.nim_pengambil}
-                                    className="mt-2 !text-[#f38ba8]"
+                                    className="mt-2 !text-[#e11d48] dark:!text-[#f38ba8]"
                                 />
                             </div>
 
@@ -208,7 +208,7 @@ export default function Create({
                                     <InputLabel
                                         htmlFor="metode_validasi"
                                         value="Metode Validasi"
-                                        className="!text-[#cdd6f4]"
+                                        className="!text-[#1e1e2e] dark:!text-[#cdd6f4]"
                                     />
                                     <select
                                         id="metode_validasi"
@@ -234,7 +234,7 @@ export default function Create({
                                     </select>
                                     <InputError
                                         message={errors.metode_validasi}
-                                        className="mt-2 !text-[#f38ba8]"
+                                        className="mt-2 !text-[#e11d48] dark:!text-[#f38ba8]"
                                     />
                                 </div>
 
@@ -243,7 +243,7 @@ export default function Create({
                                     <InputLabel
                                         htmlFor="waktu_serah_terima"
                                         value="Waktu Serah Terima"
-                                        className="!text-[#cdd6f4]"
+                                        className="!text-[#1e1e2e] dark:!text-[#cdd6f4]"
                                     />
                                     <input
                                         id="waktu_serah_terima"
@@ -261,31 +261,31 @@ export default function Create({
                                     />
                                     <InputError
                                         message={errors.waktu_serah_terima}
-                                        className="mt-2 !text-[#f38ba8]"
+                                        className="mt-2 !text-[#e11d48] dark:!text-[#f38ba8]"
                                     />
                                 </div>
                             </div>
 
                             {/* Catatan aturan bisnis */}
-                            <div className="rounded-xl border border-dashed border-[#45475a] bg-[#1e1e2e]/60 px-4 py-3 text-xs text-[#a6adc8]">
+                            <div className="rounded-xl border border-dashed border-[#ccd0da] bg-[#f8fafc] px-4 py-3 text-xs text-[#5c5f77] dark:border-[#45475a] dark:bg-[#1e1e2e]/60 dark:text-[#a6adc8]">
                                 Catatan serah terima bersifat permanen (tidak dapat diubah atau dihapus) dan otomatis mengubah status klaim serta barang menjadi{' '}
-                                <span className="font-medium text-[#cdd6f4]">
+                                <span className="font-medium text-[#1e1e2e] dark:text-[#cdd6f4]">
                                     Dikembalikan
                                 </span>
                                 .
                             </div>
 
-                            <div className="flex flex-wrap items-center justify-end gap-3 border-t border-[#313244] pt-5">
+                            <div className="flex flex-wrap items-center justify-end gap-3 border-t border-[#e6e9ef] pt-5 dark:border-[#313244]">
                                 <Link
                                     href={route('admin.serah-terima.index')}
-                                    className="rounded-lg border border-[#45475a] px-4 py-2 text-sm font-medium text-[#cdd6f4] transition hover:bg-[#313244]"
+                                    className="rounded-lg border border-[#ccd0da] px-4 py-2 text-sm font-medium text-[#1e1e2e] transition hover:bg-[#e6e9ef] dark:border-[#45475a] dark:text-[#cdd6f4] dark:hover:bg-[#313244]"
                                 >
                                     Batal
                                 </Link>
                                 <button
                                     type="submit"
                                     disabled={processing}
-                                    className="rounded-lg bg-[#cba6f7] px-5 py-2 text-sm font-semibold text-[#11111b] shadow-sm transition hover:bg-[#b4befe] disabled:opacity-50"
+                                    className="rounded-lg bg-[#1e66f5] px-5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1d4ed8] disabled:opacity-50 dark:bg-[#89b4fa] dark:text-[#11111b] dark:hover:bg-[#74c7ec]"
                                 >
                                     {processing
                                         ? 'Menyimpan...'

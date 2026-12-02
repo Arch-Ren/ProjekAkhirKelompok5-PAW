@@ -53,7 +53,7 @@ export default function Create({
         Boolean(statusMahasiswa) && data.status_penemu === statusMahasiswa;
 
     const inputClass =
-        'mt-1.5 block w-full rounded-lg border border-[#45475a] bg-[#1e1e2e] px-3.5 py-2.5 text-sm text-[#cdd6f4] placeholder-[#6c7086] shadow-sm transition focus:border-[#cba6f7] focus:outline-none focus:ring-2 focus:ring-[#cba6f7]/40';
+        'mt-1.5 block w-full rounded-lg border border-[#ccd0da] bg-[#f8fafc] px-3.5 py-2.5 text-sm text-[#1e1e2e] placeholder-[#8c8fa1] shadow-sm transition focus:border-[#1e66f5] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/30 [color-scheme:light] dark:border-[#45475a] dark:bg-[#1e1e2e] dark:text-[#cdd6f4] dark:placeholder-[#6c7086] dark:focus:border-[#89b4fa] dark:focus:ring-[#89b4fa]/40 dark:[color-scheme:dark]';
 
     return (
         <MainLayout title="Catat Barang Temuan">
@@ -61,7 +61,7 @@ export default function Create({
                 <div>
                     <Link
                         href={route('admin.barang-temuan.index')}
-                        className="inline-flex items-center gap-2 rounded-lg border border-[#45475a] bg-[#181825] px-3.5 py-2 text-sm font-medium text-[#cdd6f4] shadow-sm transition hover:border-[#cba6f7]/60 hover:bg-[#313244] hover:text-[#cba6f7] focus:outline-none focus:ring-2 focus:ring-[#cba6f7]/40"
+                        className="inline-flex items-center gap-2 rounded-lg border border-[#ccd0da] bg-white px-3.5 py-2 text-sm font-medium text-[#1e1e2e] shadow-sm transition hover:border-[#1e66f5]/50 hover:bg-[#dbeafe] hover:text-[#1d4ed8] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/40 dark:border-[#45475a] dark:bg-[#181825] dark:text-[#cdd6f4] dark:hover:border-[#89b4fa]/60 dark:hover:bg-[#313244] dark:hover:text-[#89b4fa] dark:focus:ring-[#89b4fa]/40"
                     >
                         <svg
                             className="h-4 w-4 shrink-0"
@@ -80,12 +80,12 @@ export default function Create({
                         <span>Kembali ke Daftar Barang Temuan</span>
                     </Link>
 
-                    <h1 className="mt-4 text-xl font-bold tracking-tight text-[#cdd6f4] sm:text-2xl">
+                    <h1 className="mt-4 text-xl font-bold tracking-tight text-[#1e1e2e] sm:text-2xl dark:text-[#cdd6f4]">
                         Catat Barang Temuan Baru
                     </h1>
-                    <p className="mt-1 text-sm text-[#a6adc8]">
+                    <p className="mt-1 text-sm text-[#5c5f77] dark:text-[#a6adc8]">
                         Barang yang dicatat akan otomatis berstatus{' '}
-                        <span className="font-medium text-[#a6e3a1]">
+                        <span className="font-medium text-emerald-600 dark:text-[#a6e3a1]">
                             Tersimpan
                         </span>{' '}
                         dan tampil di katalog publik (tanpa ciri khusus dan data
@@ -95,15 +95,15 @@ export default function Create({
 
                 <form
                     onSubmit={submit}
-                    className="space-y-6 rounded-2xl border border-[#313244] bg-[#181825] p-5 shadow-xl shadow-[#11111b]/40 sm:p-6"
+                    className="space-y-6 rounded-2xl border border-[#ccd0da] bg-white p-5 shadow-xl shadow-slate-900/5 transition-colors duration-200 sm:p-6 dark:border-[#313244] dark:bg-[#181825] dark:shadow-[#11111b]/40"
                 >
                     {/* Bagian 1: Informasi Barang */}
                     <div className="space-y-5">
-                        <div className="border-b border-[#313244] pb-3">
-                            <h2 className="text-base font-semibold text-[#cdd6f4]">
+                        <div className="border-b border-[#e6e9ef] pb-3 dark:border-[#313244]">
+                            <h2 className="text-base font-semibold text-[#1e1e2e] dark:text-[#cdd6f4]">
                                 Informasi Barang Temuan
                             </h2>
-                            <p className="mt-0.5 text-xs text-[#a6adc8]">
+                            <p className="mt-0.5 text-xs text-[#5c5f77] dark:text-[#a6adc8]">
                                 Lengkapi foto, deskripsi publik, ciri khusus
                                 privat, serta lokasi dan waktu penemuan.
                             </p>
@@ -124,7 +124,7 @@ export default function Create({
                             <InputLabel
                                 htmlFor="deskripsi_singkat"
                                 value="Deskripsi Singkat (Tampil di Katalog Publik)"
-                                className="!text-[#cdd6f4]"
+                                className="!text-[#1e1e2e] dark:!text-[#cdd6f4]"
                             />
                             <textarea
                                 id="deskripsi_singkat"
@@ -141,7 +141,7 @@ export default function Create({
                             />
                             <InputError
                                 message={errors.deskripsi_singkat}
-                                className="mt-2 !text-[#f38ba8]"
+                                className="mt-2 !text-[#e11d48] dark:!text-[#f38ba8]"
                             />
                         </div>
 
@@ -150,9 +150,9 @@ export default function Create({
                                 <InputLabel
                                     htmlFor="ciri_khusus"
                                     value="Ciri Khusus Barang (Privat Admin — Opsional)"
-                                    className="!text-[#cdd6f4]"
+                                    className="!text-[#1e1e2e] dark:!text-[#cdd6f4]"
                                 />
-                                <span className="rounded-full border border-[#cba6f7]/30 bg-[#cba6f7]/10 px-2 py-0.5 text-[11px] font-medium text-[#cba6f7]">
+                                <span className="rounded-full border border-[#1e66f5]/30 bg-[#dbeafe] px-2 py-0.5 text-[11px] font-medium text-[#1d4ed8] dark:border-[#89b4fa]/30 dark:bg-[#89b4fa]/10 dark:text-[#89b4fa]">
                                     Tidak tampil di publik
                                 </span>
                             </div>
@@ -170,7 +170,7 @@ export default function Create({
                             />
                             <InputError
                                 message={errors.ciri_khusus}
-                                className="mt-2 !text-[#f38ba8]"
+                                className="mt-2 !text-[#e11d48] dark:!text-[#f38ba8]"
                             />
                         </div>
 
@@ -179,7 +179,7 @@ export default function Create({
                                 <InputLabel
                                     htmlFor="lokasi_ditemukan"
                                     value="Lokasi Ditemukan"
-                                    className="!text-[#cdd6f4]"
+                                    className="!text-[#1e1e2e] dark:!text-[#cdd6f4]"
                                 />
                                 <select
                                     id="lokasi_ditemukan"
@@ -203,7 +203,7 @@ export default function Create({
                                 </select>
                                 <InputError
                                     message={errors.lokasi_ditemukan}
-                                    className="mt-2 !text-[#f38ba8]"
+                                    className="mt-2 !text-[#e11d48] dark:!text-[#f38ba8]"
                                 />
                             </div>
 
@@ -211,7 +211,7 @@ export default function Create({
                                 <InputLabel
                                     htmlFor="waktu_ditemukan"
                                     value="Waktu Ditemukan"
-                                    className="!text-[#cdd6f4]"
+                                    className="!text-[#1e1e2e] dark:!text-[#cdd6f4]"
                                 />
                                 <input
                                     id="waktu_ditemukan"
@@ -225,23 +225,23 @@ export default function Create({
                                         )
                                     }
                                     required
-                                    className={`${inputClass} [color-scheme:dark]`}
+                                    className={inputClass}
                                 />
                                 <InputError
                                     message={errors.waktu_ditemukan}
-                                    className="mt-2 !text-[#f38ba8]"
+                                    className="mt-2 !text-[#e11d48] dark:!text-[#f38ba8]"
                                 />
                             </div>
                         </div>
                     </div>
 
                     {/* Bagian 2: Data Penemu (Privat) */}
-                    <div className="space-y-5 border-t border-[#313244] pt-6">
+                    <div className="space-y-5 border-t border-[#e6e9ef] pt-6 dark:border-[#313244]">
                         <div>
-                            <h2 className="text-base font-semibold text-[#cdd6f4]">
+                            <h2 className="text-base font-semibold text-[#1e1e2e] dark:text-[#cdd6f4]">
                                 Data Penemu (Privat)
                             </h2>
-                            <p className="mt-0.5 text-xs text-[#a6adc8]">
+                            <p className="mt-0.5 text-xs text-[#5c5f77] dark:text-[#a6adc8]">
                                 Hanya dapat dilihat petugas keamanan untuk
                                 catatan bukti penyerahan barang.
                             </p>
@@ -252,7 +252,7 @@ export default function Create({
                                 <InputLabel
                                     htmlFor="status_penemu"
                                     value="Status Penemu"
-                                    className="!text-[#cdd6f4]"
+                                    className="!text-[#1e1e2e] dark:!text-[#cdd6f4]"
                                 />
                                 <select
                                     id="status_penemu"
@@ -272,7 +272,7 @@ export default function Create({
                                 </select>
                                 <InputError
                                     message={errors.status_penemu}
-                                    className="mt-2 !text-[#f38ba8]"
+                                    className="mt-2 !text-[#e11d48] dark:!text-[#f38ba8]"
                                 />
                             </div>
 
@@ -280,7 +280,7 @@ export default function Create({
                                 <InputLabel
                                     htmlFor="nama_penemu"
                                     value="Nama Penemu"
-                                    className="!text-[#cdd6f4]"
+                                    className="!text-[#1e1e2e] dark:!text-[#cdd6f4]"
                                 />
                                 <input
                                     id="nama_penemu"
@@ -297,7 +297,7 @@ export default function Create({
                                 />
                                 <InputError
                                     message={errors.nama_penemu}
-                                    className="mt-2 !text-[#f38ba8]"
+                                    className="mt-2 !text-[#e11d48] dark:!text-[#f38ba8]"
                                 />
                             </div>
                         </div>
@@ -307,7 +307,7 @@ export default function Create({
                                 <InputLabel
                                     htmlFor="nim"
                                     value="NIM Penemu (Mahasiswa)"
-                                    className="!text-[#cdd6f4]"
+                                    className="!text-[#1e1e2e] dark:!text-[#cdd6f4]"
                                 />
                                 <input
                                     id="nim"
@@ -321,29 +321,29 @@ export default function Create({
                                     placeholder="Contoh: 225150200111010"
                                     className={`${inputClass} font-mono`}
                                 />
-                                <p className="mt-1.5 text-xs text-[#a6adc8]">
+                                <p className="mt-1.5 text-xs text-[#5c5f77] dark:text-[#a6adc8]">
                                     Opsional; jika diisi, NIM harus terdaftar di
                                     data mahasiswa FILKOM.
                                 </p>
                                 <InputError
                                     message={errors.nim}
-                                    className="mt-2 !text-[#f38ba8]"
+                                    className="mt-2 !text-[#e11d48] dark:!text-[#f38ba8]"
                                 />
                             </div>
                         )}
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-end gap-3 border-t border-[#313244] pt-5">
+                    <div className="flex flex-wrap items-center justify-end gap-3 border-t border-[#e6e9ef] pt-5 dark:border-[#313244]">
                         <Link
                             href={route('admin.barang-temuan.index')}
-                            className="rounded-lg border border-[#45475a] px-4 py-2 text-sm font-medium text-[#cdd6f4] transition hover:bg-[#313244]"
+                            className="rounded-lg border border-[#ccd0da] px-4 py-2 text-sm font-medium text-[#1e1e2e] transition hover:bg-[#e6e9ef] dark:border-[#45475a] dark:text-[#cdd6f4] dark:hover:bg-[#313244]"
                         >
                             Batal
                         </Link>
                         <button
                             type="submit"
                             disabled={processing || convertingImage}
-                            className="rounded-lg bg-[#cba6f7] px-5 py-2 text-sm font-semibold text-[#11111b] shadow-sm transition hover:bg-[#b4befe] disabled:opacity-50"
+                            className="rounded-lg bg-[#1e66f5] px-5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1d4ed8] disabled:opacity-50 dark:bg-[#89b4fa] dark:text-[#11111b] dark:hover:bg-[#74c7ec]"
                         >
                             {convertingImage
                                 ? 'Mengonversi Gambar...'
