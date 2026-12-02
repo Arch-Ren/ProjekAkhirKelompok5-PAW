@@ -143,7 +143,14 @@ export default function Register() {
                             />
                         </div>
 
-                        <div className="mt-6 flex items-center justify-end">
+                        <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+                            <Link
+                                href={route('akun-admin.index')}
+                                className="text-sm font-medium text-[#5c5f77] transition hover:text-[#1e66f5] dark:text-[#a6adc8] dark:hover:text-[#89b4fa]"
+                            >
+                                &larr; Daftar Akun Admin
+                            </Link>
+
                             <PrimaryButton
                                 className="!bg-[#1e66f5] !text-white hover:!bg-[#1d4ed8] focus:!bg-[#1d4ed8] focus:!ring-[#1e66f5] focus:!ring-offset-white active:!bg-[#1e40af] dark:!bg-[#89b4fa] dark:!text-[#11111b] dark:hover:!bg-[#74c7ec] dark:focus:!bg-[#74c7ec] dark:focus:!ring-[#89b4fa] dark:focus:!ring-offset-[#181825] dark:active:!bg-[#74c7ec]"
                                 disabled={processing}
