@@ -5,14 +5,19 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreAkunAdminRequest;
 use App\Http\Requests\UpdateAkunAdminRequest;
 use App\Models\AkunAdmin;
+use App\Services\AkunAdminService;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Support\Facades\Hash;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Redirect;
 use Inertia\Inertia;
 use Inertia\Response;
 
 class AkunAdminController extends Controller
 {
+    public function __construct(
+        private readonly AkunAdminService $akunAdminService,
+    ) {}
+
     /**
      * Tampilkan daftar akun admin.
      */
@@ -35,17 +40,11 @@ class AkunAdminController extends Controller
     }
 
     /**
-     * Simpan admin baru.
+     * Simpan admin baru melalui logika bersama dengan halaman /register.
      */
     public function store(StoreAkunAdminRequest $request): RedirectResponse
     {
-        $validated = $request->validated();
-
-        AkunAdmin::create([
-            'nama_admin'             => $validated['nama_admin'],
-            'username'               => $validated['username'],
-            'kata_sandi_terenkripsi' => Hash::make($validated['password']),
-        ]);
+        $this->akunAdminService->create($request->validated());
 
         return Redirect::route('akun-admin.index')
             ->with('success', 'Akun admin berhasil ditambahkan.');
@@ -66,39 +65,24 @@ class AkunAdminController extends Controller
      */
     public function update(UpdateAkunAdminRequest $request, AkunAdmin $akun_admin): RedirectResponse
     {
-        $validated = $request->validated();
-
-        $akun_admin->nama_admin = $validated['nama_admin'];
-        $akun_admin->username   = $validated['username'];
-
-        if ($request->filled('password')) {
-            $akun_admin->kata_sandi_terenkripsi = Hash::make($validated['password']);
-        }
-
-        $akun_admin->save();
+        $this->akunAdminService->update($akun_admin, $request->validated());
 
         return Redirect::route('akun-admin.index')
             ->with('success', 'Akun admin berhasil diperbarui.');
     }
 
     /**
-     * Hapus akun admin.
+     * Hapus akun admin dengan proteksi tidak boleh menghapus diri sendiri atau admin terakhir.
      */
-    public function destroy(AkunAdmin $akun_admin): RedirectResponse
+    public function destroy(Request $request, AkunAdmin $akun_admin): RedirectResponse
     {
-        // Admin tidak boleh menghapus akunnya sendiri
-        if ($akun_admin->id_admin === auth()->id()) {
-            return Redirect::route('akun-admin.index')
-                ->withErrors(['delete' => 'Anda tidak dapat menghapus akun Anda sendiri.']);
-        }
+        $error = $this->akunAdminService->delete($akun_admin, $request->user());
 
-        // Akun admin terakhir tidak boleh dihapus
-        if (AkunAdmin::count() <= 1) {
+        if ($error !== null) {
             return Redirect::route('akun-admin.index')
-                ->withErrors(['delete' => 'Akun admin terakhir tidak dapat dihapus.']);
+                ->withErrors(['delete' => $error])
+                ->with('error', $error);
         }
-
-        $akun_admin->delete();
 
         return Redirect::route('akun-admin.index')
             ->with('success', 'Akun admin berhasil dihapus.');
