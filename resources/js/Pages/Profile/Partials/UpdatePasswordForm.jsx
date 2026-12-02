@@ -44,16 +44,16 @@ export default function UpdatePasswordForm({ className = '' }) {
     };
 
     const inputClass =
-        'mt-1.5 block w-full !rounded-lg !border-[#ccd0da] !bg-[#f8fafc] px-3.5 py-2.5 text-sm !text-[#1e1e2e] placeholder:!text-[#8c8fa1] shadow-sm transition focus:!border-[#1e66f5] focus:!ring-[#1e66f5]/30 dark:!border-[#45475a] dark:!bg-[#1e1e2e] dark:!text-[#cdd6f4] dark:placeholder:!text-[#6c7086] dark:focus:!border-[#89b4fa] dark:focus:!ring-[#89b4fa]/40';
+        'mt-1.5 block w-full !rounded-lg !border-[#ccd0da] !bg-[#f8fafc] px-3.5 py-2.5 text-sm !text-[#1e1e2e] placeholder:!text-[#8c8fa1] shadow-sm transition focus:!border-[#1e66f5] focus:!ring-[#1e66f5]/30 dark:!border-[#3f3f3f] dark:!bg-[#111111] dark:!text-[#f5f5f5] dark:placeholder:!text-[#737373] dark:focus:!border-[#ff9e64] dark:focus:!ring-[#ff9e64]/40';
 
     return (
         <section className={className}>
-            <header className="border-b border-[#e6e9ef] pb-4 dark:border-[#313244]">
-                <h2 className="text-base font-semibold text-[#1e1e2e] dark:text-[#cdd6f4]">
+            <header className="border-b border-[#e6e9ef] pb-4 dark:border-[#2a2a2a]">
+                <h2 className="text-base font-semibold text-[#1e1e2e] dark:text-[#f5f5f5]">
                     Ubah Kata Sandi
                 </h2>
 
-                <p className="mt-1 text-xs text-[#5c5f77] sm:text-sm dark:text-[#a6adc8]">
+                <p className="mt-1 text-xs text-[#5c5f77] sm:text-sm dark:text-[#a3a3a3]">
                     Pastikan akun Anda menggunakan kata sandi yang panjang dan
                     kuat agar tetap aman.
                 </p>
@@ -64,7 +64,7 @@ export default function UpdatePasswordForm({ className = '' }) {
                     <InputLabel
                         htmlFor="current_password"
                         value="Kata Sandi Saat Ini"
-                        className="!text-[#1e1e2e] dark:!text-[#cdd6f4]"
+                        className="!text-[#1e1e2e] dark:!text-[#f5f5f5]"
                     />
 
                     <PasswordInput
@@ -88,7 +88,7 @@ export default function UpdatePasswordForm({ className = '' }) {
                     <InputLabel
                         htmlFor="password"
                         value="Kata Sandi Baru"
-                        className="!text-[#1e1e2e] dark:!text-[#cdd6f4]"
+                        className="!text-[#1e1e2e] dark:!text-[#f5f5f5]"
                     />
 
                     <PasswordInput
@@ -110,7 +110,7 @@ export default function UpdatePasswordForm({ className = '' }) {
                     <InputLabel
                         htmlFor="password_confirmation"
                         value="Konfirmasi Kata Sandi Baru"
-                        className="!text-[#1e1e2e] dark:!text-[#cdd6f4]"
+                        className="!text-[#1e1e2e] dark:!text-[#f5f5f5]"
                     />
 
                     <PasswordInput
@@ -133,7 +133,7 @@ export default function UpdatePasswordForm({ className = '' }) {
                     <button
                         type="submit"
                         disabled={processing}
-                        className="rounded-lg bg-[#1e66f5] px-5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1d4ed8] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/50 focus:ring-offset-2 focus:ring-offset-white disabled:opacity-50 dark:bg-[#89b4fa] dark:text-[#11111b] dark:hover:bg-[#74c7ec] dark:focus:ring-[#89b4fa]/60 dark:focus:ring-offset-[#181825]"
+                        className="rounded-lg bg-[#1e66f5] px-5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1d4ed8] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/50 focus:ring-offset-2 focus:ring-offset-white disabled:opacity-50 dark:bg-[#ff9e64] dark:text-[#090909] dark:hover:bg-[#ffb48a] dark:focus:ring-[#ff9e64]/60 dark:focus:ring-offset-[#1b1b1b]"
                     >
                         {processing ? 'Menyimpan...' : 'Simpan'}
                     </button>

@@ -37,7 +37,7 @@ function SimilarThumb({ item }) {
 
     if (!url || failed) {
         return (
-            <div className="flex h-16 w-20 shrink-0 items-center justify-center rounded-xl border border-dashed border-[#ccd0da] bg-[#f8fafc] text-[#8c8fa1] dark:border-[#45475a] dark:bg-[#1e1e2e]/80 dark:text-[#6c7086]">
+            <div className="flex h-16 w-20 shrink-0 items-center justify-center rounded-xl border border-dashed border-[#ccd0da] bg-[#f8fafc] text-[#8c8fa1] dark:border-[#3f3f3f] dark:bg-[#111111]/80 dark:text-[#737373]">
                 <svg
                     className="h-6 w-6"
                     fill="none"
@@ -61,7 +61,7 @@ function SimilarThumb({ item }) {
             src={url}
             alt={item?.deskripsi_singkat || 'Foto barang temuan'}
             onError={() => setFailed(true)}
-            className="h-16 w-20 shrink-0 rounded-xl border border-[#ccd0da] bg-[#f8fafc] object-cover dark:border-[#313244] dark:bg-[#11111b]"
+            className="h-16 w-20 shrink-0 rounded-xl border border-[#ccd0da] bg-[#f8fafc] object-cover dark:border-[#2a2a2a] dark:bg-[#090909]"
         />
     );
 }
@@ -96,7 +96,7 @@ export default function Show({ laporan, barangMirip = [] }) {
                     <div>
                         <Link
                             href={route('admin.laporan-kehilangan.index')}
-                            className="inline-flex items-center gap-2 rounded-lg border border-[#ccd0da] bg-white px-3.5 py-2 text-sm font-medium text-[#1e1e2e] shadow-sm transition hover:border-[#1e66f5]/50 hover:bg-[#dbeafe] hover:text-[#1d4ed8] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/40 dark:border-[#45475a] dark:bg-[#181825] dark:text-[#cdd6f4] dark:hover:border-[#89b4fa]/60 dark:hover:bg-[#313244] dark:hover:text-[#89b4fa] dark:focus:ring-[#89b4fa]/40"
+                            className="inline-flex items-center gap-2 rounded-lg border border-[#ccd0da] bg-white px-3.5 py-2 text-sm font-medium text-[#1e1e2e] shadow-sm transition hover:border-[#1e66f5]/50 hover:bg-[#dbeafe] hover:text-[#1d4ed8] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/40 dark:border-[#3f3f3f] dark:bg-[#1b1b1b] dark:text-[#f5f5f5] dark:hover:border-[#ff9e64]/60 dark:hover:bg-[#2a2a2a] dark:hover:text-[#ff9e64] dark:focus:ring-[#ff9e64]/40"
                         >
                             <svg
                                 className="h-4 w-4 shrink-0"
@@ -115,10 +115,10 @@ export default function Show({ laporan, barangMirip = [] }) {
                             <span>Kembali ke Daftar Laporan</span>
                         </Link>
 
-                        <h1 className="mt-4 text-xl font-bold tracking-tight text-[#1e1e2e] sm:text-2xl dark:text-[#cdd6f4]">
+                        <h1 className="mt-4 text-xl font-bold tracking-tight text-[#1e1e2e] sm:text-2xl dark:text-[#f5f5f5]">
                             Detail Laporan Kehilangan
                         </h1>
-                        <p className="mt-1 text-xs text-[#5c5f77] dark:text-[#a6adc8]">
+                        <p className="mt-1 text-xs text-[#5c5f77] dark:text-[#a3a3a3]">
                             ID Laporan #{laporan.id_laporan} • Dilaporkan pada{' '}
                             {formatTanggal(laporan.tanggal_lapor)}
                         </p>
@@ -130,14 +130,14 @@ export default function Show({ laporan, barangMirip = [] }) {
                                 'admin.laporan-kehilangan.edit',
                                 laporan.id_laporan,
                             )}
-                            className="rounded-lg border border-[#ccd0da] bg-white px-4 py-2 text-sm font-medium text-amber-700 transition hover:border-amber-500/40 hover:bg-amber-50 dark:border-[#45475a] dark:bg-[#313244] dark:text-[#f9e2af] dark:hover:border-[#f9e2af]/50 dark:hover:bg-[#313244]"
+                            className="rounded-lg border border-[#ccd0da] bg-white px-4 py-2 text-sm font-medium text-amber-700 transition hover:border-amber-500/40 hover:bg-amber-50 dark:border-[#3f3f3f] dark:bg-[#2a2a2a] dark:text-[#f9e2af] dark:hover:border-[#f9e2af]/50 dark:hover:bg-[#2a2a2a]"
                         >
                             Edit
                         </Link>
                         <button
                             type="button"
                             onClick={() => setShowDeleteModal(true)}
-                            className="rounded-lg border border-[#ccd0da] bg-white px-4 py-2 text-sm font-medium text-[#e11d48] transition hover:border-[#e11d48]/40 hover:bg-[#ffe4e6]/70 dark:border-[#45475a] dark:bg-transparent dark:text-[#f38ba8] dark:hover:border-[#45475a] dark:hover:bg-[#313244]"
+                            className="rounded-lg border border-[#ccd0da] bg-white px-4 py-2 text-sm font-medium text-[#e11d48] transition hover:border-[#e11d48]/40 hover:bg-[#ffe4e6]/70 dark:border-[#3f3f3f] dark:bg-transparent dark:text-[#f38ba8] dark:hover:border-[#3f3f3f] dark:hover:bg-[#2a2a2a]"
                         >
                             Hapus
                         </button>
@@ -145,40 +145,40 @@ export default function Show({ laporan, barangMirip = [] }) {
                 </div>
 
                 {/* Card Detail */}
-                <div className="rounded-2xl border border-[#ccd0da] bg-white p-5 shadow-xl shadow-slate-900/5 transition-colors duration-200 sm:p-6 dark:border-[#313244] dark:bg-[#181825] dark:shadow-[#11111b]/40">
+                <div className="rounded-2xl border border-[#ccd0da] bg-white p-5 shadow-xl shadow-slate-900/5 transition-colors duration-200 sm:p-6 dark:border-[#2a2a2a] dark:bg-[#1b1b1b] dark:shadow-[#090909]/40">
                     <dl className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                         <div>
-                            <dt className="text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:text-[#a6adc8]">
+                            <dt className="text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:text-[#a3a3a3]">
                                 Nama Pelapor
                             </dt>
-                            <dd className="mt-1 text-sm font-medium text-[#1e1e2e] dark:text-[#cdd6f4]">
+                            <dd className="mt-1 text-sm font-medium text-[#1e1e2e] dark:text-[#f5f5f5]">
                                 {laporan.nama_pelapor || '-'}
                             </dd>
                         </div>
 
                         <div>
-                            <dt className="text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:text-[#a6adc8]">
+                            <dt className="text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:text-[#a3a3a3]">
                                 Kontak Pelapor
                             </dt>
-                            <dd className="mt-1 text-sm font-medium text-[#1e1e2e] dark:text-[#cdd6f4]">
+                            <dd className="mt-1 text-sm font-medium text-[#1e1e2e] dark:text-[#f5f5f5]">
                                 {laporan.kontak_pelapor || '-'}
                             </dd>
                         </div>
 
                         <div>
-                            <dt className="text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:text-[#a6adc8]">
+                            <dt className="text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:text-[#a3a3a3]">
                                 Perkiraan Lokasi
                             </dt>
-                            <dd className="mt-1 text-sm text-[#1e1e2e] dark:text-[#cdd6f4]">
+                            <dd className="mt-1 text-sm text-[#1e1e2e] dark:text-[#f5f5f5]">
                                 {laporan.perkiraan_lokasi || '-'}
                             </dd>
                         </div>
 
                         <div>
-                            <dt className="text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:text-[#a6adc8]">
+                            <dt className="text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:text-[#a3a3a3]">
                                 Perkiraan Waktu Hilang
                             </dt>
-                            <dd className="mt-1 text-sm text-[#1e1e2e] dark:text-[#cdd6f4]">
+                            <dd className="mt-1 text-sm text-[#1e1e2e] dark:text-[#f5f5f5]">
                                 {formatWaktu(laporan.perkiraan_waktu, {
                                     month: 'long',
                                 })}
@@ -186,10 +186,10 @@ export default function Show({ laporan, barangMirip = [] }) {
                         </div>
 
                         <div className="sm:col-span-2">
-                            <dt className="text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:text-[#a6adc8]">
+                            <dt className="text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:text-[#a3a3a3]">
                                 Deskripsi Barang Hilang
                             </dt>
-                            <dd className="mt-2 whitespace-pre-line rounded-xl border border-[#e6e9ef] bg-[#f8fafc] p-4 text-sm leading-relaxed text-[#1e1e2e] dark:border-[#313244] dark:bg-[#1e1e2e]/70 dark:text-[#cdd6f4]">
+                            <dd className="mt-2 whitespace-pre-line rounded-xl border border-[#e6e9ef] bg-[#f8fafc] p-4 text-sm leading-relaxed text-[#1e1e2e] dark:border-[#2a2a2a] dark:bg-[#111111]/70 dark:text-[#f5f5f5]">
                                 {laporan.deskripsi_barang_hilang || '-'}
                             </dd>
                         </div>
@@ -197,13 +197,13 @@ export default function Show({ laporan, barangMirip = [] }) {
                 </div>
 
                 {/* Daftar Barang Temuan yang Mirip (Tersimpan) */}
-                <section className="rounded-2xl border border-[#ccd0da] bg-white p-5 shadow-xl shadow-slate-900/5 transition-colors duration-200 sm:p-6 dark:border-[#313244] dark:bg-[#181825] dark:shadow-[#11111b]/40">
-                    <div className="flex flex-col gap-2 border-b border-[#e6e9ef] pb-4 sm:flex-row sm:items-center sm:justify-between dark:border-[#313244]">
+                <section className="rounded-2xl border border-[#ccd0da] bg-white p-5 shadow-xl shadow-slate-900/5 transition-colors duration-200 sm:p-6 dark:border-[#2a2a2a] dark:bg-[#1b1b1b] dark:shadow-[#090909]/40">
+                    <div className="flex flex-col gap-2 border-b border-[#e6e9ef] pb-4 sm:flex-row sm:items-center sm:justify-between dark:border-[#2a2a2a]">
                         <div>
-                            <h2 className="text-base font-semibold text-[#1e1e2e] dark:text-[#cdd6f4]">
+                            <h2 className="text-base font-semibold text-[#1e1e2e] dark:text-[#f5f5f5]">
                                 Barang Temuan yang Mirip (Tersimpan)
                             </h2>
-                            <p className="mt-0.5 text-xs text-[#5c5f77] dark:text-[#a6adc8]">
+                            <p className="mt-0.5 text-xs text-[#5c5f77] dark:text-[#a3a3a3]">
                                 Pencocokan otomatis berdasarkan kata kunci
                                 deskripsi/ciri khusus dan perkiraan lokasi
                                 kehilangan.
@@ -211,7 +211,7 @@ export default function Show({ laporan, barangMirip = [] }) {
                         </div>
                         <Link
                             href={route('admin.barang-temuan.index')}
-                            className="shrink-0 text-xs font-medium text-[#1e66f5] transition hover:text-[#1d4ed8] dark:text-[#cba6f7] dark:hover:text-[#b4befe]"
+                            className="shrink-0 text-xs font-medium text-[#1e66f5] transition hover:text-[#1d4ed8] dark:text-[#ff9e64] dark:hover:text-[#ffb48a]"
                         >
                             Lihat Semua Barang Temuan →
                         </Link>
@@ -219,10 +219,10 @@ export default function Show({ laporan, barangMirip = [] }) {
 
                     {barangMirip.length === 0 ? (
                         <div className="py-8 text-center">
-                            <p className="text-sm font-medium text-[#1e1e2e] dark:text-[#cdd6f4]">
+                            <p className="text-sm font-medium text-[#1e1e2e] dark:text-[#f5f5f5]">
                                 Belum ada barang temuan yang mirip
                             </p>
-                            <p className="mt-1 text-xs text-[#5c5f77] dark:text-[#a6adc8]">
+                            <p className="mt-1 text-xs text-[#5c5f77] dark:text-[#a3a3a3]">
                                 Tidak ditemukan barang berstatus Tersimpan yang
                                 cocok dengan deskripsi maupun perkiraan lokasi
                                 laporan ini.
@@ -233,23 +233,23 @@ export default function Show({ laporan, barangMirip = [] }) {
                             {barangMirip.map((item) => (
                                 <li
                                     key={item.id_barang}
-                                    className="flex flex-col gap-4 rounded-xl border border-[#e6e9ef] bg-[#f8fafc] p-4 transition hover:border-[#ccd0da] sm:flex-row sm:items-center sm:justify-between dark:border-[#313244] dark:bg-[#1e1e2e]/70 dark:hover:border-[#45475a]"
+                                    className="flex flex-col gap-4 rounded-xl border border-[#e6e9ef] bg-[#f8fafc] p-4 transition hover:border-[#ccd0da] sm:flex-row sm:items-center sm:justify-between dark:border-[#2a2a2a] dark:bg-[#111111]/70 dark:hover:border-[#3f3f3f]"
                                 >
                                     <div className="flex items-start gap-3.5">
                                         <SimilarThumb item={item} />
                                         <div className="min-w-0 space-y-1">
-                                            <p className="text-sm font-semibold text-[#1e1e2e] dark:text-[#cdd6f4]">
+                                            <p className="text-sm font-semibold text-[#1e1e2e] dark:text-[#f5f5f5]">
                                                 {item.deskripsi_singkat}
                                             </p>
                                             {item.ciri_khusus && (
-                                                <p className="line-clamp-1 text-xs text-[#5c5f77] dark:text-[#a6adc8]">
+                                                <p className="line-clamp-1 text-xs text-[#5c5f77] dark:text-[#a3a3a3]">
                                                     Ciri khusus (privat):{' '}
                                                     {item.ciri_khusus}
                                                 </p>
                                             )}
-                                            <p className="text-xs text-[#5c5f77] dark:text-[#a6adc8]">
+                                            <p className="text-xs text-[#5c5f77] dark:text-[#a3a3a3]">
                                                 Lokasi:{' '}
-                                                <span className="text-[#1e1e2e] dark:text-[#cdd6f4]">
+                                                <span className="text-[#1e1e2e] dark:text-[#f5f5f5]">
                                                     {item.lokasi_ditemukan}
                                                 </span>{' '}
                                                 •{' '}
@@ -267,7 +267,7 @@ export default function Show({ laporan, barangMirip = [] }) {
                                                     (kata) => (
                                                         <span
                                                             key={kata}
-                                                            className="rounded-full border border-[#1e66f5]/30 bg-[#1e66f5]/10 px-2 py-0.5 text-[11px] font-medium text-[#1d4ed8] dark:border-[#cba6f7]/30 dark:bg-[#cba6f7]/10 dark:text-[#cba6f7]"
+                                                            className="rounded-full border border-[#1e66f5]/30 bg-[#1e66f5]/10 px-2 py-0.5 text-[11px] font-medium text-[#1d4ed8] dark:border-[#ff9e64]/30 dark:bg-[#ff9e64]/10 dark:text-[#ff9e64]"
                                                         >
                                                             Kata: {kata}
                                                         </span>
@@ -282,7 +282,7 @@ export default function Show({ laporan, barangMirip = [] }) {
                                             'admin.barang-temuan.show',
                                             item.id_barang,
                                         )}
-                                        className="inline-flex shrink-0 items-center justify-center rounded-lg border border-[#ccd0da] bg-white px-3.5 py-2 text-xs font-medium text-[#2563eb] transition hover:border-[#2563eb]/40 hover:bg-[#eff6ff] dark:border-[#45475a] dark:bg-[#313244] dark:text-[#89b4fa] dark:hover:border-[#89b4fa]/60 dark:hover:text-[#b4befe]"
+                                        className="inline-flex shrink-0 items-center justify-center rounded-lg border border-[#ccd0da] bg-white px-3.5 py-2 text-xs font-medium text-[#2563eb] transition hover:border-[#2563eb]/40 hover:bg-[#eff6ff] dark:border-[#3f3f3f] dark:bg-[#2a2a2a] dark:text-[#ff9e64] dark:hover:border-[#ff9e64]/60 dark:hover:text-[#ffb48a]"
                                     >
                                         Detail Barang →
                                     </Link>
@@ -309,7 +309,7 @@ export default function Show({ laporan, barangMirip = [] }) {
                         leaveFrom="opacity-100"
                         leaveTo="opacity-0"
                     >
-                        <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm dark:bg-[#11111b]/75" />
+                        <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm dark:bg-[#090909]/75" />
                     </TransitionChild>
 
                     <div className="fixed inset-0 overflow-y-auto p-4">
@@ -323,14 +323,14 @@ export default function Show({ laporan, barangMirip = [] }) {
                                 leaveFrom="opacity-100 translate-y-0 scale-100"
                                 leaveTo="opacity-0 translate-y-3 scale-95"
                             >
-                                <DialogPanel className="w-full max-w-sm rounded-2xl border border-[#ccd0da] bg-white p-6 text-[#1e1e2e] shadow-2xl shadow-slate-900/20 dark:border-[#313244] dark:bg-[#181825] dark:text-[#cdd6f4] dark:shadow-[#11111b]/70">
-                                    <DialogTitle className="text-lg font-semibold text-[#1e1e2e] dark:text-[#cdd6f4]">
+                                <DialogPanel className="w-full max-w-sm rounded-2xl border border-[#ccd0da] bg-white p-6 text-[#1e1e2e] shadow-2xl shadow-slate-900/20 dark:border-[#2a2a2a] dark:bg-[#1b1b1b] dark:text-[#f5f5f5] dark:shadow-[#090909]/70">
+                                    <DialogTitle className="text-lg font-semibold text-[#1e1e2e] dark:text-[#f5f5f5]">
                                         Hapus Laporan Kehilangan
                                     </DialogTitle>
 
-                                    <p className="mt-2 text-sm text-[#5c5f77] dark:text-[#a6adc8]">
+                                    <p className="mt-2 text-sm text-[#5c5f77] dark:text-[#a3a3a3]">
                                         Yakin ingin menghapus laporan milik{' '}
-                                        <span className="font-semibold text-[#1e1e2e] dark:text-[#cdd6f4]">
+                                        <span className="font-semibold text-[#1e1e2e] dark:text-[#f5f5f5]">
                                             {laporan.nama_pelapor}
                                         </span>
                                         ? Tindakan ini tidak dapat dibatalkan.
@@ -341,7 +341,7 @@ export default function Show({ laporan, barangMirip = [] }) {
                                             type="button"
                                             onClick={closeDeleteModal}
                                             disabled={deleting}
-                                            className="rounded-lg border border-[#ccd0da] px-4 py-2 text-sm font-medium text-[#1e1e2e] transition hover:bg-[#e6e9ef] disabled:opacity-50 dark:border-[#45475a] dark:text-[#cdd6f4] dark:hover:bg-[#313244]"
+                                            className="rounded-lg border border-[#ccd0da] px-4 py-2 text-sm font-medium text-[#1e1e2e] transition hover:bg-[#e6e9ef] disabled:opacity-50 dark:border-[#3f3f3f] dark:text-[#f5f5f5] dark:hover:bg-[#2a2a2a]"
                                         >
                                             Batal
                                         </button>
@@ -349,7 +349,7 @@ export default function Show({ laporan, barangMirip = [] }) {
                                             type="button"
                                             onClick={confirmDelete}
                                             disabled={deleting}
-                                            className="rounded-lg bg-[#e11d48] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#be123c] disabled:opacity-50 dark:bg-[#f38ba8] dark:text-[#11111b] dark:hover:bg-[#eba0ac]"
+                                            className="rounded-lg bg-[#e11d48] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#be123c] disabled:opacity-50 dark:bg-[#f38ba8] dark:text-[#090909] dark:hover:bg-[#eba0ac]"
                                         >
                                             {deleting ? 'Menghapus...' : 'Hapus'}
                                         </button>

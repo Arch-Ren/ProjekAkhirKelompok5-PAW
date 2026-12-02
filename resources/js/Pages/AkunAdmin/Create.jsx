@@ -19,7 +19,7 @@ export default function Create() {
     };
 
     const inputClass =
-        'mt-1.5 block w-full !rounded-lg !border-[#ccd0da] !bg-[#f8fafc] px-3.5 py-2.5 text-sm !text-[#1e1e2e] placeholder:!text-[#8c8fa1] shadow-sm transition focus:!border-[#1e66f5] focus:!ring-[#1e66f5]/30 dark:!border-[#45475a] dark:!bg-[#1e1e2e] dark:!text-[#cdd6f4] dark:placeholder:!text-[#6c7086] dark:focus:!border-[#89b4fa] dark:focus:!ring-[#89b4fa]/40';
+        'mt-1.5 block w-full !rounded-lg !border-[#ccd0da] !bg-[#f8fafc] px-3.5 py-2.5 text-sm !text-[#1e1e2e] placeholder:!text-[#8c8fa1] shadow-sm transition focus:!border-[#1e66f5] focus:!ring-[#1e66f5]/30 dark:!border-[#3f3f3f] dark:!bg-[#111111] dark:!text-[#f5f5f5] dark:placeholder:!text-[#737373] dark:focus:!border-[#ff9e64] dark:focus:!ring-[#ff9e64]/40';
 
     return (
         <MainLayout title="Tambah Admin Baru">
@@ -27,7 +27,7 @@ export default function Create() {
                 <div>
                     <Link
                         href={route('akun-admin.index')}
-                        className="inline-flex items-center gap-2 rounded-lg border border-[#ccd0da] bg-white px-3.5 py-2 text-sm font-medium text-[#1e1e2e] shadow-sm transition hover:border-[#1e66f5]/50 hover:bg-[#dbeafe] hover:text-[#1d4ed8] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/40 dark:border-[#45475a] dark:bg-[#181825] dark:text-[#cdd6f4] dark:hover:border-[#89b4fa]/60 dark:hover:bg-[#313244] dark:hover:text-[#89b4fa] dark:focus:ring-[#89b4fa]/40"
+                        className="inline-flex items-center gap-2 rounded-lg border border-[#ccd0da] bg-white px-3.5 py-2 text-sm font-medium text-[#1e1e2e] shadow-sm transition hover:border-[#1e66f5]/50 hover:bg-[#dbeafe] hover:text-[#1d4ed8] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/40 dark:border-[#3f3f3f] dark:bg-[#1b1b1b] dark:text-[#f5f5f5] dark:hover:border-[#ff9e64]/60 dark:hover:bg-[#2a2a2a] dark:hover:text-[#ff9e64] dark:focus:ring-[#ff9e64]/40"
                     >
                         <svg
                             className="h-4 w-4 shrink-0"
@@ -46,22 +46,22 @@ export default function Create() {
                         <span>Kembali ke Daftar Admin</span>
                     </Link>
 
-                    <h1 className="mt-4 text-xl font-bold tracking-tight text-[#1e1e2e] sm:text-2xl dark:text-[#cdd6f4]">
+                    <h1 className="mt-4 text-xl font-bold tracking-tight text-[#1e1e2e] sm:text-2xl dark:text-[#f5f5f5]">
                         Tambah Admin Baru
                     </h1>
-                    <p className="mt-1 text-sm text-[#5c5f77] dark:text-[#a6adc8]">
+                    <p className="mt-1 text-sm text-[#5c5f77] dark:text-[#a3a3a3]">
                         Daftarkan akun petugas keamanan baru untuk mengelola
                         sistem.
                     </p>
                 </div>
 
-                <div className="rounded-2xl border border-[#ccd0da] bg-white p-5 shadow-xl shadow-slate-900/5 transition-colors duration-200 sm:p-6 dark:border-[#313244] dark:bg-[#181825] dark:shadow-[#11111b]/40">
+                <div className="rounded-2xl border border-[#ccd0da] bg-white p-5 shadow-xl shadow-slate-900/5 transition-colors duration-200 sm:p-6 dark:border-[#2a2a2a] dark:bg-[#1b1b1b] dark:shadow-[#090909]/40">
                     <form onSubmit={submit} className="space-y-5">
                         <div>
                             <InputLabel
                                 htmlFor="nama_admin"
                                 value="Nama Admin"
-                                className="!text-[#1e1e2e] dark:!text-[#cdd6f4]"
+                                className="!text-[#1e1e2e] dark:!text-[#f5f5f5]"
                             />
                             <TextInput
                                 id="nama_admin"
@@ -84,7 +84,7 @@ export default function Create() {
                             <InputLabel
                                 htmlFor="username"
                                 value="Username"
-                                className="!text-[#1e1e2e] dark:!text-[#cdd6f4]"
+                                className="!text-[#1e1e2e] dark:!text-[#f5f5f5]"
                             />
                             <TextInput
                                 id="username"
@@ -106,7 +106,7 @@ export default function Create() {
                             <InputLabel
                                 htmlFor="password"
                                 value="Kata Sandi"
-                                className="!text-[#1e1e2e] dark:!text-[#cdd6f4]"
+                                className="!text-[#1e1e2e] dark:!text-[#f5f5f5]"
                             />
                             <PasswordInput
                                 id="password"
@@ -128,7 +128,7 @@ export default function Create() {
                             <InputLabel
                                 htmlFor="password_confirmation"
                                 value="Konfirmasi Kata Sandi"
-                                className="!text-[#1e1e2e] dark:!text-[#cdd6f4]"
+                                className="!text-[#1e1e2e] dark:!text-[#f5f5f5]"
                             />
                             <PasswordInput
                                 id="password_confirmation"
@@ -149,17 +149,17 @@ export default function Create() {
                             />
                         </div>
 
-                        <div className="flex flex-wrap items-center justify-end gap-3 border-t border-[#e6e9ef] pt-5 dark:border-[#313244]">
+                        <div className="flex flex-wrap items-center justify-end gap-3 border-t border-[#e6e9ef] pt-5 dark:border-[#2a2a2a]">
                             <Link
                                 href={route('akun-admin.index')}
-                                className="rounded-lg border border-[#ccd0da] px-4 py-2 text-sm font-medium text-[#1e1e2e] transition hover:bg-[#e6e9ef] dark:border-[#45475a] dark:text-[#cdd6f4] dark:hover:bg-[#313244]"
+                                className="rounded-lg border border-[#ccd0da] px-4 py-2 text-sm font-medium text-[#1e1e2e] transition hover:bg-[#e6e9ef] dark:border-[#3f3f3f] dark:text-[#f5f5f5] dark:hover:bg-[#2a2a2a]"
                             >
                                 Batal
                             </Link>
                             <button
                                 type="submit"
                                 disabled={processing}
-                                className="rounded-lg bg-[#1e66f5] px-5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1d4ed8] disabled:opacity-50 dark:bg-[#89b4fa] dark:text-[#11111b] dark:hover:bg-[#74c7ec]"
+                                className="rounded-lg bg-[#1e66f5] px-5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1d4ed8] disabled:opacity-50 dark:bg-[#ff9e64] dark:text-[#090909] dark:hover:bg-[#ffb48a]"
                             >
                                 {processing ? 'Menyimpan...' : 'Simpan'}
                             </button>

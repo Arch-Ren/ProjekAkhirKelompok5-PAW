@@ -24,7 +24,7 @@ export default forwardRef(function PasswordInput(
                         ? 'Sembunyikan kata sandi'
                         : 'Tampilkan kata sandi'
                 }
-                className="absolute inset-y-0 end-0 flex items-center px-3 text-[#6c6f85] transition hover:text-[#1e1e2e] focus:outline-none dark:text-[#a6adc8] dark:hover:text-[#cdd6f4]"
+                className="absolute inset-y-0 end-0 flex items-center px-3 text-[#6c6f85] transition hover:text-[#1e1e2e] focus:outline-none dark:text-[#a3a3a3] dark:hover:text-[#f5f5f5]"
             >
                 {showPassword ? (
                     <svg

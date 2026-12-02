@@ -51,9 +51,9 @@ function FotoPreview({ path, alt, emptyLabel }) {
 
     if (!url || failed) {
         return (
-            <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[#ccd0da] bg-[#f8fafc] px-4 py-8 text-center dark:border-[#45475a] dark:bg-[#1e1e2e]/70">
+            <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[#ccd0da] bg-[#f8fafc] px-4 py-8 text-center dark:border-[#3f3f3f] dark:bg-[#111111]/70">
                 <svg
-                    className="h-8 w-8 text-[#8c8fa1] dark:text-[#6c7086]"
+                    className="h-8 w-8 text-[#8c8fa1] dark:text-[#737373]"
                     fill="none"
                     viewBox="0 0 24 24"
                     strokeWidth={1.5}
@@ -66,11 +66,11 @@ function FotoPreview({ path, alt, emptyLabel }) {
                         d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"
                     />
                 </svg>
-                <p className="mt-2 text-xs font-medium text-[#5c5f77] dark:text-[#a6adc8]">
+                <p className="mt-2 text-xs font-medium text-[#5c5f77] dark:text-[#a3a3a3]">
                     {emptyLabel}
                 </p>
                 {path && (
-                    <p className="mt-1 break-all font-mono text-[11px] text-[#8c8fa1] dark:text-[#6c7086]">
+                    <p className="mt-1 break-all font-mono text-[11px] text-[#8c8fa1] dark:text-[#737373]">
                         {path}
                     </p>
                 )}
@@ -80,7 +80,7 @@ function FotoPreview({ path, alt, emptyLabel }) {
 
     return (
         <div className="space-y-2">
-            <div className="overflow-hidden rounded-xl border border-[#ccd0da] bg-[#f1f5f9] dark:border-[#313244] dark:bg-[#11111b]">
+            <div className="overflow-hidden rounded-xl border border-[#ccd0da] bg-[#f1f5f9] dark:border-[#2a2a2a] dark:bg-[#090909]">
                 <img
                     src={url}
                     alt={alt}
@@ -93,7 +93,7 @@ function FotoPreview({ path, alt, emptyLabel }) {
                     href={url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-medium text-[#1e66f5] transition hover:text-[#1d4ed8] dark:text-[#89b4fa] dark:hover:text-[#74c7ec]"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-[#1e66f5] transition hover:text-[#1d4ed8] dark:text-[#ff9e64] dark:hover:text-[#ffb48a]"
                 >
                     <span>Buka ukuran penuh</span>
                     <span aria-hidden="true">↗</span>
@@ -145,12 +145,12 @@ export default function Show({
         [statusKlaim.DITOLAK]:
             'border-rose-500/30 bg-rose-500/10 text-[#e11d48] dark:border-[#f38ba8]/30 dark:bg-[#f38ba8]/10 dark:text-[#f38ba8]',
         [statusKlaim.DIKEMBALIKAN]:
-            'border-[#1e66f5]/30 bg-[#dbeafe] text-[#1d4ed8] dark:border-[#89b4fa]/30 dark:bg-[#89b4fa]/10 dark:text-[#89b4fa]',
+            'border-[#1e66f5]/30 bg-[#dbeafe] text-[#1d4ed8] dark:border-[#ff9e64]/30 dark:bg-[#ff9e64]/10 dark:text-[#ff9e64]',
     };
 
     const badgeClass =
         statusBadgeMap[klaim?.status_klaim] ??
-        'border-[#ccd0da] bg-[#f8fafc] text-[#1e1e2e] dark:border-[#45475a] dark:bg-[#313244] dark:text-[#cdd6f4]';
+        'border-[#ccd0da] bg-[#f8fafc] text-[#1e1e2e] dark:border-[#3f3f3f] dark:bg-[#2a2a2a] dark:text-[#f5f5f5]';
 
     const isDiajukan = klaim?.status_klaim === statusKlaim.DIAJUKAN;
     const siapSerahTerima =
@@ -197,7 +197,7 @@ export default function Show({
                     <div>
                         <Link
                             href={route('admin.klaim.index')}
-                            className="inline-flex items-center gap-2 rounded-lg border border-[#ccd0da] bg-white px-3.5 py-2 text-sm font-medium text-[#1e1e2e] shadow-sm transition hover:border-[#1e66f5]/50 hover:bg-[#dbeafe] hover:text-[#1d4ed8] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/40 dark:border-[#45475a] dark:bg-[#181825] dark:text-[#cdd6f4] dark:hover:border-[#89b4fa]/60 dark:hover:bg-[#313244] dark:hover:text-[#89b4fa] dark:focus:ring-[#89b4fa]/40"
+                            className="inline-flex items-center gap-2 rounded-lg border border-[#ccd0da] bg-white px-3.5 py-2 text-sm font-medium text-[#1e1e2e] shadow-sm transition hover:border-[#1e66f5]/50 hover:bg-[#dbeafe] hover:text-[#1d4ed8] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/40 dark:border-[#3f3f3f] dark:bg-[#1b1b1b] dark:text-[#f5f5f5] dark:hover:border-[#ff9e64]/60 dark:hover:bg-[#2a2a2a] dark:hover:text-[#ff9e64] dark:focus:ring-[#ff9e64]/40"
                         >
                             <svg
                                 className="h-4 w-4 shrink-0"
@@ -217,7 +217,7 @@ export default function Show({
                         </Link>
 
                         <div className="mt-4 flex flex-wrap items-center gap-3">
-                            <h1 className="text-xl font-bold tracking-tight text-[#1e1e2e] sm:text-2xl dark:text-[#cdd6f4]">
+                            <h1 className="text-xl font-bold tracking-tight text-[#1e1e2e] sm:text-2xl dark:text-[#f5f5f5]">
                                 Detail Klaim
                             </h1>
                             <span
@@ -227,9 +227,9 @@ export default function Show({
                             </span>
                         </div>
 
-                        <p className="mt-1 text-xs text-[#5c5f77] dark:text-[#a6adc8]">
+                        <p className="mt-1 text-xs text-[#5c5f77] dark:text-[#a3a3a3]">
                             Kode Klaim{' '}
-                            <span className="font-mono font-semibold text-[#1e66f5] dark:text-[#89b4fa]">
+                            <span className="font-mono font-semibold text-[#1e66f5] dark:text-[#ff9e64]">
                                 {klaim?.kode_klaim || '-'}
                             </span>{' '}
                             • Diajukan pada {formatTanggal(klaim?.tanggal_klaim)}
@@ -253,7 +253,7 @@ export default function Show({
                                         ringkasanBarang?.sudah_ada_disetujui
                                     }
                                     onClick={() => setShowApproveModal(true)}
-                                    className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-45 dark:bg-[#a6e3a1] dark:text-[#11111b] dark:hover:bg-[#94e2d5]"
+                                    className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-45 dark:bg-[#a6e3a1] dark:text-[#090909] dark:hover:bg-[#94e2d5]"
                                 >
                                     Setujui Klaim
                                 </button>
@@ -265,7 +265,7 @@ export default function Show({
                                 href={route('admin.serah-terima.create', {
                                     klaim: klaim.id_klaim,
                                 })}
-                                className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 dark:bg-[#a6e3a1] dark:text-[#11111b] dark:hover:bg-[#94e2d5]"
+                                className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 dark:bg-[#a6e3a1] dark:text-[#090909] dark:hover:bg-[#94e2d5]"
                             >
                                 <span>Catat Serah Terima</span>
                             </Link>
@@ -277,7 +277,7 @@ export default function Show({
                                     'admin.serah-terima.show',
                                     serahTerima.id_serah_terima,
                                 )}
-                                className="inline-flex items-center gap-2 rounded-lg bg-[#1e66f5] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1d4ed8] dark:bg-[#89b4fa] dark:text-[#11111b] dark:hover:bg-[#74c7ec]"
+                                className="inline-flex items-center gap-2 rounded-lg bg-[#1e66f5] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1d4ed8] dark:bg-[#ff9e64] dark:text-[#090909] dark:hover:bg-[#ffb48a]"
                             >
                                 <span>Lihat Bukti Serah Terima</span>
                             </Link>
@@ -301,18 +301,18 @@ export default function Show({
                 {/* Perbandingan Berdampingan: Detail Klaim (Kiri) vs Detail Barang Privat (Kanan) */}
                 <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
                     {/* Kartu Kiri: Detail Pengajuan Klaim */}
-                    <section className="flex flex-col gap-5 rounded-2xl border border-[#ccd0da] bg-white p-5 shadow-xl shadow-slate-900/5 transition-colors duration-200 sm:p-6 dark:border-[#313244] dark:bg-[#181825] dark:shadow-[#11111b]/40">
-                        <div className="flex items-center justify-between border-b border-[#e6e9ef] pb-4 dark:border-[#313244]">
+                    <section className="flex flex-col gap-5 rounded-2xl border border-[#ccd0da] bg-white p-5 shadow-xl shadow-slate-900/5 transition-colors duration-200 sm:p-6 dark:border-[#2a2a2a] dark:bg-[#1b1b1b] dark:shadow-[#090909]/40">
+                        <div className="flex items-center justify-between border-b border-[#e6e9ef] pb-4 dark:border-[#2a2a2a]">
                             <div>
-                                <h2 className="text-base font-semibold text-[#1e1e2e] dark:text-[#cdd6f4]">
+                                <h2 className="text-base font-semibold text-[#1e1e2e] dark:text-[#f5f5f5]">
                                     Data Pengajuan Klaim
                                 </h2>
-                                <p className="mt-0.5 text-xs text-[#5c5f77] dark:text-[#a6adc8]">
+                                <p className="mt-0.5 text-xs text-[#5c5f77] dark:text-[#a3a3a3]">
                                     Informasi pengklaim dan bukti kepemilikan
                                     yang diajukan.
                                 </p>
                             </div>
-                            <span className="rounded-md border border-[#ccd0da] bg-[#f8fafc] px-2.5 py-1 font-mono text-xs text-[#1e66f5] dark:border-[#313244] dark:bg-[#1e1e2e] dark:text-[#89b4fa]">
+                            <span className="rounded-md border border-[#ccd0da] bg-[#f8fafc] px-2.5 py-1 font-mono text-xs text-[#1e66f5] dark:border-[#2a2a2a] dark:bg-[#111111] dark:text-[#ff9e64]">
                                 #{klaim?.id_klaim}
                             </span>
                         </div>
@@ -320,37 +320,37 @@ export default function Show({
                         {/* Identitas Pengklaim (dari tabel mahasiswa) */}
                         <dl className="grid grid-cols-1 gap-4 text-sm sm:grid-cols-2">
                             <div>
-                                <dt className="text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:text-[#a6adc8]">
+                                <dt className="text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:text-[#a3a3a3]">
                                     Nama Pengklaim
                                 </dt>
-                                <dd className="mt-1 font-medium text-[#1e1e2e] dark:text-[#cdd6f4]">
+                                <dd className="mt-1 font-medium text-[#1e1e2e] dark:text-[#f5f5f5]">
                                     {mahasiswa?.nama || '-'}
                                 </dd>
                             </div>
 
                             <div>
-                                <dt className="text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:text-[#a6adc8]">
+                                <dt className="text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:text-[#a3a3a3]">
                                     NIM Pengklaim
                                 </dt>
-                                <dd className="mt-1 font-mono text-[#1e1e2e] dark:text-[#cdd6f4]">
+                                <dd className="mt-1 font-mono text-[#1e1e2e] dark:text-[#f5f5f5]">
                                     {klaim?.nim_pengklaim || '-'}
                                 </dd>
                             </div>
 
                             <div>
-                                <dt className="text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:text-[#a6adc8]">
+                                <dt className="text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:text-[#a3a3a3]">
                                     Program Studi
                                 </dt>
-                                <dd className="mt-1 text-[#1e1e2e] dark:text-[#cdd6f4]">
+                                <dd className="mt-1 text-[#1e1e2e] dark:text-[#f5f5f5]">
                                     {mahasiswa?.prodi || '-'}
                                 </dd>
                             </div>
 
                             <div>
-                                <dt className="text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:text-[#a6adc8]">
+                                <dt className="text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:text-[#a3a3a3]">
                                     Email Mahasiswa
                                 </dt>
-                                <dd className="mt-1 break-all text-[#1e1e2e] dark:text-[#cdd6f4]">
+                                <dd className="mt-1 break-all text-[#1e1e2e] dark:text-[#f5f5f5]">
                                     {mahasiswa?.email || '-'}
                                 </dd>
                             </div>
@@ -358,17 +358,17 @@ export default function Show({
 
                         {/* Deskripsi Ciri Pengklaim */}
                         <div>
-                            <h3 className="text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:text-[#a6adc8]">
+                            <h3 className="text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:text-[#a3a3a3]">
                                 Deskripsi Ciri dari Pengklaim
                             </h3>
-                            <div className="mt-2 whitespace-pre-line rounded-xl border border-[#e6e9ef] bg-[#f8fafc] p-4 text-sm leading-relaxed text-[#1e1e2e] dark:border-[#313244] dark:bg-[#1e1e2e]/80 dark:text-[#cdd6f4]">
+                            <div className="mt-2 whitespace-pre-line rounded-xl border border-[#e6e9ef] bg-[#f8fafc] p-4 text-sm leading-relaxed text-[#1e1e2e] dark:border-[#2a2a2a] dark:bg-[#111111]/80 dark:text-[#f5f5f5]">
                                 {klaim?.deskripsi_ciri || '-'}
                             </div>
                         </div>
 
                         {/* Foto Bukti */}
                         <div>
-                            <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:text-[#a6adc8]">
+                            <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:text-[#a3a3a3]">
                                 Foto Bukti Kepemilikan
                             </h3>
                             <FotoPreview
@@ -385,7 +385,7 @@ export default function Show({
                                 <h3 className="text-xs font-semibold uppercase tracking-wider text-[#e11d48] dark:text-[#f38ba8]">
                                     Alasan Penolakan
                                 </h3>
-                                <p className="mt-1.5 whitespace-pre-line text-sm text-[#1e1e2e] dark:text-[#cdd6f4]">
+                                <p className="mt-1.5 whitespace-pre-line text-sm text-[#1e1e2e] dark:text-[#f5f5f5]">
                                     {klaim?.alasan_penolakan || '-'}
                                 </p>
                             </div>
@@ -393,13 +393,13 @@ export default function Show({
                     </section>
 
                     {/* Kartu Kanan: Detail Barang Temuan (termasuk ciri_khusus & penemu yang privat) */}
-                    <section className="flex flex-col gap-5 rounded-2xl border border-[#ccd0da] bg-white p-5 shadow-xl shadow-slate-900/5 transition-colors duration-200 sm:p-6 dark:border-[#313244] dark:bg-[#181825] dark:shadow-[#11111b]/40">
-                        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e6e9ef] pb-4 dark:border-[#313244]">
+                    <section className="flex flex-col gap-5 rounded-2xl border border-[#ccd0da] bg-white p-5 shadow-xl shadow-slate-900/5 transition-colors duration-200 sm:p-6 dark:border-[#2a2a2a] dark:bg-[#1b1b1b] dark:shadow-[#090909]/40">
+                        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e6e9ef] pb-4 dark:border-[#2a2a2a]">
                             <div>
-                                <h2 className="text-base font-semibold text-[#1e1e2e] dark:text-[#cdd6f4]">
+                                <h2 className="text-base font-semibold text-[#1e1e2e] dark:text-[#f5f5f5]">
                                     Data Barang Temuan
                                 </h2>
-                                <p className="mt-0.5 text-xs text-[#5c5f77] dark:text-[#a6adc8]">
+                                <p className="mt-0.5 text-xs text-[#5c5f77] dark:text-[#a3a3a3]">
                                     Cocokkan ciri khusus privat barang dengan
                                     klaim di sebelah kiri.
                                 </p>
@@ -411,28 +411,28 @@ export default function Show({
                                             'admin.barang-temuan.show',
                                             barang.id_barang,
                                         )}
-                                        className="rounded-md border border-[#ccd0da] bg-[#f8fafc] px-2.5 py-1 text-[11px] font-medium text-[#2563eb] transition hover:border-[#2563eb]/40 hover:bg-[#eff6ff] dark:border-[#45475a] dark:bg-[#313244]/70 dark:text-[#89b4fa] dark:hover:border-[#89b4fa]/60 dark:hover:text-[#74c7ec]"
+                                        className="rounded-md border border-[#ccd0da] bg-[#f8fafc] px-2.5 py-1 text-[11px] font-medium text-[#2563eb] transition hover:border-[#2563eb]/40 hover:bg-[#eff6ff] dark:border-[#3f3f3f] dark:bg-[#2a2a2a]/70 dark:text-[#ff9e64] dark:hover:border-[#ff9e64]/60 dark:hover:text-[#ffb48a]"
                                     >
                                         Detail Barang →
                                     </Link>
                                 )}
-                                <span className="rounded-full border border-[#1e66f5]/30 bg-[#dbeafe] px-2.5 py-0.5 text-[11px] font-semibold text-[#1d4ed8] dark:border-[#89b4fa]/30 dark:bg-[#89b4fa]/10 dark:text-[#89b4fa]">
+                                <span className="rounded-full border border-[#1e66f5]/30 bg-[#dbeafe] px-2.5 py-0.5 text-[11px] font-semibold text-[#1d4ed8] dark:border-[#ff9e64]/30 dark:bg-[#ff9e64]/10 dark:text-[#ff9e64]">
                                     Privat Admin
                                 </span>
                             </div>
                         </div>
 
                         {/* Ciri Khusus Privat (disorot di atas agar mudah dibandingkan) */}
-                        <div className="rounded-xl border border-[#1e66f5]/30 bg-[#eff6ff] p-4 dark:border-[#89b4fa]/30 dark:bg-[#89b4fa]/10">
+                        <div className="rounded-xl border border-[#1e66f5]/30 bg-[#eff6ff] p-4 dark:border-[#ff9e64]/30 dark:bg-[#ff9e64]/10">
                             <div className="flex items-center justify-between gap-2">
-                                <h3 className="text-xs font-semibold uppercase tracking-wider text-[#1d4ed8] dark:text-[#89b4fa]">
+                                <h3 className="text-xs font-semibold uppercase tracking-wider text-[#1d4ed8] dark:text-[#ff9e64]">
                                     Ciri Khusus Barang (Privat)
                                 </h3>
-                                <span className="text-[11px] text-[#5c5f77] dark:text-[#a6adc8]">
+                                <span className="text-[11px] text-[#5c5f77] dark:text-[#a3a3a3]">
                                     Tidak tampil di katalog publik
                                 </span>
                             </div>
-                            <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-[#1e1e2e] dark:text-[#cdd6f4]">
+                            <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-[#1e1e2e] dark:text-[#f5f5f5]">
                                 {barang?.ciri_khusus ||
                                     'Tidak ada catatan ciri khusus.'}
                             </p>
@@ -441,46 +441,46 @@ export default function Show({
                         {/* Ringkasan Info Barang */}
                         <dl className="grid grid-cols-1 gap-4 text-sm sm:grid-cols-2">
                             <div className="sm:col-span-2">
-                                <dt className="text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:text-[#a6adc8]">
+                                <dt className="text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:text-[#a3a3a3]">
                                     Deskripsi Singkat (Publik)
                                 </dt>
-                                <dd className="mt-1 font-medium text-[#1e1e2e] dark:text-[#cdd6f4]">
+                                <dd className="mt-1 font-medium text-[#1e1e2e] dark:text-[#f5f5f5]">
                                     {barang?.deskripsi_singkat || '-'}
                                 </dd>
                             </div>
 
                             <div>
-                                <dt className="text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:text-[#a6adc8]">
+                                <dt className="text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:text-[#a3a3a3]">
                                     Lokasi Ditemukan
                                 </dt>
-                                <dd className="mt-1 text-[#1e1e2e] dark:text-[#cdd6f4]">
+                                <dd className="mt-1 text-[#1e1e2e] dark:text-[#f5f5f5]">
                                     {barang?.lokasi_ditemukan || '-'}
                                 </dd>
                             </div>
 
                             <div>
-                                <dt className="text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:text-[#a6adc8]">
+                                <dt className="text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:text-[#a3a3a3]">
                                     Waktu Ditemukan
                                 </dt>
-                                <dd className="mt-1 text-[#1e1e2e] dark:text-[#cdd6f4]">
+                                <dd className="mt-1 text-[#1e1e2e] dark:text-[#f5f5f5]">
                                     {formatWaktu(barang?.waktu_ditemukan)}
                                 </dd>
                             </div>
 
                             <div>
-                                <dt className="text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:text-[#a6adc8]">
+                                <dt className="text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:text-[#a3a3a3]">
                                     Status Barang
                                 </dt>
-                                <dd className="mt-1 font-medium text-[#1e1e2e] dark:text-[#cdd6f4]">
+                                <dd className="mt-1 font-medium text-[#1e1e2e] dark:text-[#f5f5f5]">
                                     {barang?.status_barang || '-'}
                                 </dd>
                             </div>
 
                             <div>
-                                <dt className="text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:text-[#a6adc8]">
+                                <dt className="text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:text-[#a3a3a3]">
                                     Klaim Lain untuk Barang Ini
                                 </dt>
-                                <dd className="mt-1 text-[#1e1e2e] dark:text-[#cdd6f4]">
+                                <dd className="mt-1 text-[#1e1e2e] dark:text-[#f5f5f5]">
                                     {ringkasanBarang?.jumlah_klaim_lain ?? 0}{' '}
                                     klaim lain
                                 </dd>
@@ -489,7 +489,7 @@ export default function Show({
 
                         {/* Foto Barang */}
                         <div>
-                            <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:text-[#a6adc8]">
+                            <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:text-[#a3a3a3]">
                                 Foto Barang Temuan
                             </h3>
                             <FotoPreview
@@ -500,24 +500,24 @@ export default function Show({
                         </div>
 
                         {/* Data Penemu (Privat) */}
-                        <div className="rounded-xl border border-[#e6e9ef] bg-[#f8fafc] p-4 dark:border-[#313244] dark:bg-[#1e1e2e]/70">
-                            <h3 className="text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:text-[#a6adc8]">
+                        <div className="rounded-xl border border-[#e6e9ef] bg-[#f8fafc] p-4 dark:border-[#2a2a2a] dark:bg-[#111111]/70">
+                            <h3 className="text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:text-[#a3a3a3]">
                                 Data Penemu (Privat)
                             </h3>
                             <dl className="mt-2.5 grid grid-cols-1 gap-3 text-sm sm:grid-cols-2">
                                 <div>
-                                    <dt className="text-xs text-[#5c5f77] dark:text-[#a6adc8]">
+                                    <dt className="text-xs text-[#5c5f77] dark:text-[#a3a3a3]">
                                         Nama Penemu
                                     </dt>
-                                    <dd className="mt-0.5 font-medium text-[#1e1e2e] dark:text-[#cdd6f4]">
+                                    <dd className="mt-0.5 font-medium text-[#1e1e2e] dark:text-[#f5f5f5]">
                                         {namaPenemu}
                                     </dd>
                                 </div>
                                 <div>
-                                    <dt className="text-xs text-[#5c5f77] dark:text-[#a6adc8]">
+                                    <dt className="text-xs text-[#5c5f77] dark:text-[#a3a3a3]">
                                         Status Penemu
                                     </dt>
-                                    <dd className="mt-0.5 text-[#1e1e2e] dark:text-[#cdd6f4]">
+                                    <dd className="mt-0.5 text-[#1e1e2e] dark:text-[#f5f5f5]">
                                         {statusPenemu}
                                         {nimPenemu ? ` (${nimPenemu})` : ''}
                                     </dd>
@@ -529,18 +529,18 @@ export default function Show({
 
                 {/* Ringkasan Serah Terima jika barang sudah diserahkan */}
                 {serahTerima && (
-                    <section className="flex flex-col gap-4 rounded-2xl border border-[#1e66f5]/30 bg-white p-5 shadow-xl shadow-slate-900/5 transition-colors duration-200 sm:flex-row sm:items-center sm:justify-between sm:p-6 dark:border-[#89b4fa]/30 dark:bg-[#181825] dark:shadow-[#11111b]/40">
+                    <section className="flex flex-col gap-4 rounded-2xl border border-[#1e66f5]/30 bg-white p-5 shadow-xl shadow-slate-900/5 transition-colors duration-200 sm:flex-row sm:items-center sm:justify-between sm:p-6 dark:border-[#ff9e64]/30 dark:bg-[#1b1b1b] dark:shadow-[#090909]/40">
                         <div className="space-y-1">
-                            <h2 className="text-sm font-semibold text-[#1e66f5] dark:text-[#89b4fa]">
+                            <h2 className="text-sm font-semibold text-[#1e66f5] dark:text-[#ff9e64]">
                                 Barang Sudah Diserahterimakan
                             </h2>
-                            <p className="text-xs text-[#5c5f77] dark:text-[#a6adc8]">
+                            <p className="text-xs text-[#5c5f77] dark:text-[#a3a3a3]">
                                 Diambil oleh NIM{' '}
-                                <span className="font-mono text-[#1e1e2e] dark:text-[#cdd6f4]">
+                                <span className="font-mono text-[#1e1e2e] dark:text-[#f5f5f5]">
                                     {serahTerima.nim_pengambil}
                                 </span>{' '}
                                 melalui{' '}
-                                <span className="font-medium text-[#1e1e2e] dark:text-[#cdd6f4]">
+                                <span className="font-medium text-[#1e1e2e] dark:text-[#f5f5f5]">
                                     {labelMetode(serahTerima.metode_validasi)}
                                 </span>{' '}
                                 pada {formatWaktu(serahTerima.waktu_serah_terima)}.
@@ -552,7 +552,7 @@ export default function Show({
                                 'admin.serah-terima.show',
                                 serahTerima.id_serah_terima,
                             )}
-                            className="inline-flex shrink-0 items-center justify-center rounded-lg border border-[#1e66f5]/40 bg-[#eff6ff] px-4 py-2 text-xs font-semibold text-[#1d4ed8] transition hover:border-[#1e66f5]/70 hover:bg-[#dbeafe] dark:border-[#89b4fa]/40 dark:bg-[#89b4fa]/15 dark:text-[#89b4fa] dark:hover:border-[#89b4fa]/70 dark:hover:bg-[#89b4fa]/25"
+                            className="inline-flex shrink-0 items-center justify-center rounded-lg border border-[#1e66f5]/40 bg-[#eff6ff] px-4 py-2 text-xs font-semibold text-[#1d4ed8] transition hover:border-[#1e66f5]/70 hover:bg-[#dbeafe] dark:border-[#ff9e64]/40 dark:bg-[#ff9e64]/15 dark:text-[#ff9e64] dark:hover:border-[#ff9e64]/70 dark:hover:bg-[#ff9e64]/25"
                         >
                             Buka Bukti Serah Terima
                         </Link>
@@ -576,7 +576,7 @@ export default function Show({
                         leaveFrom="opacity-100"
                         leaveTo="opacity-0"
                     >
-                        <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm dark:bg-[#11111b]/75" />
+                        <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm dark:bg-[#090909]/75" />
                     </TransitionChild>
 
                     <div className="fixed inset-0 overflow-y-auto p-4">
@@ -590,14 +590,14 @@ export default function Show({
                                 leaveFrom="opacity-100 translate-y-0 scale-100"
                                 leaveTo="opacity-0 translate-y-3 scale-95"
                             >
-                                <DialogPanel className="w-full max-w-md rounded-2xl border border-[#ccd0da] bg-white p-6 text-[#1e1e2e] shadow-2xl shadow-slate-900/20 dark:border-[#313244] dark:bg-[#181825] dark:text-[#cdd6f4] dark:shadow-[#11111b]/70">
-                                    <DialogTitle className="text-lg font-semibold text-[#1e1e2e] dark:text-[#cdd6f4]">
+                                <DialogPanel className="w-full max-w-md rounded-2xl border border-[#ccd0da] bg-white p-6 text-[#1e1e2e] shadow-2xl shadow-slate-900/20 dark:border-[#2a2a2a] dark:bg-[#1b1b1b] dark:text-[#f5f5f5] dark:shadow-[#090909]/70">
+                                    <DialogTitle className="text-lg font-semibold text-[#1e1e2e] dark:text-[#f5f5f5]">
                                         Setujui Klaim {klaim?.kode_klaim}?
                                     </DialogTitle>
 
-                                    <p className="mt-2 text-sm text-[#5c5f77] dark:text-[#a6adc8]">
+                                    <p className="mt-2 text-sm text-[#5c5f77] dark:text-[#a3a3a3]">
                                         Status klaim milik{' '}
-                                        <span className="font-semibold text-[#1e1e2e] dark:text-[#cdd6f4]">
+                                        <span className="font-semibold text-[#1e1e2e] dark:text-[#f5f5f5]">
                                             {mahasiswa?.nama ||
                                                 klaim?.nim_pengklaim}
                                         </span>{' '}
@@ -606,7 +606,7 @@ export default function Show({
                                             Disetujui
                                         </span>{' '}
                                         dan email notifikasi akan dikirim ke{' '}
-                                        <span className="font-mono text-xs text-[#1e1e2e] dark:text-[#cdd6f4]">
+                                        <span className="font-mono text-xs text-[#1e1e2e] dark:text-[#f5f5f5]">
                                             {mahasiswa?.email || '-'}
                                         </span>
                                         .
@@ -635,7 +635,7 @@ export default function Show({
                                                 setShowApproveModal(false)
                                             }
                                             disabled={approving}
-                                            className="rounded-lg border border-[#ccd0da] px-4 py-2 text-sm font-medium text-[#1e1e2e] transition hover:bg-[#e6e9ef] disabled:opacity-50 dark:border-[#45475a] dark:text-[#cdd6f4] dark:hover:bg-[#313244]"
+                                            className="rounded-lg border border-[#ccd0da] px-4 py-2 text-sm font-medium text-[#1e1e2e] transition hover:bg-[#e6e9ef] disabled:opacity-50 dark:border-[#3f3f3f] dark:text-[#f5f5f5] dark:hover:bg-[#2a2a2a]"
                                         >
                                             Batal
                                         </button>
@@ -643,7 +643,7 @@ export default function Show({
                                             type="button"
                                             onClick={handleApprove}
                                             disabled={approving}
-                                            className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-700 disabled:opacity-50 dark:bg-[#a6e3a1] dark:text-[#11111b] dark:hover:bg-[#94e2d5]"
+                                            className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-700 disabled:opacity-50 dark:bg-[#a6e3a1] dark:text-[#090909] dark:hover:bg-[#94e2d5]"
                                         >
                                             {approving
                                                 ? 'Memproses...'
@@ -673,7 +673,7 @@ export default function Show({
                         leaveFrom="opacity-100"
                         leaveTo="opacity-0"
                     >
-                        <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm dark:bg-[#11111b]/75" />
+                        <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm dark:bg-[#090909]/75" />
                     </TransitionChild>
 
                     <div className="fixed inset-0 overflow-y-auto p-4">
@@ -687,12 +687,12 @@ export default function Show({
                                 leaveFrom="opacity-100 translate-y-0 scale-100"
                                 leaveTo="opacity-0 translate-y-3 scale-95"
                             >
-                                <DialogPanel className="w-full max-w-md rounded-2xl border border-[#ccd0da] bg-white p-6 text-[#1e1e2e] shadow-2xl shadow-slate-900/20 dark:border-[#313244] dark:bg-[#181825] dark:text-[#cdd6f4] dark:shadow-[#11111b]/70">
-                                    <DialogTitle className="text-lg font-semibold text-[#1e1e2e] dark:text-[#cdd6f4]">
+                                <DialogPanel className="w-full max-w-md rounded-2xl border border-[#ccd0da] bg-white p-6 text-[#1e1e2e] shadow-2xl shadow-slate-900/20 dark:border-[#2a2a2a] dark:bg-[#1b1b1b] dark:text-[#f5f5f5] dark:shadow-[#090909]/70">
+                                    <DialogTitle className="text-lg font-semibold text-[#1e1e2e] dark:text-[#f5f5f5]">
                                         Tolak Klaim {klaim?.kode_klaim}
                                     </DialogTitle>
 
-                                    <p className="mt-1.5 text-xs text-[#5c5f77] dark:text-[#a6adc8]">
+                                    <p className="mt-1.5 text-xs text-[#5c5f77] dark:text-[#a3a3a3]">
                                         Alasan penolakan akan disimpan dan
                                         dikirimkan melalui email ke mahasiswa
                                         pengklaim.
@@ -706,7 +706,7 @@ export default function Show({
                                             <InputLabel
                                                 htmlFor="alasan_penolakan"
                                                 value="Alasan Penolakan"
-                                                className="!text-[#1e1e2e] dark:!text-[#cdd6f4]"
+                                                className="!text-[#1e1e2e] dark:!text-[#f5f5f5]"
                                             />
                                             <textarea
                                                 id="alasan_penolakan"
@@ -723,7 +723,7 @@ export default function Show({
                                                 }
                                                 placeholder="Misal: Ciri khusus yang disebutkan tidak sesuai dengan tanda pada barang temuan."
                                                 required
-                                                className="mt-1.5 block w-full rounded-lg border border-[#ccd0da] bg-[#f8fafc] px-3.5 py-2.5 text-sm text-[#1e1e2e] placeholder-[#8c8fa1] shadow-sm transition focus:border-[#e11d48] focus:outline-none focus:ring-2 focus:ring-[#e11d48]/30 dark:border-[#45475a] dark:bg-[#1e1e2e] dark:text-[#cdd6f4] dark:placeholder-[#6c7086] dark:focus:border-[#f38ba8] dark:focus:ring-[#f38ba8]/40"
+                                                className="mt-1.5 block w-full rounded-lg border border-[#ccd0da] bg-[#f8fafc] px-3.5 py-2.5 text-sm text-[#1e1e2e] placeholder-[#8c8fa1] shadow-sm transition focus:border-[#e11d48] focus:outline-none focus:ring-2 focus:ring-[#e11d48]/30 dark:border-[#3f3f3f] dark:bg-[#111111] dark:text-[#f5f5f5] dark:placeholder-[#737373] dark:focus:border-[#f38ba8] dark:focus:ring-[#f38ba8]/40"
                                             />
                                             <InputError
                                                 message={
@@ -738,14 +738,14 @@ export default function Show({
                                                 type="button"
                                                 onClick={closeRejectModal}
                                                 disabled={rejecting}
-                                                className="rounded-lg border border-[#ccd0da] px-4 py-2 text-sm font-medium text-[#1e1e2e] transition hover:bg-[#e6e9ef] disabled:opacity-50 dark:border-[#45475a] dark:text-[#cdd6f4] dark:hover:bg-[#313244]"
+                                                className="rounded-lg border border-[#ccd0da] px-4 py-2 text-sm font-medium text-[#1e1e2e] transition hover:bg-[#e6e9ef] disabled:opacity-50 dark:border-[#3f3f3f] dark:text-[#f5f5f5] dark:hover:bg-[#2a2a2a]"
                                             >
                                                 Batal
                                             </button>
                                             <button
                                                 type="submit"
                                                 disabled={rejecting}
-                                                className="rounded-lg bg-[#e11d48] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#be123c] disabled:opacity-50 dark:bg-[#f38ba8] dark:text-[#11111b] dark:hover:bg-[#eba0ac]"
+                                                className="rounded-lg bg-[#e11d48] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#be123c] disabled:opacity-50 dark:bg-[#f38ba8] dark:text-[#090909] dark:hover:bg-[#eba0ac]"
                                             >
                                                 {rejecting
                                                     ? 'Mengirim...'

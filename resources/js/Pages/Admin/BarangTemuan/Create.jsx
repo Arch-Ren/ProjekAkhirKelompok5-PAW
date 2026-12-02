@@ -47,7 +47,7 @@ export default function Create({
         Boolean(statusMahasiswa) && data.status_penemu === statusMahasiswa;
 
     const inputClass =
-        'mt-1.5 block w-full rounded-lg border border-[#ccd0da] bg-[#f8fafc] px-3.5 py-2.5 text-sm text-[#1e1e2e] placeholder-[#8c8fa1] shadow-sm transition focus:border-[#1e66f5] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/30 [color-scheme:light] dark:border-[#45475a] dark:bg-[#1e1e2e] dark:text-[#cdd6f4] dark:placeholder-[#6c7086] dark:focus:border-[#89b4fa] dark:focus:ring-[#89b4fa]/40 dark:[color-scheme:dark]';
+        'mt-1.5 block w-full rounded-lg border border-[#ccd0da] bg-[#f8fafc] px-3.5 py-2.5 text-sm text-[#1e1e2e] placeholder-[#8c8fa1] shadow-sm transition focus:border-[#1e66f5] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/30 [color-scheme:light] dark:border-[#3f3f3f] dark:bg-[#111111] dark:text-[#f5f5f5] dark:placeholder-[#737373] dark:focus:border-[#ff9e64] dark:focus:ring-[#ff9e64]/40 dark:[color-scheme:dark]';
 
     return (
         <MainLayout title="Catat Barang Temuan">
@@ -55,7 +55,7 @@ export default function Create({
                 <div>
                     <Link
                         href={route('admin.barang-temuan.index')}
-                        className="inline-flex items-center gap-2 rounded-lg border border-[#ccd0da] bg-white px-3.5 py-2 text-sm font-medium text-[#1e1e2e] shadow-sm transition hover:border-[#1e66f5]/50 hover:bg-[#dbeafe] hover:text-[#1d4ed8] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/40 dark:border-[#45475a] dark:bg-[#181825] dark:text-[#cdd6f4] dark:hover:border-[#89b4fa]/60 dark:hover:bg-[#313244] dark:hover:text-[#89b4fa] dark:focus:ring-[#89b4fa]/40"
+                        className="inline-flex items-center gap-2 rounded-lg border border-[#ccd0da] bg-white px-3.5 py-2 text-sm font-medium text-[#1e1e2e] shadow-sm transition hover:border-[#1e66f5]/50 hover:bg-[#dbeafe] hover:text-[#1d4ed8] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/40 dark:border-[#3f3f3f] dark:bg-[#1b1b1b] dark:text-[#f5f5f5] dark:hover:border-[#ff9e64]/60 dark:hover:bg-[#2a2a2a] dark:hover:text-[#ff9e64] dark:focus:ring-[#ff9e64]/40"
                     >
                         <svg
                             className="h-4 w-4 shrink-0"
@@ -74,10 +74,10 @@ export default function Create({
                         <span>Kembali ke Daftar Barang Temuan</span>
                     </Link>
 
-                    <h1 className="mt-4 text-xl font-bold tracking-tight text-[#1e1e2e] sm:text-2xl dark:text-[#cdd6f4]">
+                    <h1 className="mt-4 text-xl font-bold tracking-tight text-[#1e1e2e] sm:text-2xl dark:text-[#f5f5f5]">
                         Catat Barang Temuan Baru
                     </h1>
-                    <p className="mt-1 text-sm text-[#5c5f77] dark:text-[#a6adc8]">
+                    <p className="mt-1 text-sm text-[#5c5f77] dark:text-[#a3a3a3]">
                         Barang yang dicatat akan otomatis berstatus{' '}
                         <span className="font-medium text-emerald-600 dark:text-[#a6e3a1]">
                             Tersimpan
@@ -89,15 +89,15 @@ export default function Create({
 
                 <form
                     onSubmit={submit}
-                    className="space-y-6 rounded-2xl border border-[#ccd0da] bg-white p-5 shadow-xl shadow-slate-900/5 transition-colors duration-200 sm:p-6 dark:border-[#313244] dark:bg-[#181825] dark:shadow-[#11111b]/40"
+                    className="space-y-6 rounded-2xl border border-[#ccd0da] bg-white p-5 shadow-xl shadow-slate-900/5 transition-colors duration-200 sm:p-6 dark:border-[#2a2a2a] dark:bg-[#1b1b1b] dark:shadow-[#090909]/40"
                 >
                     {/* Bagian 1: Informasi Barang */}
                     <div className="space-y-5">
-                        <div className="border-b border-[#e6e9ef] pb-3 dark:border-[#313244]">
-                            <h2 className="text-base font-semibold text-[#1e1e2e] dark:text-[#cdd6f4]">
+                        <div className="border-b border-[#e6e9ef] pb-3 dark:border-[#2a2a2a]">
+                            <h2 className="text-base font-semibold text-[#1e1e2e] dark:text-[#f5f5f5]">
                                 Informasi Barang Temuan
                             </h2>
-                            <p className="mt-0.5 text-xs text-[#5c5f77] dark:text-[#a6adc8]">
+                            <p className="mt-0.5 text-xs text-[#5c5f77] dark:text-[#a3a3a3]">
                                 Lengkapi foto, deskripsi publik, ciri khusus
                                 privat, serta lokasi dan waktu penemuan.
                             </p>
@@ -118,7 +118,7 @@ export default function Create({
                             <InputLabel
                                 htmlFor="deskripsi_singkat"
                                 value="Deskripsi Singkat (Tampil di Katalog Publik)"
-                                className="!text-[#1e1e2e] dark:!text-[#cdd6f4]"
+                                className="!text-[#1e1e2e] dark:!text-[#f5f5f5]"
                             />
                             <textarea
                                 id="deskripsi_singkat"
@@ -144,9 +144,9 @@ export default function Create({
                                 <InputLabel
                                     htmlFor="ciri_khusus"
                                     value="Ciri Khusus Barang (Privat Admin — Opsional)"
-                                    className="!text-[#1e1e2e] dark:!text-[#cdd6f4]"
+                                    className="!text-[#1e1e2e] dark:!text-[#f5f5f5]"
                                 />
-                                <span className="rounded-full border border-[#1e66f5]/30 bg-[#dbeafe] px-2 py-0.5 text-[11px] font-medium text-[#1d4ed8] dark:border-[#89b4fa]/30 dark:bg-[#89b4fa]/10 dark:text-[#89b4fa]">
+                                <span className="rounded-full border border-[#1e66f5]/30 bg-[#dbeafe] px-2 py-0.5 text-[11px] font-medium text-[#1d4ed8] dark:border-[#ff9e64]/30 dark:bg-[#ff9e64]/10 dark:text-[#ff9e64]">
                                     Tidak tampil di publik
                                 </span>
                             </div>
@@ -173,7 +173,7 @@ export default function Create({
                                 <InputLabel
                                     htmlFor="lokasi_ditemukan"
                                     value="Lokasi Ditemukan"
-                                    className="!text-[#1e1e2e] dark:!text-[#cdd6f4]"
+                                    className="!text-[#1e1e2e] dark:!text-[#f5f5f5]"
                                 />
                                 <select
                                     id="lokasi_ditemukan"
@@ -205,7 +205,7 @@ export default function Create({
                                 <InputLabel
                                     htmlFor="waktu_ditemukan"
                                     value="Waktu Ditemukan"
-                                    className="!text-[#1e1e2e] dark:!text-[#cdd6f4]"
+                                    className="!text-[#1e1e2e] dark:!text-[#f5f5f5]"
                                 />
                                 <input
                                     id="waktu_ditemukan"
@@ -230,12 +230,12 @@ export default function Create({
                     </div>
 
                     {/* Bagian 2: Data Penemu (Privat) */}
-                    <div className="space-y-5 border-t border-[#e6e9ef] pt-6 dark:border-[#313244]">
+                    <div className="space-y-5 border-t border-[#e6e9ef] pt-6 dark:border-[#2a2a2a]">
                         <div>
-                            <h2 className="text-base font-semibold text-[#1e1e2e] dark:text-[#cdd6f4]">
+                            <h2 className="text-base font-semibold text-[#1e1e2e] dark:text-[#f5f5f5]">
                                 Data Penemu (Privat)
                             </h2>
-                            <p className="mt-0.5 text-xs text-[#5c5f77] dark:text-[#a6adc8]">
+                            <p className="mt-0.5 text-xs text-[#5c5f77] dark:text-[#a3a3a3]">
                                 Hanya dapat dilihat petugas keamanan untuk
                                 catatan bukti penyerahan barang.
                             </p>
@@ -246,7 +246,7 @@ export default function Create({
                                 <InputLabel
                                     htmlFor="status_penemu"
                                     value="Status Penemu"
-                                    className="!text-[#1e1e2e] dark:!text-[#cdd6f4]"
+                                    className="!text-[#1e1e2e] dark:!text-[#f5f5f5]"
                                 />
                                 <select
                                     id="status_penemu"
@@ -274,7 +274,7 @@ export default function Create({
                                 <InputLabel
                                     htmlFor="nama_penemu"
                                     value="Nama Penemu"
-                                    className="!text-[#1e1e2e] dark:!text-[#cdd6f4]"
+                                    className="!text-[#1e1e2e] dark:!text-[#f5f5f5]"
                                 />
                                 <input
                                     id="nama_penemu"
@@ -301,7 +301,7 @@ export default function Create({
                                 <InputLabel
                                     htmlFor="nim"
                                     value="NIM Penemu (Mahasiswa)"
-                                    className="!text-[#1e1e2e] dark:!text-[#cdd6f4]"
+                                    className="!text-[#1e1e2e] dark:!text-[#f5f5f5]"
                                 />
                                 <input
                                     id="nim"
@@ -315,7 +315,7 @@ export default function Create({
                                     placeholder="Contoh: 225150200111010"
                                     className={`${inputClass} font-mono`}
                                 />
-                                <p className="mt-1.5 text-xs text-[#5c5f77] dark:text-[#a6adc8]">
+                                <p className="mt-1.5 text-xs text-[#5c5f77] dark:text-[#a3a3a3]">
                                     Opsional; jika diisi, NIM harus terdaftar di
                                     data mahasiswa FILKOM.
                                 </p>
@@ -327,17 +327,17 @@ export default function Create({
                         )}
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-end gap-3 border-t border-[#e6e9ef] pt-5 dark:border-[#313244]">
+                    <div className="flex flex-wrap items-center justify-end gap-3 border-t border-[#e6e9ef] pt-5 dark:border-[#2a2a2a]">
                         <Link
                             href={route('admin.barang-temuan.index')}
-                            className="rounded-lg border border-[#ccd0da] px-4 py-2 text-sm font-medium text-[#1e1e2e] transition hover:bg-[#e6e9ef] dark:border-[#45475a] dark:text-[#cdd6f4] dark:hover:bg-[#313244]"
+                            className="rounded-lg border border-[#ccd0da] px-4 py-2 text-sm font-medium text-[#1e1e2e] transition hover:bg-[#e6e9ef] dark:border-[#3f3f3f] dark:text-[#f5f5f5] dark:hover:bg-[#2a2a2a]"
                         >
                             Batal
                         </Link>
                         <button
                             type="submit"
                             disabled={processing || convertingImage}
-                            className="rounded-lg bg-[#1e66f5] px-5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1d4ed8] disabled:opacity-50 dark:bg-[#89b4fa] dark:text-[#11111b] dark:hover:bg-[#74c7ec]"
+                            className="rounded-lg bg-[#1e66f5] px-5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1d4ed8] disabled:opacity-50 dark:bg-[#ff9e64] dark:text-[#090909] dark:hover:bg-[#ffb48a]"
                         >
                             {convertingImage
                                 ? 'Mengonversi Gambar...'
