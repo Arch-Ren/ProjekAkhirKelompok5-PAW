@@ -145,6 +145,35 @@
             inset 0 1px 0 rgba(255, 255, 255, 0.11);
     }
 
+    /* Dropdown menu mobile (blur lebih kuat, diletakkan di luar <header> agar tidak terkena nested backdrop-filter) */
+    .glass-dropdown {
+        background: linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.84) 0%,
+            rgba(255, 255, 255, 0.78) 100%
+        );
+        border-color: rgba(204, 208, 218, 0.75);
+        -webkit-backdrop-filter: blur(36px) saturate(190%);
+        backdrop-filter: blur(36px) saturate(190%);
+        box-shadow:
+            0 24px 52px -14px rgba(15, 23, 42, 0.18),
+            inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    }
+
+    html.dark .glass-dropdown {
+        background: linear-gradient(
+            180deg,
+            rgba(24, 24, 24, 0.84) 0%,
+            rgba(16, 16, 16, 0.8) 100%
+        );
+        border-color: rgba(255, 255, 255, 0.12);
+        -webkit-backdrop-filter: blur(36px) saturate(165%);
+        backdrop-filter: blur(36px) saturate(165%);
+        box-shadow:
+            0 28px 60px -14px rgba(0, 0, 0, 0.82),
+            inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
     /* Kontrol mandiri di atas halaman: input filter, tombol kembali, pagination, toggle tema */
     .glass-control {
         background-color: rgba(255, 255, 255, 0.68);
@@ -194,6 +223,7 @@
         .glass-nav,
         .glass-surface,
         .glass-modal,
+        .glass-dropdown,
         .glass-control,
         .glass-sub,
         .glass-thead {
