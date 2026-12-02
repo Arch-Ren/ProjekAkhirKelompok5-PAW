@@ -1,0 +1,371 @@
+import { Fragment, useState } from 'react';
+import { Link, router, usePage } from '@inertiajs/react';
+import {
+    Dialog,
+    DialogPanel,
+    DialogTitle,
+    Transition,
+    TransitionChild,
+} from '@headlessui/react';
+import ThemeToggle from '@/Components/ThemeToggle';
+
+export default function Navbar() {
+    const { url, props } = usePage();
+    const isLoggedIn = Boolean(props.auth?.user);
+    const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+    const [showLogoutModal, setShowLogoutModal] = useState(false);
+    const [loggingOut, setLoggingOut] = useState(false);
+
+    const isDashboard = isLoggedIn
+        ? url.startsWith('/dashboard')
+        : url === '/';
+    const isKlaim = url.startsWith('/klaim') || url.startsWith('/admin/klaim');
+    const isLaporanKehilangan =
+        url.startsWith('/laporan-kehilangan') ||
+        url.startsWith('/admin/laporan-kehilangan');
+    const isBarangTemuan =
+        url.startsWith('/barang-temuan') ||
+        url.startsWith('/admin/barang-temuan');
+    const isSerahTerima =
+        url.startsWith('/serah-terima') ||
+        url.startsWith('/admin/serah-terima');
+    const isRegister = url.startsWith('/register');
+    const isProfile = url.startsWith('/profile');
+
+    // Daftar menu utama saat sudah login (mudah ditambah untuk fitur berikutnya)
+    const adminNavItems = [
+        { label: 'Dashboard', href: route('dashboard'), active: isDashboard },
+        { label: 'Klaim', href: '/admin/klaim', active: isKlaim },
+        {
+            label: 'Laporan Kehilangan',
+            href: '/admin/laporan-kehilangan',
+            active: isLaporanKehilangan,
+        },
+        {
+            label: 'Barang Temuan',
+            href: '/admin/barang-temuan',
+            active: isBarangTemuan,
+        },
+        {
+            label: 'Serah Terima',
+            href: '/admin/serah-terima',
+            active: isSerahTerima,
+        },
+    ];
+
+    const navButtonClass = (active) =>
+        `whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition ${
+            active
+                ? 'bg-[#1e66f5]/[0.12] text-[#1d4ed8] dark:bg-white/[0.10] dark:text-[#ff9e64]'
+                : 'text-[#4c4f69] hover:bg-slate-900/[0.06] hover:text-[#1e1e2e] dark:text-[#a3a3a3] dark:hover:bg-white/[0.07] dark:hover:text-[#f5f5f5]'
+        }`;
+
+    const closeMobileMenu = () => setMobileMenuOpen(false);
+
+    const openLogoutModal = () => {
+        setMobileMenuOpen(false);
+        setShowLogoutModal(true);
+    };
+
+    const closeLogoutModal = () => {
+        if (!loggingOut) {
+            setShowLogoutModal(false);
+        }
+    };
+
+    const confirmLogout = () => {
+        setLoggingOut(true);
+        router.post(
+            route('logout'),
+            {},
+            {
+                onFinish: () => {
+                    setLoggingOut(false);
+                    setShowLogoutModal(false);
+                },
+            },
+        );
+    };
+
+    return (
+        <>
+            {/* Overlay klik di luar untuk menutup dropdown mobile */}
+            {isLoggedIn && mobileMenuOpen && (
+                <div
+                    className="fixed inset-0 z-20 bg-slate-900/25 backdrop-blur-sm lg:hidden dark:bg-black/45"
+                    onClick={closeMobileMenu}
+                    aria-hidden="true"
+                />
+            )}
+
+            <header className="glass-nav sticky top-0 z-30 border-b transition-colors duration-200 print:hidden">
+                <nav className="mx-auto flex h-16 max-w-[1600px] items-center justify-between px-4 sm:px-6 lg:px-8 xl:px-6 2xl:px-8">
+                    {/* Kiri: Logo + menu navigasi */}
+                    <div className="flex items-center gap-2 sm:gap-3 lg:gap-4">
+                        <Link
+                            href="/"
+                            onClick={closeMobileMenu}
+                            className="flex shrink-0 items-center transition hover:opacity-85"
+                            aria-label="Beranda FILKOM UB"
+                        >
+                            <img
+                                src="/logo_filkom.webp"
+                                alt="Logo FILKOM UB"
+                                className="h-6 w-auto shrink-0 object-contain sm:h-8"
+                            />
+                        </Link>
+
+                        {isLoggedIn ? (
+                            /* Sudah login: di layar >= lg tampil sejajar; di < lg pindah ke dropdown hamburger */
+                            <div className="hidden items-center gap-1 lg:flex">
+                                {adminNavItems.map((item) => (
+                                    <Link
+                                        key={item.label}
+                                        href={item.href}
+                                        className={navButtonClass(item.active)}
+                                    >
+                                        {item.label}
+                                    </Link>
+                                ))}
+                            </div>
+                        ) : (
+                            /* Belum login: Dashboard & Cek Klaim selalu menempel di kiri (tanpa hamburger) */
+                            <div className="flex items-center gap-1">
+                                <Link
+                                    href="/"
+                                    className={navButtonClass(isDashboard)}
+                                >
+                                    Dashboard
+                                </Link>
+                                <Link
+                                    href={route('klaim.cek')}
+                                    className={navButtonClass(isKlaim)}
+                                >
+                                    Cek Klaim
+                                </Link>
+                            </div>
+                        )}
+                    </div>
+
+                    {/* Kanan */}
+                    {isLoggedIn ? (
+                        <>
+                            {/* Desktop (>= lg): Theme toggle, Profil, Register, Log out */}
+                            <div className="hidden items-center gap-3 lg:flex">
+                                <ThemeToggle />
+                                <Link
+                                    href={route('profile.edit')}
+                                    className={`whitespace-nowrap rounded-lg px-3.5 py-2 text-sm font-medium transition ${
+                                        isProfile
+                                            ? 'bg-[#1e66f5]/[0.12] text-[#1d4ed8] dark:bg-white/[0.10] dark:text-[#ff9e64]'
+                                            : 'text-[#4c4f69] hover:bg-slate-900/[0.06] hover:text-[#1d4ed8] dark:text-[#f5f5f5] dark:hover:bg-white/[0.07] dark:hover:text-[#ffb48a]'
+                                    }`}
+                                >
+                                    Profil
+                                </Link>
+                                <Link
+                                    href={route('register')}
+                                    className={`whitespace-nowrap rounded-lg px-4 py-2 text-sm font-semibold transition ${
+                                        isRegister
+                                            ? 'bg-[#1d4ed8] text-white dark:bg-[#ffb48a] dark:text-[#090909]'
+                                            : 'bg-[#1e66f5] text-white hover:bg-[#1d4ed8] dark:bg-[#ff9e64] dark:text-[#090909] dark:hover:bg-[#ffb48a]'
+                                    }`}
+                                >
+                                    Register
+                                </Link>
+                                <button
+                                    type="button"
+                                    onClick={openLogoutModal}
+                                    className="whitespace-nowrap rounded-lg border border-[#ccd0da]/80 bg-white/55 px-3.5 py-2 text-sm font-medium text-[#e11d48] transition hover:border-[#e11d48]/40 hover:bg-[#ffe4e6]/75 dark:border-white/[0.12] dark:bg-white/[0.04] dark:text-[#f38ba8] dark:hover:border-[#f38ba8]/40 dark:hover:bg-[#f38ba8]/10"
+                                >
+                                    Log out
+                                </button>
+                            </div>
+
+                            {/* Layar < lg (termasuk sm): tombol dark/light mode tepat di sebelah hamburger */}
+                            <div className="flex items-center gap-2 lg:hidden">
+                                <ThemeToggle />
+                                <button
+                                    type="button"
+                                    onClick={() =>
+                                        setMobileMenuOpen((prev) => !prev)
+                                    }
+                                    aria-expanded={mobileMenuOpen}
+                                    aria-label="Toggle menu navigasi"
+                                    className="glass-control inline-flex items-center justify-center rounded-lg border p-2 text-[#4c4f69] transition hover:bg-white/90 hover:text-[#1d4ed8] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/40 dark:text-[#f5f5f5] dark:hover:bg-white/[0.12] dark:hover:text-[#ff9e64] dark:focus:ring-[#ff9e64]/50"
+                                >
+                                    {mobileMenuOpen ? (
+                                        <svg
+                                            className="h-5 w-5"
+                                            fill="none"
+                                            viewBox="0 0 24 24"
+                                            strokeWidth={1.8}
+                                            stroke="currentColor"
+                                        >
+                                            <path
+                                                strokeLinecap="round"
+                                                strokeLinejoin="round"
+                                                d="M6 18 18 6M6 6l12 12"
+                                            />
+                                        </svg>
+                                    ) : (
+                                        <svg
+                                            className="h-5 w-5"
+                                            fill="none"
+                                            viewBox="0 0 24 24"
+                                            strokeWidth={1.8}
+                                            stroke="currentColor"
+                                        >
+                                            <path
+                                                strokeLinecap="round"
+                                                strokeLinejoin="round"
+                                                d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"
+                                            />
+                                        </svg>
+                                    )}
+                                </button>
+                            </div>
+                        </>
+                    ) : (
+                        /* Belum login: Theme toggle + Log in menempel di kanan (tanpa hamburger) */
+                        <div className="flex items-center gap-2.5">
+                            <ThemeToggle />
+                            <Link
+                                href={route('login')}
+                                className="whitespace-nowrap rounded-lg bg-[#1e66f5] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#1d4ed8] dark:bg-[#ff9e64] dark:text-[#090909] dark:hover:bg-[#ffb48a]"
+                            >
+                                Log in
+                            </Link>
+                        </div>
+                    )}
+                </nav>
+            </header>
+
+            {/* Dropdown Hamburger mengambang (sibling di luar <header> agar backdrop-filter blur aktif penuh di Chromium) */}
+            {isLoggedIn && (
+                <Transition
+                    show={mobileMenuOpen}
+                    enter="transition ease-out duration-150"
+                    enterFrom="opacity-0 -translate-y-2"
+                    enterTo="opacity-100 translate-y-0"
+                    leave="transition ease-in duration-100"
+                    leaveFrom="opacity-100 translate-y-0"
+                    leaveTo="opacity-0 -translate-y-2"
+                >
+                    <div className="glass-dropdown fixed inset-x-0 top-16 z-30 border-b px-4 pb-4 pt-3 lg:hidden print:hidden">
+                        {/* Bagian Atas: Dashboard, Klaim, dst. */}
+                        <div className="flex flex-col gap-1">
+                            {adminNavItems.map((item) => (
+                                <Link
+                                    key={item.label}
+                                    href={item.href}
+                                    onClick={closeMobileMenu}
+                                    className={`block w-full text-left ${navButtonClass(item.active)}`}
+                                >
+                                    {item.label}
+                                </Link>
+                            ))}
+                        </div>
+
+                        {/* Bagian Bawah Kanan: Profil, Register, Log out */}
+                        <div className="mt-3 flex flex-wrap items-center justify-end gap-2 border-t border-slate-900/[0.08] pt-3 dark:border-white/[0.09]">
+                            <Link
+                                href={route('profile.edit')}
+                                onClick={closeMobileMenu}
+                                className={`rounded-lg px-3.5 py-2 text-sm font-medium transition ${
+                                    isProfile
+                                        ? 'bg-[#1e66f5]/[0.12] text-[#1d4ed8] dark:bg-white/[0.10] dark:text-[#ff9e64]'
+                                        : 'text-[#4c4f69] hover:bg-slate-900/[0.06] hover:text-[#1d4ed8] dark:text-[#f5f5f5] dark:hover:bg-white/[0.07] dark:hover:text-[#ffb48a]'
+                                }`}
+                            >
+                                Profil
+                            </Link>
+                            <Link
+                                href={route('register')}
+                                onClick={closeMobileMenu}
+                                className={`rounded-lg px-4 py-2 text-sm font-semibold transition ${
+                                    isRegister
+                                        ? 'bg-[#1d4ed8] text-white dark:bg-[#ffb48a] dark:text-[#090909]'
+                                        : 'bg-[#1e66f5] text-white hover:bg-[#1d4ed8] dark:bg-[#ff9e64] dark:text-[#090909] dark:hover:bg-[#ffb48a]'
+                                }`}
+                            >
+                                Register
+                            </Link>
+                            <button
+                                type="button"
+                                onClick={openLogoutModal}
+                                className="rounded-lg border border-[#ccd0da]/80 bg-white/55 px-3.5 py-2 text-sm font-medium text-[#e11d48] transition hover:border-[#e11d48]/40 hover:bg-[#ffe4e6]/75 dark:border-white/[0.12] dark:bg-white/[0.04] dark:text-[#f38ba8] dark:hover:border-[#f38ba8]/40 dark:hover:bg-[#f38ba8]/10"
+                            >
+                                Log out
+                            </button>
+                        </div>
+                    </div>
+                </Transition>
+            )}
+
+            {/* Modal Konfirmasi Log Out */}
+            <Transition show={showLogoutModal} as={Fragment}>
+                <Dialog
+                    as="div"
+                    className="relative z-50"
+                    onClose={closeLogoutModal}
+                >
+                    <TransitionChild
+                        as={Fragment}
+                        enter="ease-out duration-200"
+                        enterFrom="opacity-0"
+                        enterTo="opacity-100"
+                        leave="ease-in duration-150"
+                        leaveFrom="opacity-100"
+                        leaveTo="opacity-0"
+                    >
+                        <div className="fixed inset-0 bg-slate-900/30 backdrop-blur-md dark:bg-black/65" />
+                    </TransitionChild>
+
+                    <div className="fixed inset-0 overflow-y-auto p-4">
+                        <div className="flex min-h-full items-center justify-center">
+                            <TransitionChild
+                                as={Fragment}
+                                enter="ease-out duration-200"
+                                enterFrom="opacity-0 translate-y-3 scale-95"
+                                enterTo="opacity-100 translate-y-0 scale-100"
+                                leave="ease-in duration-150"
+                                leaveFrom="opacity-100 translate-y-0 scale-100"
+                                leaveTo="opacity-0 translate-y-3 scale-95"
+                            >
+                                <DialogPanel className="glass-modal w-full max-w-sm rounded-2xl border p-6 text-[#1e1e2e] dark:text-[#f5f5f5]">
+                                    <DialogTitle className="text-lg font-semibold text-[#1e1e2e] dark:text-[#f5f5f5]">
+                                        Log out
+                                    </DialogTitle>
+
+                                    <p className="mt-2 text-sm text-[#5c5f77] dark:text-[#a3a3a3]">
+                                        Are you sure want to log out?
+                                    </p>
+
+                                    <div className="mt-6 flex items-center justify-end gap-3">
+                                        <button
+                                            type="button"
+                                            onClick={closeLogoutModal}
+                                            disabled={loggingOut}
+                                            className="rounded-lg border border-[#ccd0da] px-4 py-2 text-sm font-medium text-[#1e1e2e] transition hover:bg-[#e6e9ef] disabled:opacity-50 dark:border-[#3f3f3f] dark:text-[#f5f5f5] dark:hover:bg-[#2a2a2a]"
+                                        >
+                                            Batal
+                                        </button>
+                                        <button
+                                            type="button"
+                                            onClick={confirmLogout}
+                                            disabled={loggingOut}
+                                            className="rounded-lg bg-[#e11d48] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#be123c] disabled:opacity-50 dark:bg-[#f38ba8] dark:text-[#090909] dark:hover:bg-[#eba0ac]"
+                                        >
+                                            {loggingOut ? 'Keluar...' : 'Log out'}
+                                        </button>
+                                    </div>
+                                </DialogPanel>
+                            </TransitionChild>
+                        </div>
+                    </div>
+                </Dialog>
+            </Transition>
+        </>
+    );
+}

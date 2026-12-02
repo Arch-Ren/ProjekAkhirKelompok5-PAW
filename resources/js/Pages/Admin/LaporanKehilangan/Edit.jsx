@@ -1,0 +1,223 @@
+import { Link, useForm } from '@inertiajs/react';
+import InputError from '@/Components/InputError';
+import InputLabel from '@/Components/InputLabel';
+import MainLayout from '@/Layouts/MainLayout';
+import { toDateTimeLocalWib } from '@/utils/dateTime';
+
+export default function Edit({ laporan }) {
+    const { data, setData, patch, processing, errors } = useForm({
+        nama_pelapor: laporan.nama_pelapor ?? '',
+        kontak_pelapor: laporan.kontak_pelapor ?? '',
+        deskripsi_barang_hilang: laporan.deskripsi_barang_hilang ?? '',
+        perkiraan_lokasi: laporan.perkiraan_lokasi ?? '',
+        perkiraan_waktu:
+            laporan.perkiraan_waktu_input ||
+            toDateTimeLocalWib(laporan.perkiraan_waktu),
+    });
+
+    const submit = (e) => {
+        e.preventDefault();
+        patch(route('admin.laporan-kehilangan.update', laporan.id_laporan));
+    };
+
+    const inputClass =
+        'glass-sub mt-1.5 block w-full rounded-lg border px-3.5 py-2.5 text-sm text-[#1e1e2e] placeholder-[#8c8fa1] shadow-sm transition focus:border-[#1e66f5] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/30 [color-scheme:light] dark:text-[#f5f5f5] dark:placeholder-[#737373] dark:focus:border-[#ff9e64] dark:focus:ring-[#ff9e64]/40 dark:[color-scheme:dark]';
+
+    return (
+        <MainLayout title="Ubah Laporan Kehilangan">
+            <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-6 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+                <div>
+                    <Link
+                        href={route(
+                            'admin.laporan-kehilangan.show',
+                            laporan.id_laporan,
+                        )}
+                        className="glass-control inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-sm font-medium text-[#1e1e2e] transition hover:border-[#1e66f5]/50 hover:bg-[#dbeafe]/80 hover:text-[#1d4ed8] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/40 dark:text-[#f5f5f5] dark:hover:border-[#ff9e64]/60 dark:hover:bg-white/[0.10] dark:hover:text-[#ff9e64] dark:focus:ring-[#ff9e64]/40"
+                    >
+                        <svg
+                            className="h-4 w-4 shrink-0"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            strokeWidth={2}
+                            stroke="currentColor"
+                            aria-hidden="true"
+                        >
+                            <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"
+                            />
+                        </svg>
+                        <span>Kembali ke Detail Laporan</span>
+                    </Link>
+
+                    <h1 className="mt-4 text-xl font-bold tracking-tight text-[#1e1e2e] sm:text-2xl dark:text-[#f5f5f5]">
+                        Ubah Laporan Kehilangan
+                    </h1>
+                    <p className="mt-1 text-sm text-[#5c5f77] dark:text-[#a3a3a3]">
+                        Perbarui informasi laporan kehilangan #{laporan.id_laporan}.
+                    </p>
+                </div>
+
+                <div className="glass-surface rounded-2xl border p-5 transition-colors duration-200 sm:p-6">
+                    <form onSubmit={submit} className="space-y-5">
+                        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                            <div>
+                                <InputLabel
+                                    htmlFor="nama_pelapor"
+                                    value="Nama Pelapor"
+                                    className="!text-[#1e1e2e] dark:!text-[#f5f5f5]"
+                                />
+                                <input
+                                    id="nama_pelapor"
+                                    type="text"
+                                    name="nama_pelapor"
+                                    value={data.nama_pelapor}
+                                    onChange={(e) =>
+                                        setData('nama_pelapor', e.target.value)
+                                    }
+                                    maxLength={100}
+                                    required
+                                    className={inputClass}
+                                />
+                                <InputError
+                                    message={errors.nama_pelapor}
+                                    className="mt-2 !text-[#e11d48] dark:!text-[#f38ba8]"
+                                />
+                            </div>
+
+                            <div>
+                                <InputLabel
+                                    htmlFor="kontak_pelapor"
+                                    value="Kontak Pelapor"
+                                    className="!text-[#1e1e2e] dark:!text-[#f5f5f5]"
+                                />
+                                <input
+                                    id="kontak_pelapor"
+                                    type="text"
+                                    name="kontak_pelapor"
+                                    value={data.kontak_pelapor}
+                                    onChange={(e) =>
+                                        setData(
+                                            'kontak_pelapor',
+                                            e.target.value,
+                                        )
+                                    }
+                                    maxLength={100}
+                                    required
+                                    className={inputClass}
+                                />
+                                <InputError
+                                    message={errors.kontak_pelapor}
+                                    className="mt-2 !text-[#e11d48] dark:!text-[#f38ba8]"
+                                />
+                            </div>
+                        </div>
+
+                        <div>
+                            <InputLabel
+                                htmlFor="deskripsi_barang_hilang"
+                                value="Deskripsi Barang Hilang"
+                                className="!text-[#1e1e2e] dark:!text-[#f5f5f5]"
+                            />
+                            <textarea
+                                id="deskripsi_barang_hilang"
+                                name="deskripsi_barang_hilang"
+                                rows={4}
+                                value={data.deskripsi_barang_hilang}
+                                onChange={(e) =>
+                                    setData(
+                                        'deskripsi_barang_hilang',
+                                        e.target.value,
+                                    )
+                                }
+                                required
+                                className={inputClass}
+                            />
+                            <InputError
+                                message={errors.deskripsi_barang_hilang}
+                                className="mt-2 !text-[#e11d48] dark:!text-[#f38ba8]"
+                            />
+                        </div>
+
+                        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                            <div>
+                                <InputLabel
+                                    htmlFor="perkiraan_lokasi"
+                                    value="Perkiraan Lokasi"
+                                    className="!text-[#1e1e2e] dark:!text-[#f5f5f5]"
+                                />
+                                <input
+                                    id="perkiraan_lokasi"
+                                    type="text"
+                                    name="perkiraan_lokasi"
+                                    value={data.perkiraan_lokasi}
+                                    onChange={(e) =>
+                                        setData(
+                                            'perkiraan_lokasi',
+                                            e.target.value,
+                                        )
+                                    }
+                                    maxLength={150}
+                                    required
+                                    className={inputClass}
+                                />
+                                <InputError
+                                    message={errors.perkiraan_lokasi}
+                                    className="mt-2 !text-[#e11d48] dark:!text-[#f38ba8]"
+                                />
+                            </div>
+
+                            <div>
+                                <InputLabel
+                                    htmlFor="perkiraan_waktu"
+                                    value="Perkiraan Waktu Hilang"
+                                    className="!text-[#1e1e2e] dark:!text-[#f5f5f5]"
+                                />
+                                <input
+                                    id="perkiraan_waktu"
+                                    type="datetime-local"
+                                    name="perkiraan_waktu"
+                                    value={data.perkiraan_waktu}
+                                    onChange={(e) =>
+                                        setData(
+                                            'perkiraan_waktu',
+                                            e.target.value,
+                                        )
+                                    }
+                                    required
+                                    className={inputClass}
+                                />
+                                <InputError
+                                    message={errors.perkiraan_waktu}
+                                    className="mt-2 !text-[#e11d48] dark:!text-[#f38ba8]"
+                                />
+                            </div>
+                        </div>
+
+                        <div className="flex flex-wrap items-center justify-end gap-3 border-t border-[#e6e9ef] pt-5 dark:border-[#2a2a2a]">
+                            <Link
+                                href={route(
+                                    'admin.laporan-kehilangan.show',
+                                    laporan.id_laporan,
+                                )}
+                                className="rounded-lg border border-[#ccd0da] px-4 py-2 text-sm font-medium text-[#1e1e2e] transition hover:bg-[#e6e9ef] dark:border-[#3f3f3f] dark:text-[#f5f5f5] dark:hover:bg-[#2a2a2a]"
+                            >
+                                Batal
+                            </Link>
+                            <button
+                                type="submit"
+                                disabled={processing}
+                                className="rounded-lg bg-[#1e66f5] px-5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1d4ed8] disabled:opacity-50 dark:bg-[#ff9e64] dark:text-[#090909] dark:hover:bg-[#ffb48a]"
+                            >
+                                {processing
+                                    ? 'Menyimpan...'
+                                    : 'Simpan Perubahan'}
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </MainLayout>
+    );
+}

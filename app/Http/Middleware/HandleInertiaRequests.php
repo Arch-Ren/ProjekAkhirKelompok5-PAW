@@ -32,7 +32,22 @@ class HandleInertiaRequests extends Middleware
         return [
             ...parent::share($request),
             'auth' => [
-                'user' => $request->user(),
+                'user' => $request->user() ? [
+                    'id_admin' => $request->user()->id_admin,
+                    'username' => $request->user()->username,
+                    'nama_admin' => $request->user()->nama_admin,
+                    'name' => $request->user()->nama_admin,
+                    'email' => $request->user()->username,
+                ] : null,
+            ],
+            'flash' => [
+                'success' => fn() => $request->session()->get('success'),
+                'error' => fn() => $request->session()->get('error'),
+            ],
+            'imageConfig' => [
+                'quality' => (int) config('lostfound.image.quality', 82),
+                'max_dimension' => (int) config('lostfound.image.max_dimension', 1600),
+                'max_kb' => (int) config('lostfound.image.max_kb', 2048),
             ],
         ];
     }
