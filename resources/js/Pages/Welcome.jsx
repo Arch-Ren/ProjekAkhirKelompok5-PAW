@@ -4,10 +4,10 @@ import MainLayout from '@/Layouts/MainLayout';
 export default function Welcome({
     barangTemuan,
     lokasiOptions = [],
-    filters = { q: '', lokasi: '' },
+    filters = { q: '', lokasi: '', tanggal: '' },
 }) {
     return (
-        <MainLayout title="Dashboard">
+        <MainLayout title="Katalog Barang Temuan">
             <BarangTemuanDashboardTable
                 baseUrl="/"
                 barangTemuan={barangTemuan}

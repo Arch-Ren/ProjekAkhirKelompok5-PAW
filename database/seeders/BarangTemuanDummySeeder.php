@@ -9,7 +9,8 @@ class BarangTemuanDummySeeder extends Seeder
 {
     /**
      * Isi data dummy penemu dan barang_temuan menggunakan daftar lokasi resmi
-     * dari config/lostfound.php untuk pengujian tabel Dashboard / Katalog Publik.
+     * dari config/lostfound.php untuk integrasi Dashboard Publik, Dashboard Admin,
+     * halaman Admin Barang Temuan, dan alur Ajukan Klaim.
      */
     public function run(): void
     {
@@ -58,8 +59,7 @@ class BarangTemuanDummySeeder extends Seeder
                 'updated_at' => $now,
             ]);
 
-        // 3. Daftar dummy barang_temuan mencakup seluruh lokasi di config/lostfound.php:
-        //    Gedung F, Gedung G, Gedung A, Junction, Gedung RV, GKM, Kantin
+        // 3. Daftar dummy barang_temuan mencakup seluruh lokasi di config/lostfound.php
         $daftarBarang = [
             [
                 'id_penemu' => $idPenemuCs,
@@ -152,7 +152,6 @@ class BarangTemuanDummySeeder extends Seeder
                 ->first();
 
             if ($existing) {
-                // Sinkronkan lokasi_ditemukan tanpa mengubah status_barang (agar barang Dikembalikan tetap aman)
                 DB::table('barang_temuan')
                     ->where('id_barang', $existing->id_barang)
                     ->update([

@@ -6,7 +6,17 @@ use Database\Factories\AkunAdminFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Carbon;
 
+/**
+ * @property int $id_admin
+ * @property string $username
+ * @property string $kata_sandi_terenkripsi
+ * @property string $nama_admin
+ * @property string|null $remember_token
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ */
 class AkunAdmin extends Authenticatable
 {
     /** @use HasFactory<AkunAdminFactory> */

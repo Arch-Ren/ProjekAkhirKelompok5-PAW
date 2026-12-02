@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\BarangTemuan;
 use App\Models\Klaim;
 use App\Models\SerahTerima;
 use Carbon\Carbon;
@@ -19,12 +20,13 @@ class SerahTerimaSeeder extends Seeder
     public function run(): void
     {
         if (
-            !Schema::hasTable('klaim') ||
-            !Schema::hasTable('barang_temuan') ||
-            !Schema::hasTable('mahasiswa') ||
-            !Schema::hasTable('serah_terima')
+            ! Schema::hasTable('klaim') ||
+            ! Schema::hasTable('barang_temuan') ||
+            ! Schema::hasTable('mahasiswa') ||
+            ! Schema::hasTable('serah_terima')
         ) {
-            $this->command->warn('Tabel dependensi belum lengkap. SerahTerimaSeeder dilewati.');
+            $this->command?->warn('Tabel dependensi belum lengkap. SerahTerimaSeeder dilewati.');
+
             return;
         }
 
@@ -37,7 +39,8 @@ class SerahTerimaSeeder extends Seeder
             ->get();
 
         if ($klaimDisetujui->isEmpty()) {
-            $this->command->warn('Tidak ada klaim disetujui yang belum punya serah terima. SerahTerimaSeeder dilewati.');
+            $this->command?->warn('Tidak ada klaim disetujui yang belum punya serah terima. SerahTerimaSeeder dilewati.');
+
             return;
         }
 
@@ -54,13 +57,13 @@ class SerahTerimaSeeder extends Seeder
             // Ubah status barang menjadi 'Dikembalikan' dan status klaim menjadi 'Dikembalikan'
             DB::table('barang_temuan')
                 ->where('id_barang', $klaim->id_barang)
-                ->update(['status_barang' => 'Dikembalikan']);
+                ->update(['status_barang' => BarangTemuan::STATUS_DIKEMBALIKAN]);
 
             DB::table('klaim')
                 ->where('id_klaim', $klaim->id_klaim)
                 ->update(['status_klaim' => Klaim::STATUS_DIKEMBALIKAN]);
         }
 
-        $this->command->info('SerahTerimaSeeder: ' . min(3, $klaimDisetujui->count()) . ' data serah terima berhasil dibuat.');
+        $this->command?->info('SerahTerimaSeeder: ' . min(3, $klaimDisetujui->count()) . ' data serah terima berhasil dibuat.');
     }
 }

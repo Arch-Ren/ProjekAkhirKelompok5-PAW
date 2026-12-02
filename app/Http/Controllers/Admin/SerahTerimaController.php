@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreSerahTerimaRequest;
+use App\Models\BarangTemuan;
 use App\Models\Klaim;
 use App\Models\SerahTerima;
 use Illuminate\Http\RedirectResponse;
@@ -46,7 +47,7 @@ class SerahTerimaController extends Controller
 
         return Inertia::render('Admin/SerahTerima/Index', [
             'serahTerima' => $serahTerima,
-            'filters'     => $request->only('q'),
+            'filters' => $request->only('q'),
         ]);
     }
 
@@ -74,8 +75,8 @@ class SerahTerimaController extends Controller
             ->get();
 
         return Inertia::render('Admin/SerahTerima/Create', [
-            'klaimDisetujui'  => $klaimDisetujui,
-            'metodeOptions'   => SerahTerima::METODE_OPTIONS,
+            'klaimDisetujui' => $klaimDisetujui,
+            'metodeOptions' => SerahTerima::METODE_OPTIONS,
             'selectedKlaimId' => $request->query('klaim'),
         ]);
     }
@@ -85,29 +86,31 @@ class SerahTerimaController extends Controller
      */
     public function store(StoreSerahTerimaRequest $request): RedirectResponse
     {
-        $serahTerima = DB::transaction(function () use ($request) {
+        $validated = $request->validated();
+
+        $serahTerima = DB::transaction(function () use ($validated) {
             // Ambil data klaim untuk mendapatkan id_barang
             $klaim = DB::table('klaim')
-                ->where('id_klaim', $request->id_klaim)
+                ->where('id_klaim', $validated['id_klaim'])
                 ->first();
 
             // Buat catatan serah terima
             $serahTerima = SerahTerima::create([
-                'id_klaim'           => $request->id_klaim,
-                'nim_pengambil'      => $request->nim_pengambil,
-                'metode_validasi'    => $request->metode_validasi,
-                'waktu_serah_terima' => $request->waktu_serah_terima,
+                'id_klaim' => $validated['id_klaim'],
+                'nim_pengambil' => $validated['nim_pengambil'],
+                'metode_validasi' => $validated['metode_validasi'],
+                'waktu_serah_terima' => $validated['waktu_serah_terima'],
             ]);
 
             // Ubah status klaim menjadi 'Dikembalikan'
             DB::table('klaim')
-                ->where('id_klaim', $request->id_klaim)
+                ->where('id_klaim', $validated['id_klaim'])
                 ->update(['status_klaim' => Klaim::STATUS_DIKEMBALIKAN]);
 
             // Ubah status barang temuan menjadi 'Dikembalikan'
             DB::table('barang_temuan')
                 ->where('id_barang', $klaim->id_barang)
-                ->update(['status_barang' => 'Dikembalikan']);
+                ->update(['status_barang' => BarangTemuan::STATUS_DIKEMBALIKAN]);
 
             return $serahTerima;
         });

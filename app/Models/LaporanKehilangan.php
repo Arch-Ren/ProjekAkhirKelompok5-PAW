@@ -4,7 +4,19 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Carbon;
 
+/**
+ * @property int $id_laporan
+ * @property string $nama_pelapor
+ * @property string $kontak_pelapor
+ * @property string $deskripsi_barang_hilang
+ * @property string $perkiraan_lokasi
+ * @property Carbon|null $perkiraan_waktu
+ * @property Carbon|null $tanggal_lapor
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ */
 #[Fillable([
     'nama_pelapor',
     'kontak_pelapor',
@@ -22,8 +34,8 @@ class LaporanKehilangan extends Model
     protected function casts(): array
     {
         return [
-            'perkiraan_waktu' => 'datetime',
-            'tanggal_lapor' => 'date',
+            'perkiraan_waktu' => 'datetime:Y-m-d\TH:i:sP',
+            'tanggal_lapor' => 'date:Y-m-d',
         ];
     }
 }

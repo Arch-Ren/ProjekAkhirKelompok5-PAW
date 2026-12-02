@@ -1,25 +1,6 @@
 import { Link, usePage } from '@inertiajs/react';
 import MainLayout from '@/Layouts/MainLayout';
-
-function formatWaktuLengkap(value) {
-    if (!value) {
-        return '-';
-    }
-
-    const parsed = new Date(value);
-    if (Number.isNaN(parsed.getTime())) {
-        return value;
-    }
-
-    return new Intl.DateTimeFormat('id-ID', {
-        weekday: 'long',
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-    }).format(parsed);
-}
+import { formatWaktuLengkap } from '@/utils/dateTime';
 
 function isQrMethod(metode) {
     return metode === 'qr_form' || metode === 'Scan QR';
@@ -54,7 +35,7 @@ export default function Show({ serahTerima }) {
                     <div>
                         <Link
                             href={route('admin.serah-terima.index')}
-                            className="inline-flex items-center gap-2 rounded-lg border border-[#45475a] bg-[#181825] px-3.5 py-2 text-sm font-medium text-[#cdd6f4] shadow-sm transition hover:border-[#cba6f7]/60 hover:bg-[#313244] hover:text-[#cba6f7] focus:outline-none focus:ring-2 focus:ring-[#cba6f7]/40"
+                            className="inline-flex items-center gap-2 rounded-lg border border-[#ccd0da] bg-white px-3.5 py-2 text-sm font-medium text-[#1e1e2e] shadow-sm transition hover:border-[#1e66f5]/50 hover:bg-[#dbeafe] hover:text-[#1d4ed8] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/40 dark:border-[#45475a] dark:bg-[#181825] dark:text-[#cdd6f4] dark:hover:border-[#89b4fa]/60 dark:hover:bg-[#313244] dark:hover:text-[#89b4fa] dark:focus:ring-[#89b4fa]/40"
                         >
                             <svg
                                 className="h-4 w-4 shrink-0"
@@ -73,12 +54,12 @@ export default function Show({ serahTerima }) {
                             <span>Kembali ke Daftar Serah Terima</span>
                         </Link>
 
-                        <h1 className="mt-4 text-xl font-bold tracking-tight text-[#cdd6f4] sm:text-2xl">
+                        <h1 className="mt-4 text-xl font-bold tracking-tight text-[#1e1e2e] sm:text-2xl dark:text-[#cdd6f4]">
                             Bukti Serah Terima
                         </h1>
-                        <p className="mt-1 text-xs text-[#a6adc8]">
+                        <p className="mt-1 text-xs text-[#5c5f77] dark:text-[#a6adc8]">
                             No. {nomorBukti} • Kode Klaim{' '}
-                            <span className="font-mono text-[#cdd6f4]">
+                            <span className="font-mono text-[#1e1e2e] dark:text-[#cdd6f4]">
                                 {serahTerima?.kode_klaim || '-'}
                             </span>
                         </p>
@@ -88,7 +69,7 @@ export default function Show({ serahTerima }) {
                         <button
                             type="button"
                             onClick={() => window.print()}
-                            className="inline-flex items-center gap-2 rounded-lg bg-[#cba6f7] px-4 py-2 text-sm font-semibold text-[#11111b] shadow-sm transition hover:bg-[#b4befe] focus:outline-none focus:ring-2 focus:ring-[#cba6f7]/60 focus:ring-offset-2 focus:ring-offset-[#1e1e2e]"
+                            className="inline-flex items-center gap-2 rounded-lg bg-[#1e66f5] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1d4ed8] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/50 focus:ring-offset-2 focus:ring-offset-[#eff1f5] dark:bg-[#89b4fa] dark:text-[#11111b] dark:hover:bg-[#74c7ec] dark:focus:ring-[#89b4fa]/60 dark:focus:ring-offset-[#1e1e2e]"
                         >
                             <svg
                                 className="h-4 w-4 shrink-0"
@@ -109,17 +90,17 @@ export default function Show({ serahTerima }) {
                     </div>
                 </div>
 
-                {/* Card Bukti Serah Terima (Dark di layar, bersih putih saat print) */}
-                <div className="overflow-hidden rounded-2xl border border-[#313244] bg-[#181825] shadow-xl shadow-[#11111b]/40 print:rounded-none print:border-gray-300 print:bg-white print:text-gray-900 print:shadow-none">
+                {/* Card Bukti Serah Terima (Light/Dark di layar, bersih putih saat print) */}
+                <div className="overflow-hidden rounded-2xl border border-[#ccd0da] bg-white shadow-xl shadow-slate-900/5 transition-colors duration-200 dark:border-[#313244] dark:bg-[#181825] dark:shadow-[#11111b]/40 print:rounded-none print:border-gray-300 print:bg-white print:text-gray-900 print:shadow-none">
                     {/* Header Bukti */}
-                    <div className="border-b border-[#313244] bg-[#11111b]/40 p-6 text-center print:border-b-2 print:border-gray-300 print:bg-white">
-                        <h2 className="text-xl font-bold tracking-wide text-[#cdd6f4] sm:text-2xl print:text-gray-900">
+                    <div className="border-b border-[#e6e9ef] bg-[#f8fafc] p-6 text-center dark:border-[#313244] dark:bg-[#11111b]/40 print:border-b-2 print:border-gray-300 print:bg-white">
+                        <h2 className="text-xl font-bold tracking-wide text-[#1e1e2e] sm:text-2xl dark:text-[#cdd6f4] print:text-gray-900">
                             BUKTI SERAH TERIMA BARANG
                         </h2>
-                        <p className="mt-1 text-sm text-[#a6adc8] print:text-gray-600">
+                        <p className="mt-1 text-sm text-[#5c5f77] dark:text-[#a6adc8] print:text-gray-600">
                             Pos Keamanan FILKOM UB — Gedung F Lantai 1
                         </p>
-                        <p className="mt-2 font-mono text-base font-semibold text-[#cba6f7] sm:text-lg print:text-gray-900">
+                        <p className="mt-2 font-mono text-base font-semibold text-[#1e66f5] sm:text-lg dark:text-[#89b4fa] print:text-gray-900">
                             No. {nomorBukti}
                         </p>
                     </div>
@@ -128,82 +109,82 @@ export default function Show({ serahTerima }) {
                     <div className="space-y-6 p-5 sm:p-6">
                         {/* Info Barang */}
                         <div>
-                            <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-[#a6adc8] print:text-gray-500">
+                            <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:text-[#a6adc8] print:text-gray-500">
                                 Data Barang
                             </h3>
                             <dl className="grid grid-cols-1 gap-x-4 gap-y-3 text-sm sm:grid-cols-3 print:grid-cols-3">
-                                <dt className="font-medium text-[#a6adc8] print:text-gray-500">
+                                <dt className="font-medium text-[#5c5f77] dark:text-[#a6adc8] print:text-gray-500">
                                     Kode Klaim
                                 </dt>
-                                <dd className="font-mono font-semibold text-[#cba6f7] sm:col-span-2 print:col-span-2 print:text-gray-900">
+                                <dd className="font-mono font-semibold text-[#1e66f5] sm:col-span-2 dark:text-[#89b4fa] print:col-span-2 print:text-gray-900">
                                     {serahTerima?.kode_klaim || '-'}
                                 </dd>
 
-                                <dt className="font-medium text-[#a6adc8] print:text-gray-500">
+                                <dt className="font-medium text-[#5c5f77] dark:text-[#a6adc8] print:text-gray-500">
                                     Deskripsi Barang
                                 </dt>
-                                <dd className="text-[#cdd6f4] sm:col-span-2 print:col-span-2 print:text-gray-900">
+                                <dd className="text-[#1e1e2e] sm:col-span-2 dark:text-[#cdd6f4] print:col-span-2 print:text-gray-900">
                                     {serahTerima?.deskripsi_singkat || '-'}
                                 </dd>
 
-                                <dt className="font-medium text-[#a6adc8] print:text-gray-500">
+                                <dt className="font-medium text-[#5c5f77] dark:text-[#a6adc8] print:text-gray-500">
                                     Lokasi Ditemukan
                                 </dt>
-                                <dd className="text-[#cdd6f4] sm:col-span-2 print:col-span-2 print:text-gray-900">
+                                <dd className="text-[#1e1e2e] sm:col-span-2 dark:text-[#cdd6f4] print:col-span-2 print:text-gray-900">
                                     {serahTerima?.lokasi_ditemukan || '-'}
                                 </dd>
                             </dl>
                         </div>
 
-                        <hr className="border-[#313244] print:border-gray-200" />
+                        <hr className="border-[#e6e9ef] dark:border-[#313244] print:border-gray-200" />
 
                         {/* Info Pengambil */}
                         <div>
-                            <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-[#a6adc8] print:text-gray-500">
+                            <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:text-[#a6adc8] print:text-gray-500">
                                 Data Pengambil
                             </h3>
                             <dl className="grid grid-cols-1 gap-x-4 gap-y-3 text-sm sm:grid-cols-3 print:grid-cols-3">
-                                <dt className="font-medium text-[#a6adc8] print:text-gray-500">
+                                <dt className="font-medium text-[#5c5f77] dark:text-[#a6adc8] print:text-gray-500">
                                     Nama
                                 </dt>
-                                <dd className="font-medium text-[#cdd6f4] sm:col-span-2 print:col-span-2 print:text-gray-900">
+                                <dd className="font-medium text-[#1e1e2e] sm:col-span-2 dark:text-[#cdd6f4] print:col-span-2 print:text-gray-900">
                                     {serahTerima?.nama_pengambil || '-'}
                                 </dd>
 
-                                <dt className="font-medium text-[#a6adc8] print:text-gray-500">
+                                <dt className="font-medium text-[#5c5f77] dark:text-[#a6adc8] print:text-gray-500">
                                     NIM
                                 </dt>
-                                <dd className="font-mono text-[#cdd6f4] sm:col-span-2 print:col-span-2 print:text-gray-900">
+                                <dd className="font-mono text-[#1e1e2e] sm:col-span-2 dark:text-[#cdd6f4] print:col-span-2 print:text-gray-900">
                                     {serahTerima?.nim_pengambil || '-'}
                                 </dd>
 
-                                <dt className="font-medium text-[#a6adc8] print:text-gray-500">
+                                <dt className="font-medium text-[#5c5f77] dark:text-[#a6adc8] print:text-gray-500">
                                     Email
                                 </dt>
-                                <dd className="text-[#cdd6f4] sm:col-span-2 print:col-span-2 print:text-gray-900">
+                                <dd className="text-[#1e1e2e] sm:col-span-2 dark:text-[#cdd6f4] print:col-span-2 print:text-gray-900">
                                     {serahTerima?.email_pengambil || '-'}
                                 </dd>
                             </dl>
                         </div>
 
-                        <hr className="border-[#313244] print:border-gray-200" />
+                        <hr className="border-[#e6e9ef] dark:border-[#313244] print:border-gray-200" />
 
                         {/* Detail Penyerahan */}
                         <div>
-                            <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-[#a6adc8] print:text-gray-500">
+                            <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:text-[#a6adc8] print:text-gray-500">
                                 Detail Penyerahan
                             </h3>
                             <dl className="grid grid-cols-1 gap-x-4 gap-y-3 text-sm sm:grid-cols-3 print:grid-cols-3">
-                                <dt className="font-medium text-[#a6adc8] print:text-gray-500">
+                                <dt className="font-medium text-[#5c5f77] dark:text-[#a6adc8] print:text-gray-500">
                                     Waktu Serah Terima
                                 </dt>
-                                <dd className="text-[#cdd6f4] sm:col-span-2 print:col-span-2 print:text-gray-900">
+                                <dd className="text-[#1e1e2e] sm:col-span-2 dark:text-[#cdd6f4] print:col-span-2 print:text-gray-900">
                                     {formatWaktuLengkap(
                                         serahTerima?.waktu_serah_terima,
                                     )}
                                 </dd>
 
-                                <dt className="font-medium text-[#a6adc8] print:text-gray-500">
+                                <dt className="font-medium text-[#5c5f77] dark:text-[#a6adc8] print:text-gray-500">
                                     Metode Validasi
                                 </dt>
                                 <dd className="sm:col-span-2 print:col-span-2">
@@ -212,8 +193,8 @@ export default function Show({ serahTerima }) {
                                             isQrMethod(
                                                 serahTerima?.metode_validasi,
                                             )
-                                                ? 'border-[#89b4fa]/30 bg-[#89b4fa]/15 text-[#89b4fa]'
-                                                : 'border-[#cba6f7]/30 bg-[#cba6f7]/15 text-[#cba6f7]'
+                                                ? 'border-[#1e66f5]/30 bg-[#dbeafe] text-[#1d4ed8] dark:border-[#89b4fa]/30 dark:bg-[#89b4fa]/15 dark:text-[#89b4fa]'
+                                                : 'border-violet-500/30 bg-violet-50 text-violet-700 dark:border-[#cba6f7]/30 dark:bg-[#cba6f7]/15 dark:text-[#cba6f7]'
                                         }`}
                                     >
                                         {labelMetode(
@@ -222,10 +203,10 @@ export default function Show({ serahTerima }) {
                                     </span>
                                 </dd>
 
-                                <dt className="font-medium text-[#a6adc8] print:text-gray-500">
+                                <dt className="font-medium text-[#5c5f77] dark:text-[#a6adc8] print:text-gray-500">
                                     Dicatat Pada
                                 </dt>
-                                <dd className="text-[#a6adc8] sm:col-span-2 print:col-span-2 print:text-gray-600">
+                                <dd className="text-[#5c5f77] sm:col-span-2 dark:text-[#a6adc8] print:col-span-2 print:text-gray-600">
                                     {formatWaktuLengkap(
                                         serahTerima?.created_at,
                                     )}
@@ -234,23 +215,23 @@ export default function Show({ serahTerima }) {
                         </div>
 
                         {/* Area Tanda Tangan */}
-                        <div className="mt-8 grid grid-cols-2 gap-8 border-t border-[#313244] pt-8 text-center text-sm print:mt-12 print:border-gray-200">
+                        <div className="mt-8 grid grid-cols-2 gap-8 border-t border-[#e6e9ef] pt-8 text-center text-sm dark:border-[#313244] print:mt-12 print:border-gray-200">
                             <div>
-                                <p className="text-[#a6adc8] print:text-gray-600">
+                                <p className="text-[#5c5f77] dark:text-[#a6adc8] print:text-gray-600">
                                     Petugas Keamanan
                                 </p>
-                                <div className="mt-16 border-t border-[#45475a] pt-2 print:border-gray-400">
-                                    <p className="font-medium text-[#cdd6f4] print:text-gray-900">
+                                <div className="mt-16 border-t border-[#ccd0da] pt-2 dark:border-[#45475a] print:border-gray-400">
+                                    <p className="font-medium text-[#1e1e2e] dark:text-[#cdd6f4] print:text-gray-900">
                                         ( {namaPetugas} )
                                     </p>
                                 </div>
                             </div>
                             <div>
-                                <p className="text-[#a6adc8] print:text-gray-600">
+                                <p className="text-[#5c5f77] dark:text-[#a6adc8] print:text-gray-600">
                                     Penerima Barang
                                 </p>
-                                <div className="mt-16 border-t border-[#45475a] pt-2 print:border-gray-400">
-                                    <p className="font-medium text-[#cdd6f4] print:text-gray-900">
+                                <div className="mt-16 border-t border-[#ccd0da] pt-2 dark:border-[#45475a] print:border-gray-400">
+                                    <p className="font-medium text-[#1e1e2e] dark:text-[#cdd6f4] print:text-gray-900">
                                         ( {serahTerima?.nama_pengambil || '_____________________'} )
                                     </p>
                                 </div>

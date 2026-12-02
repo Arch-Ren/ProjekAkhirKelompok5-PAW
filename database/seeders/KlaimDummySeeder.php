@@ -130,7 +130,8 @@ class KlaimDummySeeder extends Seeder
         ]);
 
         // 4. Data dummy klaim (Diajukan, Ditolak, dan 2 Disetujui siap untuk Serah Terima)
-        Klaim::updateOrCreate(
+        // Gunakan firstOrCreate agar menjalankan db:seed ulang tidak menimpa status klaim hasil pengujian.
+        Klaim::firstOrCreate(
             ['kode_klaim' => 'KLM-000001'],
             [
                 'id_barang' => $idBarang1,
@@ -143,7 +144,7 @@ class KlaimDummySeeder extends Seeder
             ],
         );
 
-        Klaim::updateOrCreate(
+        Klaim::firstOrCreate(
             ['kode_klaim' => 'KLM-000002'],
             [
                 'id_barang' => $idBarang2,

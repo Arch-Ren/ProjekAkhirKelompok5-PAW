@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use App\Models\Klaim;
+use App\Models\SerahTerima;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
@@ -12,6 +13,15 @@ class StoreSerahTerimaRequest extends FormRequest
     public function authorize(): bool
     {
         return true;
+    }
+
+    protected function prepareForValidation(): void
+    {
+        if (is_string($this->input('metode_validasi'))) {
+            $this->merge([
+                'metode_validasi' => SerahTerima::normalizeMetode($this->input('metode_validasi')),
+            ]);
+        }
     }
 
     public function rules(): array
@@ -33,7 +43,7 @@ class StoreSerahTerimaRequest extends FormRequest
                 },
             ],
             'nim_pengambil'      => ['required', 'string', Rule::exists('mahasiswa', 'nim')],
-            'metode_validasi'    => ['required', 'string', Rule::in(['qr_form', 'ktm'])],
+            'metode_validasi'    => ['required', 'string', Rule::in(SerahTerima::METODE_OPTIONS)],
             'waktu_serah_terima' => ['required', 'date'],
         ];
     }
@@ -47,7 +57,7 @@ class StoreSerahTerimaRequest extends FormRequest
             'nim_pengambil.required'      => 'NIM pengambil wajib diisi.',
             'nim_pengambil.exists'        => 'NIM pengambil tidak terdaftar di data mahasiswa.',
             'metode_validasi.required'    => 'Metode validasi wajib dipilih.',
-            'metode_validasi.in'          => 'Metode validasi harus berupa QR Form atau KTM.',
+            'metode_validasi.in'          => 'Metode validasi harus berupa Scan QR atau Scan KTM.',
             'waktu_serah_terima.required' => 'Waktu serah terima wajib diisi.',
             'waktu_serah_terima.date'     => 'Format waktu serah terima tidak valid.',
         ];
