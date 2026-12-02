@@ -24,10 +24,10 @@ export default function Login({ status, canResetPassword }) {
     };
 
     const inputThemeClass =
-        'mt-1 block w-full !border-[#ccd0da] !bg-[#f8fafc] !text-[#1e1e2e] placeholder:!text-[#8c8fa1] focus:!border-[#1e66f5] focus:!ring-[#1e66f5] dark:!border-[#45475a] dark:!bg-[#1e1e2e] dark:!text-[#cdd6f4] dark:placeholder:!text-[#6c7086] dark:focus:!border-[#89b4fa] dark:focus:!ring-[#89b4fa]';
+        'mt-1 block w-full !border-[#ccd0da] !bg-[#f8fafc] !text-[#1e1e2e] placeholder:!text-[#8c8fa1] focus:!border-[#1e66f5] focus:!ring-[#1e66f5] dark:!border-[#3f3f3f] dark:!bg-[#111111] dark:!text-[#f5f5f5] dark:placeholder:!text-[#737373] dark:focus:!border-[#ff9e64] dark:focus:!ring-[#ff9e64]';
 
     return (
-        <div className="relative flex min-h-screen min-w-[320px] flex-col items-center justify-center bg-[#eff1f5] px-4 py-8 text-[#1e1e2e] transition-colors duration-200 selection:bg-[#1e66f5] selection:text-white sm:px-6 sm:py-10 dark:bg-[#1e1e2e] dark:text-[#cdd6f4] dark:selection:bg-[#89b4fa] dark:selection:text-[#11111b]">
+        <div className="relative flex min-h-screen min-w-[320px] flex-col items-center justify-center bg-[#eff1f5] px-4 py-8 text-[#1e1e2e] transition-colors duration-200 selection:bg-[#1e66f5] selection:text-white sm:px-6 sm:py-10 dark:bg-[#111111] dark:text-[#f5f5f5] dark:selection:bg-[#ff9e64] dark:selection:text-[#090909]">
             <Head title="Log in" />
 
             <div className="fixed right-4 top-4 sm:right-6 sm:top-6">
@@ -40,7 +40,7 @@ export default function Login({ status, canResetPassword }) {
                 </Link>
             </div>
 
-            <div className="mt-6 w-full max-w-md overflow-hidden rounded-xl border border-[#ccd0da] bg-white px-6 py-5 shadow-xl shadow-slate-900/5 transition-colors duration-200 dark:border-[#313244] dark:bg-[#181825] dark:shadow-[#11111b]/50">
+            <div className="mt-6 w-full max-w-md overflow-hidden rounded-xl border border-[#ccd0da] bg-white px-6 py-5 shadow-xl shadow-slate-900/5 transition-colors duration-200 dark:border-[#2a2a2a] dark:bg-[#1b1b1b] dark:shadow-[#090909]/50">
                 {status && (
                     <div className="mb-4 text-sm font-medium text-emerald-600 dark:text-[#a6e3a1]">
                         {status}
@@ -52,7 +52,7 @@ export default function Login({ status, canResetPassword }) {
                         <InputLabel
                             htmlFor="username"
                             value="Username"
-                            className="!text-[#1e1e2e] dark:!text-[#cdd6f4]"
+                            className="!text-[#1e1e2e] dark:!text-[#f5f5f5]"
                         />
 
                         <TextInput
@@ -74,11 +74,11 @@ export default function Login({ status, canResetPassword }) {
                         />
                     </div>
 
-                    <div className="mt-4 [&_button:hover]:!text-[#1e1e2e] [&_button]:!text-[#6c6f85] dark:[&_button:hover]:!text-[#cdd6f4] dark:[&_button]:!text-[#a6adc8]">
+                    <div className="mt-4 [&_button:hover]:!text-[#1e1e2e] [&_button]:!text-[#6c6f85] dark:[&_button:hover]:!text-[#f5f5f5] dark:[&_button]:!text-[#a3a3a3]">
                         <InputLabel
                             htmlFor="password"
                             value="Kata Sandi"
-                            className="!text-[#1e1e2e] dark:!text-[#cdd6f4]"
+                            className="!text-[#1e1e2e] dark:!text-[#f5f5f5]"
                         />
 
                         <PasswordInput
@@ -103,12 +103,12 @@ export default function Login({ status, canResetPassword }) {
                             <Checkbox
                                 name="remember"
                                 checked={data.remember}
-                                className="!border-[#ccd0da] !bg-[#f8fafc] !text-[#1e66f5] focus:!ring-[#1e66f5] focus:!ring-offset-white dark:!border-[#45475a] dark:!bg-[#1e1e2e] dark:!text-[#89b4fa] dark:focus:!ring-[#89b4fa] dark:focus:!ring-offset-[#181825]"
+                                className="!border-[#ccd0da] !bg-[#f8fafc] !text-[#1e66f5] focus:!ring-[#1e66f5] focus:!ring-offset-white dark:!border-[#3f3f3f] dark:!bg-[#111111] dark:!text-[#ff9e64] dark:focus:!ring-[#ff9e64] dark:focus:!ring-offset-[#1b1b1b]"
                                 onChange={(e) =>
                                     setData('remember', e.target.checked)
                                 }
                             />
-                            <span className="ms-2 text-sm text-[#5c5f77] dark:text-[#a6adc8]">
+                            <span className="ms-2 text-sm text-[#5c5f77] dark:text-[#a3a3a3]">
                                 Remember me
                             </span>
                         </label>
@@ -118,14 +118,14 @@ export default function Login({ status, canResetPassword }) {
                         {canResetPassword && (
                             <Link
                                 href={route('password.request')}
-                                className="rounded-md text-sm text-[#5c5f77] underline hover:text-[#1e1e2e] focus:outline-none focus:ring-2 focus:ring-[#1e66f5] focus:ring-offset-2 focus:ring-offset-white dark:text-[#a6adc8] dark:hover:text-[#cdd6f4] dark:focus:ring-[#89b4fa] dark:focus:ring-offset-[#181825]"
+                                className="rounded-md text-sm text-[#5c5f77] underline hover:text-[#1e1e2e] focus:outline-none focus:ring-2 focus:ring-[#1e66f5] focus:ring-offset-2 focus:ring-offset-white dark:text-[#a3a3a3] dark:hover:text-[#f5f5f5] dark:focus:ring-[#ff9e64] dark:focus:ring-offset-[#1b1b1b]"
                             >
                                 Forgot password?
                             </Link>
                         )}
 
                         <PrimaryButton
-                            className="ms-4 !bg-[#1e66f5] !text-white hover:!bg-[#1d4ed8] focus:!bg-[#1d4ed8] focus:!ring-[#1e66f5] focus:!ring-offset-white active:!bg-[#1e40af] dark:!bg-[#89b4fa] dark:!text-[#11111b] dark:hover:!bg-[#74c7ec] dark:focus:!bg-[#74c7ec] dark:focus:!ring-[#89b4fa] dark:focus:!ring-offset-[#181825] dark:active:!bg-[#74c7ec]"
+                            className="ms-4 !bg-[#1e66f5] !text-white hover:!bg-[#1d4ed8] focus:!bg-[#1d4ed8] focus:!ring-[#1e66f5] focus:!ring-offset-white active:!bg-[#1e40af] dark:!bg-[#ff9e64] dark:!text-[#090909] dark:hover:!bg-[#ffb48a] dark:focus:!bg-[#ffb48a] dark:focus:!ring-[#ff9e64] dark:focus:!ring-offset-[#1b1b1b] dark:active:!bg-[#ffb48a]"
                             disabled={processing}
                         >
                             Log in

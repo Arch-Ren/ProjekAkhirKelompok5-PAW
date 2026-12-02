@@ -42,26 +42,26 @@ export default function Index({ admins = [] }) {
                 {/* Baris Judul & Tombol Tambah Admin (ke /register) */}
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                     <div>
-                        <h1 className="text-xl font-bold tracking-tight text-[#1e1e2e] sm:text-2xl dark:text-[#cdd6f4]">
+                        <h1 className="text-xl font-bold tracking-tight text-[#1e1e2e] sm:text-2xl dark:text-[#f5f5f5]">
                             Kelola Akun Admin
                         </h1>
-                        <p className="mt-1 text-sm text-[#5c5f77] dark:text-[#a6adc8]">
+                        <p className="mt-1 text-sm text-[#5c5f77] dark:text-[#a3a3a3]">
                             Daftar akun petugas keamanan (satpam) yang memiliki
                             akses pengelolaan sistem Lost &amp; Found FILKOM.
                         </p>
                     </div>
 
                     <div className="flex flex-wrap items-center gap-3">
-                        <p className="text-xs text-[#5c5f77] dark:text-[#a6adc8]">
+                        <p className="text-xs text-[#5c5f77] dark:text-[#a3a3a3]">
                             Total:{' '}
-                            <span className="font-semibold text-[#1e1e2e] dark:text-[#cdd6f4]">
+                            <span className="font-semibold text-[#1e1e2e] dark:text-[#f5f5f5]">
                                 {admins.length}
                             </span>{' '}
                             admin
                         </p>
                         <Link
                             href={route('register')}
-                            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#1e66f5] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1d4ed8] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/50 focus:ring-offset-2 focus:ring-offset-[#eff1f5] dark:bg-[#89b4fa] dark:text-[#11111b] dark:hover:bg-[#74c7ec] dark:focus:ring-[#89b4fa]/60 dark:focus:ring-offset-[#1e1e2e]"
+                            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#1e66f5] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1d4ed8] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/50 focus:ring-offset-2 focus:ring-offset-[#eff1f5] dark:bg-[#ff9e64] dark:text-[#090909] dark:hover:bg-[#ffb48a] dark:focus:ring-[#ff9e64]/60 dark:focus:ring-offset-[#111111]"
                         >
                             <span
                                 aria-hidden="true"
@@ -82,10 +82,10 @@ export default function Index({ admins = [] }) {
                 )}
 
                 {/* Tabel Daftar Akun Admin */}
-                <div className="min-w-0 overflow-hidden rounded-2xl border border-[#ccd0da] bg-white shadow-xl shadow-slate-900/5 transition-colors duration-200 dark:border-[#313244] dark:bg-[#181825] dark:shadow-[#11111b]/40">
+                <div className="min-w-0 overflow-hidden rounded-2xl border border-[#ccd0da] bg-white shadow-xl shadow-slate-900/5 transition-colors duration-200 dark:border-[#2a2a2a] dark:bg-[#1b1b1b] dark:shadow-[#090909]/40">
                     <div className="overflow-x-auto">
-                        <table className="w-full min-w-[680px] divide-y divide-[#ccd0da] text-left text-sm lg:min-w-0 dark:divide-[#313244]">
-                            <thead className="bg-[#f8fafc] text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:bg-[#11111b]/60 dark:text-[#a6adc8]">
+                        <table className="w-full min-w-[680px] divide-y divide-[#ccd0da] text-left text-sm lg:min-w-0 dark:divide-[#2a2a2a]">
+                            <thead className="bg-[#f8fafc] text-xs font-semibold uppercase tracking-wider text-[#5c5f77] dark:bg-[#090909]/60 dark:text-[#a3a3a3]">
                                 <tr>
                                     <th
                                         scope="col"
@@ -121,28 +121,28 @@ export default function Index({ admins = [] }) {
                             </thead>
 
                             {admins.length > 0 && (
-                                <tbody className="divide-y divide-[#e6e9ef] text-[#1e1e2e] dark:divide-[#313244]/80 dark:text-[#cdd6f4]">
+                                <tbody className="divide-y divide-[#e6e9ef] text-[#1e1e2e] dark:divide-[#2a2a2a]/80 dark:text-[#f5f5f5]">
                                     {admins.map((admin, index) => (
                                         <tr
                                             key={admin.id_admin}
-                                            className="transition hover:bg-[#f1f5f9]/80 dark:hover:bg-[#313244]/35"
+                                            className="transition hover:bg-[#f1f5f9]/80 dark:hover:bg-[#2a2a2a]/35"
                                         >
-                                            <td className="whitespace-nowrap px-4 py-3.5 text-xs text-[#5c5f77] dark:text-[#a6adc8]">
+                                            <td className="whitespace-nowrap px-4 py-3.5 text-xs text-[#5c5f77] dark:text-[#a3a3a3]">
                                                 {index + 1}
                                             </td>
-                                            <td className="whitespace-nowrap px-4 py-3.5 font-medium text-[#1e1e2e] dark:text-[#cdd6f4]">
+                                            <td className="whitespace-nowrap px-4 py-3.5 font-medium text-[#1e1e2e] dark:text-[#f5f5f5]">
                                                 <span>{admin.nama_admin}</span>
                                                 {admin.id_admin ===
                                                     auth.user.id_admin && (
-                                                    <span className="ml-2 inline-flex items-center rounded-full border border-[#1e66f5]/30 bg-[#dbeafe] px-2.5 py-0.5 text-xs font-medium text-[#1d4ed8] dark:border-[#89b4fa]/30 dark:bg-[#89b4fa]/15 dark:text-[#89b4fa]">
+                                                    <span className="ml-2 inline-flex items-center rounded-full border border-[#1e66f5]/30 bg-[#dbeafe] px-2.5 py-0.5 text-xs font-medium text-[#1d4ed8] dark:border-[#ff9e64]/30 dark:bg-[#ff9e64]/15 dark:text-[#ff9e64]">
                                                         Anda
                                                     </span>
                                                 )}
                                             </td>
-                                            <td className="whitespace-nowrap px-4 py-3.5 font-mono text-xs text-[#5c5f77] dark:text-[#a6adc8]">
+                                            <td className="whitespace-nowrap px-4 py-3.5 font-mono text-xs text-[#5c5f77] dark:text-[#a3a3a3]">
                                                 {admin.username}
                                             </td>
-                                            <td className="whitespace-nowrap px-4 py-3.5 text-xs text-[#5c5f77] dark:text-[#a6adc8]">
+                                            <td className="whitespace-nowrap px-4 py-3.5 text-xs text-[#5c5f77] dark:text-[#a3a3a3]">
                                                 {formatTanggal(
                                                     admin.created_at,
                                                 )}
@@ -154,7 +154,7 @@ export default function Index({ admins = [] }) {
                                                             'akun-admin.edit',
                                                             admin.id_admin,
                                                         )}
-                                                        className="rounded-md border border-[#ccd0da] bg-[#f8fafc] px-2.5 py-1 text-xs font-medium text-amber-700 transition hover:border-amber-500/40 hover:bg-amber-50 dark:border-[#45475a] dark:bg-[#313244]/60 dark:text-[#f9e2af] dark:hover:border-[#f9e2af]/50 dark:hover:bg-[#313244]"
+                                                        className="rounded-md border border-[#ccd0da] bg-[#f8fafc] px-2.5 py-1 text-xs font-medium text-amber-700 transition hover:border-amber-500/40 hover:bg-amber-50 dark:border-[#3f3f3f] dark:bg-[#2a2a2a]/60 dark:text-[#f9e2af] dark:hover:border-[#f9e2af]/50 dark:hover:bg-[#2a2a2a]"
                                                     >
                                                         Edit
                                                     </Link>
@@ -168,7 +168,7 @@ export default function Index({ admins = [] }) {
                                                                     admin,
                                                                 )
                                                             }
-                                                            className="rounded-md border border-[#ccd0da] bg-[#f8fafc] px-2.5 py-1 text-xs font-medium text-[#e11d48] transition hover:border-[#e11d48]/40 hover:bg-[#ffe4e6]/70 dark:border-[#45475a] dark:bg-[#313244]/60 dark:text-[#f38ba8] dark:hover:border-[#f38ba8]/50 dark:hover:bg-[#313244]"
+                                                            className="rounded-md border border-[#ccd0da] bg-[#f8fafc] px-2.5 py-1 text-xs font-medium text-[#e11d48] transition hover:border-[#e11d48]/40 hover:bg-[#ffe4e6]/70 dark:border-[#3f3f3f] dark:bg-[#2a2a2a]/60 dark:text-[#f38ba8] dark:hover:border-[#f38ba8]/50 dark:hover:bg-[#2a2a2a]"
                                                         >
                                                             Hapus
                                                         </button>
@@ -183,8 +183,8 @@ export default function Index({ admins = [] }) {
                     </div>
 
                     {admins.length === 0 && (
-                        <div className="border-t border-[#e6e9ef] px-6 py-14 text-center text-sm text-[#5c5f77] dark:border-[#313244]/80 dark:text-[#a6adc8]">
-                            <p className="font-medium text-[#1e1e2e] dark:text-[#cdd6f4]">
+                        <div className="border-t border-[#e6e9ef] px-6 py-14 text-center text-sm text-[#5c5f77] dark:border-[#2a2a2a]/80 dark:text-[#a3a3a3]">
+                            <p className="font-medium text-[#1e1e2e] dark:text-[#f5f5f5]">
                                 Belum ada akun admin tercatat.
                             </p>
                         </div>
@@ -208,7 +208,7 @@ export default function Index({ admins = [] }) {
                         leaveFrom="opacity-100"
                         leaveTo="opacity-0"
                     >
-                        <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm dark:bg-[#11111b]/75" />
+                        <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm dark:bg-[#090909]/75" />
                     </TransitionChild>
 
                     <div className="fixed inset-0 overflow-y-auto p-4">
@@ -222,14 +222,14 @@ export default function Index({ admins = [] }) {
                                 leaveFrom="opacity-100 translate-y-0 scale-100"
                                 leaveTo="opacity-0 translate-y-3 scale-95"
                             >
-                                <DialogPanel className="w-full max-w-sm rounded-2xl border border-[#ccd0da] bg-white p-6 text-[#1e1e2e] shadow-2xl shadow-slate-900/20 dark:border-[#313244] dark:bg-[#181825] dark:text-[#cdd6f4] dark:shadow-[#11111b]/70">
-                                    <DialogTitle className="text-lg font-semibold text-[#1e1e2e] dark:text-[#cdd6f4]">
+                                <DialogPanel className="w-full max-w-sm rounded-2xl border border-[#ccd0da] bg-white p-6 text-[#1e1e2e] shadow-2xl shadow-slate-900/20 dark:border-[#2a2a2a] dark:bg-[#1b1b1b] dark:text-[#f5f5f5] dark:shadow-[#090909]/70">
+                                    <DialogTitle className="text-lg font-semibold text-[#1e1e2e] dark:text-[#f5f5f5]">
                                         Hapus Akun Admin
                                     </DialogTitle>
 
-                                    <p className="mt-2 text-sm text-[#5c5f77] dark:text-[#a6adc8]">
+                                    <p className="mt-2 text-sm text-[#5c5f77] dark:text-[#a3a3a3]">
                                         Apakah Anda yakin ingin menghapus akun{' '}
-                                        <span className="font-semibold text-[#1e1e2e] dark:text-[#cdd6f4]">
+                                        <span className="font-semibold text-[#1e1e2e] dark:text-[#f5f5f5]">
                                             {selectedAdmin?.nama_admin}
                                         </span>
                                         ? Tindakan ini tidak dapat dibatalkan.
@@ -240,7 +240,7 @@ export default function Index({ admins = [] }) {
                                             type="button"
                                             onClick={closeModal}
                                             disabled={deleting}
-                                            className="rounded-lg border border-[#ccd0da] px-4 py-2 text-sm font-medium text-[#1e1e2e] transition hover:bg-[#e6e9ef] disabled:opacity-50 dark:border-[#45475a] dark:text-[#cdd6f4] dark:hover:bg-[#313244]"
+                                            className="rounded-lg border border-[#ccd0da] px-4 py-2 text-sm font-medium text-[#1e1e2e] transition hover:bg-[#e6e9ef] disabled:opacity-50 dark:border-[#3f3f3f] dark:text-[#f5f5f5] dark:hover:bg-[#2a2a2a]"
                                         >
                                             Batal
                                         </button>
@@ -248,7 +248,7 @@ export default function Index({ admins = [] }) {
                                             type="button"
                                             onClick={deleteAdmin}
                                             disabled={deleting}
-                                            className="rounded-lg bg-[#e11d48] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#be123c] disabled:opacity-50 dark:bg-[#f38ba8] dark:text-[#11111b] dark:hover:bg-[#eba0ac]"
+                                            className="rounded-lg bg-[#e11d48] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#be123c] disabled:opacity-50 dark:bg-[#f38ba8] dark:text-[#090909] dark:hover:bg-[#eba0ac]"
                                         >
                                             {deleting
                                                 ? 'Menghapus...'
