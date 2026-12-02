@@ -6,23 +6,7 @@ import {
     ListboxOptions,
 } from '@headlessui/react';
 import MainLayout from '@/Layouts/MainLayout';
-
-function formatTanggal(value) {
-    if (!value) {
-        return '-';
-    }
-
-    const parsed = new Date(value);
-    if (Number.isNaN(parsed.getTime())) {
-        return value;
-    }
-
-    return new Intl.DateTimeFormat('id-ID', {
-        day: '2-digit',
-        month: 'short',
-        year: 'numeric',
-    }).format(parsed);
-}
+import { formatTanggal } from '@/utils/dateTime';
 
 function resolveFotoUrl(path) {
     if (!path) {
@@ -330,7 +314,10 @@ export default function Index({
                                                     )}
                                                 </td>
                                                 <td className="whitespace-nowrap px-2.5 py-3 text-[11px] text-[#5c5f77] 2xl:px-3.5 2xl:py-3.5 2xl:text-xs dark:text-[#a6adc8]">
-                                                    {formatTanggal(item.tanggal_klaim)}
+                                                    {formatTanggal(
+                                                        item.tanggal_klaim,
+                                                        { month: 'short' },
+                                                    )}
                                                 </td>
                                                 <td className="whitespace-nowrap px-2.5 py-3 2xl:px-3.5 2xl:py-3.5">
                                                     <span

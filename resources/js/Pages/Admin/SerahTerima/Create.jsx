@@ -2,6 +2,7 @@ import { Link, useForm } from '@inertiajs/react';
 import InputError from '@/Components/InputError';
 import InputLabel from '@/Components/InputLabel';
 import MainLayout from '@/Layouts/MainLayout';
+import { getNowDateTimeLocalWib } from '@/utils/dateTime';
 
 function labelMetode(metode) {
     if (metode === 'qr_form' || metode === 'Scan QR') {
@@ -13,13 +14,6 @@ function labelMetode(metode) {
     }
 
     return metode;
-}
-
-function getDefaultDateTimeLocal() {
-    const now = new Date();
-    const pad = (n) => String(n).padStart(2, '0');
-
-    return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}T${pad(now.getHours())}:${pad(now.getMinutes())}`;
 }
 
 export default function Create({
@@ -37,7 +31,7 @@ export default function Create({
         id_klaim: klaimAwal ? String(klaimAwal.id_klaim) : '',
         nim_pengambil: klaimAwal ? klaimAwal.nim_pengklaim : '',
         metode_validasi: '',
-        waktu_serah_terima: getDefaultDateTimeLocal(),
+        waktu_serah_terima: getNowDateTimeLocalWib(),
     });
 
     // Mahasiswa pengklaim dipilih otomatis dari klaim yang dipilih

@@ -8,43 +8,10 @@ import {
     TransitionChild,
 } from '@headlessui/react';
 import MainLayout from '@/Layouts/MainLayout';
-
-function formatWaktu(value) {
-    if (!value) {
-        return '-';
-    }
-
-    const parsed = new Date(value);
-    if (Number.isNaN(parsed.getTime())) {
-        return value;
-    }
-
-    return new Intl.DateTimeFormat('id-ID', {
-        weekday: 'long',
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-    }).format(parsed);
-}
-
-function formatTanggal(value) {
-    if (!value) {
-        return '-';
-    }
-
-    const parsed = new Date(value);
-    if (Number.isNaN(parsed.getTime())) {
-        return value;
-    }
-
-    return new Intl.DateTimeFormat('id-ID', {
-        day: '2-digit',
-        month: 'long',
-        year: 'numeric',
-    }).format(parsed);
-}
+import {
+    formatTanggal,
+    formatWaktuLengkap as formatWaktu,
+} from '@/utils/dateTime';
 
 function resolveFotoUrl(barang) {
     if (barang?.foto_url) {

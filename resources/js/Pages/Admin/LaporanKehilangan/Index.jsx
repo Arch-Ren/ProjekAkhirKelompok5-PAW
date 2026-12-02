@@ -8,44 +8,7 @@ import {
     TransitionChild,
 } from '@headlessui/react';
 import MainLayout from '@/Layouts/MainLayout';
-
-function formatTanggal(value) {
-    if (!value) {
-        return '-';
-    }
-
-    // Laravel kirim ISO UTC ("...Z") padahal nilai DB = jam lokal; buang zona agar tidak geser +7 jam
-    const parsed = new Date(String(value).slice(0, 19));
-    if (Number.isNaN(parsed.getTime())) {
-        return value;
-    }
-
-    return new Intl.DateTimeFormat('id-ID', {
-        day: '2-digit',
-        month: 'short',
-        year: 'numeric',
-    }).format(parsed);
-}
-
-function formatWaktu(value) {
-    if (!value) {
-        return '-';
-    }
-
-    // Laravel kirim ISO UTC ("...Z") padahal nilai DB = jam lokal; buang zona agar tidak geser +7 jam
-    const parsed = new Date(String(value).slice(0, 19));
-    if (Number.isNaN(parsed.getTime())) {
-        return value;
-    }
-
-    return new Intl.DateTimeFormat('id-ID', {
-        day: '2-digit',
-        month: 'short',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-    }).format(parsed);
-}
+import { formatTanggal, formatWaktu } from '@/utils/dateTime';
 
 function formatPaginationLabel(label) {
     if (label.includes('Previous')) {
@@ -274,6 +237,7 @@ export default function Index({
                                             <td className="whitespace-nowrap px-3 py-3 text-xs text-[#5c5f77] sm:px-4 sm:py-3.5 dark:text-[#a6adc8]">
                                                 {formatTanggal(
                                                     item.tanggal_lapor,
+                                                    { month: 'short' },
                                                 )}
                                             </td>
                                             <td className="whitespace-nowrap px-3 py-3 text-right sm:px-4 sm:py-3.5">

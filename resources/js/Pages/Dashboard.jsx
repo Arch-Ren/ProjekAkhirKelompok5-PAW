@@ -1,4 +1,5 @@
 import MainLayout from '@/Layouts/MainLayout';
+import { formatWaktu } from '@/utils/dateTime';
 import { Link, usePage } from '@inertiajs/react';
 
 export default function Dashboard({
@@ -11,25 +12,6 @@ export default function Dashboard({
     links = {},
 }) {
     const { auth } = usePage().props;
-
-    const formatTanggal = (dateStr) => {
-        if (!dateStr) {
-            return '-';
-        }
-
-        const parsed = new Date(dateStr);
-        if (Number.isNaN(parsed.getTime())) {
-            return dateStr;
-        }
-
-        return parsed.toLocaleString('id-ID', {
-            day: 'numeric',
-            month: 'short',
-            year: 'numeric',
-            hour: '2-digit',
-            minute: '2-digit',
-        });
-    };
 
     const labelMetode = (metode) =>
         metode === 'qr_form' || metode === 'Scan QR' ? 'QR Form' : 'KTM';
@@ -284,7 +266,7 @@ export default function Dashboard({
                                                 </div>
                                             </td>
                                             <td className="whitespace-nowrap px-6 py-4 text-sm text-[#5c5f77] dark:text-[#a6adc8]">
-                                                {formatTanggal(
+                                                {formatWaktu(
                                                     item.waktu_ditemukan,
                                                 )}
                                             </td>
@@ -407,7 +389,7 @@ export default function Dashboard({
                                                 </span>
                                             </td>
                                             <td className="whitespace-nowrap px-6 py-4 text-sm text-[#5c5f77] dark:text-[#a6adc8]">
-                                                {formatTanggal(
+                                                {formatWaktu(
                                                     item.waktu_serah_terima,
                                                 )}
                                             </td>

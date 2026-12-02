@@ -11,45 +11,11 @@ import {
     Transition,
     TransitionChild,
 } from '@headlessui/react';
-
-function formatWaktu(value) {
-    if (!value) {
-        return '-';
-    }
-
-    const parsed = new Date(value);
-    if (Number.isNaN(parsed.getTime())) {
-        return value;
-    }
-
-    return new Intl.DateTimeFormat('id-ID', {
-        day: '2-digit',
-        month: 'short',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-    }).format(parsed);
-}
-
-function formatWaktuLengkap(value) {
-    if (!value) {
-        return '-';
-    }
-
-    const parsed = new Date(value);
-    if (Number.isNaN(parsed.getTime())) {
-        return value;
-    }
-
-    return new Intl.DateTimeFormat('id-ID', {
-        weekday: 'long',
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-    }).format(parsed);
-}
+import {
+    formatWaktu,
+    formatWaktuLengkap,
+    getTodayDateWib,
+} from '@/utils/dateTime';
 
 function formatPaginationLabel(label) {
     if (label.includes('Previous')) {
@@ -269,18 +235,18 @@ export default function BarangTemuanDashboardTable({
                 </div>
             </div>
 
-            {/* Toolbar: Pencarian & Filter Lokasi */}
-            <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+            {/* Toolbar: Pencarian, Filter Lokasi & Tanggal */}
+            <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
                 <form
                     onSubmit={handleSearch}
-                    className="flex w-full flex-col gap-2 sm:flex-row sm:items-center lg:max-w-2xl"
+                    className="flex w-full flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center xl:max-w-4xl xl:flex-nowrap"
                 >
                     <input
                         type="text"
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
                         placeholder="Cari deskripsi barang atau lokasi ditemukan..."
-                        className="w-full rounded-lg border border-[#ccd0da] bg-white px-3.5 py-2 text-sm text-[#1e1e2e] placeholder-[#8c8fa1] transition focus:border-[#1e66f5] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/30 dark:border-[#313244] dark:bg-[#181825] dark:text-[#cdd6f4] dark:placeholder-[#6c7086] dark:focus:border-[#89b4fa] dark:focus:ring-[#89b4fa]/40"
+                        className="w-full rounded-lg border border-[#ccd0da] bg-white px-3.5 py-2 text-sm text-[#1e1e2e] placeholder-[#8c8fa1] transition focus:border-[#1e66f5] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/30 sm:min-w-[220px] sm:flex-1 dark:border-[#313244] dark:bg-[#181825] dark:text-[#cdd6f4] dark:placeholder-[#6c7086] dark:focus:border-[#89b4fa] dark:focus:ring-[#89b4fa]/40"
                     />
 
                     {/* Dropdown Filter Lokasi */}
@@ -368,11 +334,11 @@ export default function BarangTemuanDashboardTable({
                     <input
                         type="date"
                         value={tanggal}
-                        max={new Date().toLocaleDateString('en-CA')}
+                        max={getTodayDateWib()}
                         onChange={(e) => handleTanggalChange(e.target.value)}
                         aria-label="Filter tanggal ditemukan"
                         title="Filter tanggal ditemukan"
-                        className="w-full shrink-0 rounded-lg border border-[#313244] bg-[#181825] px-3.5 py-2 text-sm text-[#cdd6f4] transition [color-scheme:dark] focus:border-[#cba6f7] focus:outline-none focus:ring-2 focus:ring-[#cba6f7]/40 sm:w-auto"
+                        className="w-full shrink-0 rounded-lg border border-[#ccd0da] bg-white px-3.5 py-2 text-sm text-[#1e1e2e] transition [color-scheme:light] focus:border-[#1e66f5] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/30 sm:w-auto dark:border-[#313244] dark:bg-[#181825] dark:text-[#cdd6f4] dark:[color-scheme:dark] dark:focus:border-[#89b4fa] dark:focus:ring-[#89b4fa]/40"
                     />
 
                     <div className="flex items-center gap-2">

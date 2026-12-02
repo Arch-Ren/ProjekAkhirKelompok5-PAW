@@ -4,36 +4,7 @@ import InputError from '@/Components/InputError';
 import InputLabel from '@/Components/InputLabel';
 import WebpImageInput from '@/Components/WebpImageInput';
 import MainLayout from '@/Layouts/MainLayout';
-
-function normalizeDatetimeLocal(value) {
-    if (!value) {
-        return '';
-    }
-
-    if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(value)) {
-        return value.slice(0, 16);
-    }
-
-    const parsed = new Date(value);
-    if (Number.isNaN(parsed.getTime())) {
-        return '';
-    }
-
-    const offset = parsed.getTimezoneOffset() * 60000;
-    return new Date(parsed.getTime() - offset).toISOString().slice(0, 16);
-}
-
-function normalizeDateInput(value) {
-    if (!value) {
-        return '';
-    }
-
-    if (/^\d{4}-\d{2}-\d{2}/.test(value)) {
-        return value.slice(0, 10);
-    }
-
-    return '';
-}
+import { toDateInputWib, toDateTimeLocalWib } from '@/utils/dateTime';
 
 export default function Edit({
     barang,
@@ -57,12 +28,10 @@ export default function Edit({
         deskripsi_singkat: barang?.deskripsi_singkat ?? '',
         ciri_khusus: barang?.ciri_khusus ?? '',
         lokasi_ditemukan: barang?.lokasi_ditemukan ?? lokasiOptions[0] ?? '',
-        waktu_ditemukan: normalizeDatetimeLocal(barang?.waktu_ditemukan),
+        waktu_ditemukan: toDateTimeLocalWib(barang?.waktu_ditemukan),
         status_barang: barang?.status_barang ?? statusBarangList[0] ?? '',
         tindak_lanjut: barang?.tindak_lanjut ?? '',
-        tanggal_tindak_lanjut: normalizeDateInput(
-            barang?.tanggal_tindak_lanjut,
-        ),
+        tanggal_tindak_lanjut: toDateInputWib(barang?.tanggal_tindak_lanjut),
         nama_penemu: barang?.penemu?.nama_penemu ?? '',
         status_penemu:
             barang?.penemu?.status_penemu ?? statusPenemuList[0] ?? '',

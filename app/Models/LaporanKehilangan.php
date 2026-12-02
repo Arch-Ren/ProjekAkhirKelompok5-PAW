@@ -34,8 +34,8 @@ class LaporanKehilangan extends Model
     protected function casts(): array
     {
         return [
-            'perkiraan_waktu' => 'datetime',
-            'tanggal_lapor' => 'date',
+            'perkiraan_waktu' => 'datetime:Y-m-d\TH:i:sP',
+            'tanggal_lapor' => 'date:Y-m-d',
         ];
     }
 }

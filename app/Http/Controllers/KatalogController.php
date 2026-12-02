@@ -30,9 +30,7 @@ class KatalogController extends Controller
                 ->when($q !== '', fn ($query) => $query->where(fn ($sub) => $sub
                     ->where('deskripsi_singkat', 'like', "%{$q}%")
                     ->orWhere('lokasi_ditemukan', 'like', "%{$q}%")))
-                ->when($lokasi !== '', fn ($query) => $query->where(fn ($sub) => $sub
-                    ->where('lokasi_ditemukan', $lokasi)
-                    ->orWhere('lokasi_ditemukan', 'like', "%{$lokasi}%")))
+                ->when($lokasi !== '', fn ($query) => $query->where('lokasi_ditemukan', 'like', "%{$lokasi}%"))
                 ->when($tanggal !== '', fn ($query) => $query->whereDate('waktu_ditemukan', $tanggal))
                 ->orderByDesc('waktu_ditemukan')
                 ->orderByDesc('id_barang')

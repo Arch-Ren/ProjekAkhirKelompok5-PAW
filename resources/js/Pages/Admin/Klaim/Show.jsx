@@ -10,42 +10,12 @@ import {
 import InputError from '@/Components/InputError';
 import InputLabel from '@/Components/InputLabel';
 import MainLayout from '@/Layouts/MainLayout';
+import {
+    formatTanggal,
+    formatWaktu as formatWaktuWib,
+} from '@/utils/dateTime';
 
-function formatTanggal(value) {
-    if (!value) {
-        return '-';
-    }
-
-    const parsed = new Date(value);
-    if (Number.isNaN(parsed.getTime())) {
-        return value;
-    }
-
-    return new Intl.DateTimeFormat('id-ID', {
-        day: '2-digit',
-        month: 'long',
-        year: 'numeric',
-    }).format(parsed);
-}
-
-function formatWaktu(value) {
-    if (!value) {
-        return '-';
-    }
-
-    const parsed = new Date(value);
-    if (Number.isNaN(parsed.getTime())) {
-        return value;
-    }
-
-    return new Intl.DateTimeFormat('id-ID', {
-        day: '2-digit',
-        month: 'long',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-    }).format(parsed);
-}
+const formatWaktu = (value) => formatWaktuWib(value, { month: 'long' });
 
 function resolveFotoUrl(path) {
     if (!path) {

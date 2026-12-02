@@ -4,25 +4,9 @@ import InputError from '@/Components/InputError';
 import InputLabel from '@/Components/InputLabel';
 import WebpImageInput from '@/Components/WebpImageInput';
 import MainLayout from '@/Layouts/MainLayout';
+import { formatWaktu as formatWaktuWib } from '@/utils/dateTime';
 
-function formatWaktu(value) {
-    if (!value) {
-        return '-';
-    }
-
-    const parsed = new Date(value);
-    if (Number.isNaN(parsed.getTime())) {
-        return value;
-    }
-
-    return new Intl.DateTimeFormat('id-ID', {
-        day: '2-digit',
-        month: 'long',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-    }).format(parsed);
-}
+const formatWaktu = (value) => formatWaktuWib(value, { month: 'long' });
 
 export default function Ajukan({ barang }) {
     const [fotoBarangError, setFotoBarangError] = useState(false);

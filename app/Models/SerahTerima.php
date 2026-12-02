@@ -63,7 +63,7 @@ class SerahTerima extends Model
     protected function casts(): array
     {
         return [
-            'waktu_serah_terima' => 'datetime',
+            'waktu_serah_terima' => 'datetime:Y-m-d\TH:i:sP',
         ];
     }
 

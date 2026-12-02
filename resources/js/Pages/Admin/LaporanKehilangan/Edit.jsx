@@ -2,24 +2,7 @@ import { Link, useForm } from '@inertiajs/react';
 import InputError from '@/Components/InputError';
 import InputLabel from '@/Components/InputLabel';
 import MainLayout from '@/Layouts/MainLayout';
-
-function toDateTimeLocal(value) {
-    if (!value) {
-        return '';
-    }
-
-    if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(value)) {
-        return value;
-    }
-
-    const parsed = new Date(value);
-    if (Number.isNaN(parsed.getTime())) {
-        return '';
-    }
-
-    const pad = (n) => String(n).padStart(2, '0');
-    return `${parsed.getFullYear()}-${pad(parsed.getMonth() + 1)}-${pad(parsed.getDate())}T${pad(parsed.getHours())}:${pad(parsed.getMinutes())}`;
-}
+import { toDateTimeLocalWib } from '@/utils/dateTime';
 
 export default function Edit({ laporan }) {
     const { data, setData, patch, processing, errors } = useForm({
@@ -29,7 +12,7 @@ export default function Edit({ laporan }) {
         perkiraan_lokasi: laporan.perkiraan_lokasi ?? '',
         perkiraan_waktu:
             laporan.perkiraan_waktu_input ||
-            toDateTimeLocal(laporan.perkiraan_waktu),
+            toDateTimeLocalWib(laporan.perkiraan_waktu),
     });
 
     const submit = (e) => {

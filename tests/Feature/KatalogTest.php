@@ -37,7 +37,7 @@ class KatalogTest extends TestCase
     public function test_katalog_hanya_menampilkan_barang_tersimpan(): void
     {
         $tersimpan = $this->barang(['deskripsi_singkat' => 'Payung biru']);
-        $this->barang(['deskripsi_singkat' => 'Payung merah', 'status_barang' => 'Dikembalikan']);
+        $this->barang(['deskripsi_singkat' => 'Payung merah', 'status_barang' => BarangTemuan::STATUS_DIKEMBALIKAN]);
 
         $this->assertSame([$tersimpan->id_barang], $this->idDitampilkan('/katalog'));
     }

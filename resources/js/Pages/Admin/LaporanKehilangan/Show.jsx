@@ -8,44 +8,7 @@ import {
     TransitionChild,
 } from '@headlessui/react';
 import MainLayout from '@/Layouts/MainLayout';
-
-function formatTanggal(value) {
-    if (!value) {
-        return '-';
-    }
-
-    // Laravel kirim ISO UTC ("...Z") padahal nilai DB = jam lokal; buang zona agar tidak geser +7 jam
-    const parsed = new Date(String(value).slice(0, 19));
-    if (Number.isNaN(parsed.getTime())) {
-        return value;
-    }
-
-    return new Intl.DateTimeFormat('id-ID', {
-        day: '2-digit',
-        month: 'long',
-        year: 'numeric',
-    }).format(parsed);
-}
-
-function formatWaktu(value) {
-    if (!value) {
-        return '-';
-    }
-
-    // Laravel kirim ISO UTC ("...Z") padahal nilai DB = jam lokal; buang zona agar tidak geser +7 jam
-    const parsed = new Date(String(value).slice(0, 19));
-    if (Number.isNaN(parsed.getTime())) {
-        return value;
-    }
-
-    return new Intl.DateTimeFormat('id-ID', {
-        day: '2-digit',
-        month: 'long',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-    }).format(parsed);
-}
+import { formatTanggal, formatWaktu } from '@/utils/dateTime';
 
 function resolveFotoUrl(item) {
     if (item?.foto_url) {
@@ -216,7 +179,9 @@ export default function Show({ laporan, barangMirip = [] }) {
                                 Perkiraan Waktu Hilang
                             </dt>
                             <dd className="mt-1 text-sm text-[#1e1e2e] dark:text-[#cdd6f4]">
-                                {formatWaktu(laporan.perkiraan_waktu)}
+                                {formatWaktu(laporan.perkiraan_waktu, {
+                                    month: 'long',
+                                })}
                             </dd>
                         </div>
 

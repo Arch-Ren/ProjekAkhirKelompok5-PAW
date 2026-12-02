@@ -4,13 +4,7 @@ import InputError from '@/Components/InputError';
 import InputLabel from '@/Components/InputLabel';
 import WebpImageInput from '@/Components/WebpImageInput';
 import MainLayout from '@/Layouts/MainLayout';
-
-function getDefaultWaktuLocal() {
-    const now = new Date();
-    now.setSeconds(0, 0);
-    const offset = now.getTimezoneOffset() * 60000;
-    return new Date(now.getTime() - offset).toISOString().slice(0, 16);
-}
+import { getNowDateTimeLocalWib } from '@/utils/dateTime';
 
 export default function Create({
     statusPenemuList = [],
@@ -24,7 +18,7 @@ export default function Create({
         deskripsi_singkat: '',
         ciri_khusus: '',
         lokasi_ditemukan: lokasiList[0] ?? '',
-        waktu_ditemukan: getDefaultWaktuLocal(),
+        waktu_ditemukan: getNowDateTimeLocalWib(),
         nama_penemu: '',
         status_penemu: statusPenemuList[0] ?? '',
         nim: '',

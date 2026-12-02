@@ -1,23 +1,7 @@
 import { useState } from 'react';
 import { Link } from '@inertiajs/react';
 import MainLayout from '@/Layouts/MainLayout';
-
-function formatTanggal(value) {
-    if (!value) {
-        return '-';
-    }
-
-    const parsed = new Date(value);
-    if (Number.isNaN(parsed.getTime())) {
-        return value;
-    }
-
-    return new Intl.DateTimeFormat('id-ID', {
-        day: '2-digit',
-        month: 'long',
-        year: 'numeric',
-    }).format(parsed);
-}
+import { formatTanggal } from '@/utils/dateTime';
 
 export default function Sukses({ klaim }) {
     const [copied, setCopied] = useState(false);
