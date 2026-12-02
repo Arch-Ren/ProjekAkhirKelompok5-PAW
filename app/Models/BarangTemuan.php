@@ -12,7 +12,17 @@ class BarangTemuan extends Model
 {
     use HasFactory;
 
-    public const STATUS = ['Tersimpan', 'Dikembalikan', 'Tidak Diklaim'];
+    public const STATUS_TERSIMPAN = 'Tersimpan';
+
+    public const STATUS_DIKEMBALIKAN = 'Dikembalikan';
+
+    public const STATUS_TIDAK_DIKLAIM = 'Tidak Diklaim';
+
+    public const STATUS = [
+        self::STATUS_TERSIMPAN,
+        self::STATUS_DIKEMBALIKAN,
+        self::STATUS_TIDAK_DIKLAIM,
+    ];
 
     protected $table = 'barang_temuan';
 

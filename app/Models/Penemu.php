@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Penemu extends Model
@@ -17,6 +18,11 @@ class Penemu extends Model
     protected $primaryKey = 'id_penemu';
 
     protected $fillable = ['nim', 'nama_penemu', 'status_penemu'];
+
+    public function mahasiswa(): BelongsTo
+    {
+        return $this->belongsTo(Mahasiswa::class, 'nim', 'nim');
+    }
 
     public function barangTemuan(): HasMany
     {
