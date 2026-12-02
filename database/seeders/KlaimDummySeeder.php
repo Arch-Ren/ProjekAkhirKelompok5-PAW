@@ -101,7 +101,7 @@ class KlaimDummySeeder extends Seeder
             'foto_barang' => 'barang/dummy-tumbler.jpg',
             'deskripsi_singkat' => 'Tumbler hitam stainless 500ml',
             'ciri_khusus' => 'Ada stiker biru FILKOM di bagian bawah',
-            'lokasi_ditemukan' => 'Gedung F Lantai 1',
+            'lokasi_ditemukan' => 'Gedung F',
             'waktu_ditemukan' => $now->copy()->subDays(2),
         ]);
 
@@ -109,7 +109,7 @@ class KlaimDummySeeder extends Seeder
             'foto_barang' => 'barang/dummy-charger.jpg',
             'deskripsi_singkat' => 'Charger laptop USB-C 65W putih',
             'ciri_khusus' => 'Kabel dililit selotip kuning dekat colokan',
-            'lokasi_ditemukan' => 'Perpustakaan FILKOM',
+            'lokasi_ditemukan' => 'Gedung RV',
             'waktu_ditemukan' => $now->copy()->subDays(1),
         ]);
 
@@ -117,7 +117,7 @@ class KlaimDummySeeder extends Seeder
             'foto_barang' => 'barang/dummy-dompet.jpg',
             'deskripsi_singkat' => 'Dompet kulit coklat berisi KTM',
             'ciri_khusus' => 'Ada gantungan kecil bertuliskan UB di resleting',
-            'lokasi_ditemukan' => 'Kantin FILKOM',
+            'lokasi_ditemukan' => 'Kantin',
             'waktu_ditemukan' => $now->copy()->subDays(3),
         ]);
 
@@ -125,12 +125,13 @@ class KlaimDummySeeder extends Seeder
             'foto_barang' => 'barang/dummy-mouse.jpg',
             'deskripsi_singkat' => 'Mouse wireless Logitech M331 hitam',
             'ciri_khusus' => 'Stiker angka 7 di bagian bawah tutup baterai',
-            'lokasi_ditemukan' => 'Lab Komputer G1.4',
+            'lokasi_ditemukan' => 'Gedung G',
             'waktu_ditemukan' => $now->copy()->subDays(2),
         ]);
 
         // 4. Data dummy klaim (Diajukan, Ditolak, dan 2 Disetujui siap untuk Serah Terima)
-        Klaim::updateOrCreate(
+        // Gunakan firstOrCreate agar menjalankan db:seed ulang tidak menimpa status klaim hasil pengujian.
+        Klaim::firstOrCreate(
             ['kode_klaim' => 'KLM-000001'],
             [
                 'id_barang' => $idBarang1,
@@ -143,7 +144,7 @@ class KlaimDummySeeder extends Seeder
             ],
         );
 
-        Klaim::updateOrCreate(
+        Klaim::firstOrCreate(
             ['kode_klaim' => 'KLM-000002'],
             [
                 'id_barang' => $idBarang2,
