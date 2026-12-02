@@ -15,12 +15,18 @@ Route::get('/', KatalogController::class)->name('home');
 Route::get('/katalog', KatalogController::class)->name('katalog.index');
 
 Route::get('/klaim/ajukan/{barangTemuan}', [KlaimController::class, 'create'])->name('klaim.create');
-Route::post('/klaim/ajukan/{barangTemuan}', [KlaimController::class, 'store'])->name('klaim.store');
-Route::get('/klaim/cek', [KlaimController::class, 'cek'])->name('klaim.cek');
-Route::patch('/klaim/{kode}/batal', [KlaimController::class, 'batal'])->name('klaim.batal');
+Route::post('/klaim/ajukan/{barangTemuan}', [KlaimController::class, 'store'])
+    ->middleware('throttle:10,1')
+    ->name('klaim.store');
+Route::get('/klaim/cek', [KlaimController::class, 'cek'])
+    ->middleware('throttle:30,1')
+    ->name('klaim.cek');
+Route::patch('/klaim/{kode}/batal', [KlaimController::class, 'batal'])
+    ->middleware('throttle:10,1')
+    ->name('klaim.batal');
 
 Route::get('/dashboard', DashboardController::class)
-    ->middleware(['auth', 'verified'])
+    ->middleware('auth')
     ->name('dashboard');
 
 Route::middleware('auth')->group(function () {
