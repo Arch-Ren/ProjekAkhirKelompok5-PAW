@@ -61,13 +61,13 @@ export default function Index({
 
     const statusBadgeMap = {
         [statusKlaim.DIAJUKAN]:
-            'border-[#f9e2af]/30 bg-[#f9e2af]/10 text-[#f9e2af]',
+            'border-amber-500/30 bg-amber-50 text-amber-700 dark:border-[#f9e2af]/30 dark:bg-[#f9e2af]/10 dark:text-[#f9e2af]',
         [statusKlaim.DISETUJUI]:
-            'border-[#a6e3a1]/30 bg-[#a6e3a1]/10 text-[#a6e3a1]',
+            'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:border-[#a6e3a1]/30 dark:bg-[#a6e3a1]/10 dark:text-[#a6e3a1]',
         [statusKlaim.DITOLAK]:
-            'border-[#f38ba8]/30 bg-[#f38ba8]/10 text-[#f38ba8]',
+            'border-rose-500/30 bg-rose-500/10 text-[#e11d48] dark:border-[#f38ba8]/30 dark:bg-[#f38ba8]/10 dark:text-[#f38ba8]',
         [statusKlaim.DIKEMBALIKAN]:
-            'border-[#cba6f7]/30 bg-[#cba6f7]/10 text-[#cba6f7]',
+            'border-[#1e66f5]/30 bg-[#dbeafe] text-[#1d4ed8] dark:border-[#89b4fa]/30 dark:bg-[#89b4fa]/10 dark:text-[#89b4fa]',
     };
 
     const handleFilterStatus = (status) => {
@@ -84,24 +84,24 @@ export default function Index({
                 {/* Baris Judul */}
                 <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
                     <div>
-                        <h1 className="text-xl font-bold tracking-tight text-[#cdd6f4] sm:text-2xl">
+                        <h1 className="text-xl font-bold tracking-tight text-[#1e1e2e] sm:text-2xl dark:text-[#cdd6f4]">
                             Daftar Klaim
                         </h1>
-                        <p className="mt-1 text-sm text-[#a6adc8]">
+                        <p className="mt-1 text-sm text-[#5c5f77] dark:text-[#a6adc8]">
                             Data pengajuan klaim barang temuan yang tercatat di database.
                         </p>
                     </div>
 
-                    <p className="text-xs text-[#a6adc8]">
+                    <p className="text-xs text-[#5c5f77] dark:text-[#a6adc8]">
                         Total:{' '}
-                        <span className="font-semibold text-[#cdd6f4]">
+                        <span className="font-semibold text-[#1e1e2e] dark:text-[#cdd6f4]">
                             {total}
                         </span>{' '}
                         klaim
                     </p>
                 </div>
 
-                {/* Toolbar: Filter Status di kiri (dropdown di < lg, pill di >= lg) & tombol + Baru sejajar menempel di kanan */}
+                {/* Toolbar: Filter Status di kiri (dropdown di < lg, pill di >= lg) & tombol cek kode di kanan */}
                 <div className="flex items-center justify-between gap-3">
                     {/* Dropdown Filter Status untuk mobile, sm, dan md (< lg) */}
                     <div className="relative lg:hidden">
@@ -111,17 +111,17 @@ export default function Index({
                                 handleFilterStatus(value || null)
                             }
                         >
-                            <ListboxButton className="inline-flex min-w-[160px] items-center justify-between gap-2 rounded-lg border border-[#313244] bg-[#181825] px-3.5 py-2 text-xs font-medium text-[#cdd6f4] transition hover:border-[#45475a] focus:outline-none focus:ring-2 focus:ring-[#cba6f7]/50 sm:min-w-[190px] sm:text-sm">
+                            <ListboxButton className="inline-flex min-w-[160px] items-center justify-between gap-2 rounded-lg border border-[#ccd0da] bg-white px-3.5 py-2 text-xs font-medium text-[#1e1e2e] transition hover:border-[#bcc0cc] focus:outline-none focus:ring-2 focus:ring-[#1e66f5]/40 sm:min-w-[190px] sm:text-sm dark:border-[#313244] dark:bg-[#181825] dark:text-[#cdd6f4] dark:hover:border-[#45475a] dark:focus:ring-[#89b4fa]/50">
                                 <span className="truncate">
-                                    <span className="text-[#a6adc8]">
+                                    <span className="text-[#5c5f77] dark:text-[#a6adc8]">
                                         Status:{' '}
                                     </span>
-                                    <span className="font-semibold text-[#cba6f7]">
+                                    <span className="font-semibold text-[#1e66f5] dark:text-[#89b4fa]">
                                         {activeStatus ?? 'Semua'}
                                     </span>
                                 </span>
                                 <svg
-                                    className="h-4 w-4 shrink-0 text-[#a6adc8]"
+                                    className="h-4 w-4 shrink-0 text-[#5c5f77] dark:text-[#a6adc8]"
                                     viewBox="0 0 20 20"
                                     fill="currentColor"
                                     aria-hidden="true"
@@ -136,16 +136,16 @@ export default function Index({
 
                             <ListboxOptions
                                 transition
-                                className="absolute left-0 top-full z-20 mt-2 w-48 origin-top-left rounded-xl border border-[#313244] bg-[#181825] p-1.5 shadow-xl shadow-[#11111b]/60 transition duration-150 ease-out focus:outline-none data-[closed]:scale-95 data-[closed]:opacity-0"
+                                className="absolute left-0 top-full z-20 mt-2 w-48 origin-top-left rounded-xl border border-[#ccd0da] bg-white p-1.5 shadow-xl shadow-slate-900/10 transition duration-150 ease-out focus:outline-none data-[closed]:scale-95 data-[closed]:opacity-0 dark:border-[#313244] dark:bg-[#181825] dark:shadow-[#11111b]/60"
                             >
                                 <ListboxOption
                                     value=""
-                                    className="group flex cursor-pointer items-center justify-between rounded-lg px-3 py-2 text-xs font-medium text-[#cdd6f4] transition data-[focus]:bg-[#313244] data-[selected]:bg-[#313244]/70 data-[selected]:text-[#cba6f7] sm:text-sm"
+                                    className="group flex cursor-pointer items-center justify-between rounded-lg px-3 py-2 text-xs font-medium text-[#1e1e2e] transition data-[focus]:bg-[#f1f5f9] data-[selected]:bg-[#dbeafe] data-[selected]:text-[#1d4ed8] sm:text-sm dark:text-[#cdd6f4] dark:data-[focus]:bg-[#313244] dark:data-[selected]:bg-[#313244]/70 dark:data-[selected]:text-[#89b4fa]"
                                 >
                                     <span>Semua</span>
                                     {activeStatus === null && (
                                         <svg
-                                            className="h-4 w-4 text-[#cba6f7]"
+                                            className="h-4 w-4 text-[#1e66f5] dark:text-[#89b4fa]"
                                             viewBox="0 0 20 20"
                                             fill="currentColor"
                                             aria-hidden="true"
@@ -163,12 +163,12 @@ export default function Index({
                                     <ListboxOption
                                         key={status}
                                         value={status}
-                                        className="group flex cursor-pointer items-center justify-between rounded-lg px-3 py-2 text-xs font-medium text-[#cdd6f4] transition data-[focus]:bg-[#313244] data-[selected]:bg-[#313244]/70 data-[selected]:text-[#cba6f7] sm:text-sm"
+                                        className="group flex cursor-pointer items-center justify-between rounded-lg px-3 py-2 text-xs font-medium text-[#1e1e2e] transition data-[focus]:bg-[#f1f5f9] data-[selected]:bg-[#dbeafe] data-[selected]:text-[#1d4ed8] sm:text-sm dark:text-[#cdd6f4] dark:data-[focus]:bg-[#313244] dark:data-[selected]:bg-[#313244]/70 dark:data-[selected]:text-[#89b4fa]"
                                     >
                                         <span>{status}</span>
                                         {activeStatus === status && (
                                             <svg
-                                                className="h-4 w-4 text-[#cba6f7]"
+                                                className="h-4 w-4 text-[#1e66f5] dark:text-[#89b4fa]"
                                                 viewBox="0 0 20 20"
                                                 fill="currentColor"
                                                 aria-hidden="true"
@@ -193,8 +193,8 @@ export default function Index({
                             onClick={() => handleFilterStatus(null)}
                             className={`rounded-lg border px-3.5 py-2 text-xs font-medium transition ${
                                 activeStatus === null
-                                    ? 'border-[#cba6f7]/50 bg-[#313244] text-[#cba6f7]'
-                                    : 'border-[#313244] bg-[#181825] text-[#a6adc8] hover:border-[#45475a] hover:text-[#cdd6f4]'
+                                    ? 'border-[#1e66f5]/40 bg-[#dbeafe] text-[#1d4ed8] dark:border-[#89b4fa]/50 dark:bg-[#313244] dark:text-[#89b4fa]'
+                                    : 'border-[#ccd0da] bg-white text-[#5c5f77] hover:border-[#bcc0cc] hover:text-[#1e1e2e] dark:border-[#313244] dark:bg-[#181825] dark:text-[#a6adc8] dark:hover:border-[#45475a] dark:hover:text-[#cdd6f4]'
                             }`}
                         >
                             Semua
@@ -209,8 +209,8 @@ export default function Index({
                                     onClick={() => handleFilterStatus(status)}
                                     className={`rounded-lg border px-3.5 py-2 text-xs font-medium transition ${
                                         isActive
-                                            ? 'border-[#cba6f7]/50 bg-[#313244] text-[#cba6f7]'
-                                            : 'border-[#313244] bg-[#181825] text-[#a6adc8] hover:border-[#45475a] hover:text-[#cdd6f4]'
+                                            ? 'border-[#1e66f5]/40 bg-[#dbeafe] text-[#1d4ed8] dark:border-[#89b4fa]/50 dark:bg-[#313244] dark:text-[#89b4fa]'
+                                            : 'border-[#ccd0da] bg-white text-[#5c5f77] hover:border-[#bcc0cc] hover:text-[#1e1e2e] dark:border-[#313244] dark:bg-[#181825] dark:text-[#a6adc8] dark:hover:border-[#45475a] dark:hover:text-[#cdd6f4]'
                                     }`}
                                 >
                                     {status}
@@ -222,17 +222,17 @@ export default function Index({
                     {/* Tautan cepat ke halaman cek klaim publik */}
                     <Link
                         href={route('klaim.cek')}
-                        className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-[#45475a] bg-[#313244] px-3.5 py-2 text-xs font-medium text-[#cdd6f4] shadow-sm transition hover:border-[#cba6f7]/60 hover:text-[#cba6f7] sm:px-4 sm:text-sm"
+                        className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-[#ccd0da] bg-white px-3.5 py-2 text-xs font-medium text-[#1e1e2e] shadow-sm transition hover:border-[#1e66f5]/50 hover:bg-[#dbeafe] hover:text-[#1d4ed8] sm:px-4 sm:text-sm dark:border-[#45475a] dark:bg-[#313244] dark:text-[#cdd6f4] dark:hover:border-[#89b4fa]/60 dark:hover:bg-[#313244] dark:hover:text-[#89b4fa]"
                     >
                         <span>Cek Kode Klaim</span>
                     </Link>
                 </div>
 
                 {/* Tabel Data Klaim */}
-                <div className="min-w-0 overflow-hidden rounded-2xl border border-[#313244] bg-[#181825] shadow-xl shadow-[#11111b]/40">
+                <div className="min-w-0 overflow-hidden rounded-2xl border border-[#ccd0da] bg-white shadow-xl shadow-slate-900/5 transition-colors duration-200 dark:border-[#313244] dark:bg-[#181825] dark:shadow-[#11111b]/40">
                     <div className="overflow-x-auto">
-                        <table className="w-full min-w-[1040px] divide-y divide-[#313244] text-left text-xs xl:min-w-0 2xl:text-sm">
-                            <thead className="bg-[#11111b]/60 text-[11px] font-semibold uppercase tracking-wide text-[#a6adc8] 2xl:text-xs 2xl:tracking-wider">
+                        <table className="w-full min-w-[1040px] divide-y divide-[#ccd0da] text-left text-xs xl:min-w-0 2xl:text-sm dark:divide-[#313244]">
+                            <thead className="bg-[#f8fafc] text-[11px] font-semibold uppercase tracking-wide text-[#5c5f77] 2xl:text-xs 2xl:tracking-wider dark:bg-[#11111b]/60 dark:text-[#a6adc8]">
                                 <tr>
                                     <th scope="col" className="whitespace-nowrap px-2.5 py-3 2xl:px-3.5 2xl:py-3.5">
                                         Kode Klaim
@@ -268,17 +268,17 @@ export default function Index({
                             </thead>
 
                             {items.length > 0 && (
-                                <tbody className="divide-y divide-[#313244]/80 text-[#cdd6f4]">
+                                <tbody className="divide-y divide-[#e6e9ef] text-[#1e1e2e] dark:divide-[#313244]/80 dark:text-[#cdd6f4]">
                                     {items.map((item) => {
                                         const fotoUrl = resolveFotoUrl(item.foto_bukti);
                                         const badgeClass =
                                             statusBadgeMap[item.status_klaim] ??
-                                            'border-[#45475a] bg-[#313244] text-[#cdd6f4]';
+                                            'border-[#ccd0da] bg-[#f8fafc] text-[#1e1e2e] dark:border-[#45475a] dark:bg-[#313244] dark:text-[#cdd6f4]';
 
                                         return (
                                             <tr
                                                 key={item.id_klaim}
-                                                className="transition hover:bg-[#313244]/35"
+                                                className="transition hover:bg-[#f1f5f9]/80 dark:hover:bg-[#313244]/35"
                                             >
                                                 <td className="whitespace-nowrap px-2.5 py-3 font-mono text-xs font-semibold 2xl:px-3.5 2xl:py-3.5">
                                                     <Link
@@ -286,29 +286,29 @@ export default function Index({
                                                             'admin.klaim.show',
                                                             item.id_klaim,
                                                         )}
-                                                        className="text-[#b4befe] transition hover:text-[#cba6f7] hover:underline"
+                                                        className="text-[#1e66f5] transition hover:text-[#1d4ed8] hover:underline dark:text-[#89b4fa] dark:hover:text-[#74c7ec]"
                                                     >
                                                         {item.kode_klaim || '-'}
                                                     </Link>
                                                 </td>
                                                 <td
-                                                    className="max-w-[160px] px-2.5 py-3 text-[#a6adc8] 2xl:max-w-[210px] 2xl:px-3.5 2xl:py-3.5"
+                                                    className="max-w-[160px] px-2.5 py-3 text-[#5c5f77] 2xl:max-w-[210px] 2xl:px-3.5 2xl:py-3.5 dark:text-[#a6adc8]"
                                                     title={item.barang_temuan?.deskripsi_singkat || ''}
                                                 >
                                                     <p className="line-clamp-2">
                                                         {item.barang_temuan?.deskripsi_singkat ?? '-'}
                                                     </p>
                                                 </td>
-                                                <td className="whitespace-nowrap px-2.5 py-3 font-mono text-[11px] text-[#cdd6f4] 2xl:px-3.5 2xl:py-3.5 2xl:text-xs">
+                                                <td className="whitespace-nowrap px-2.5 py-3 font-mono text-[11px] text-[#1e1e2e] 2xl:px-3.5 2xl:py-3.5 2xl:text-xs dark:text-[#cdd6f4]">
                                                     {item.nim_pengklaim || '-'}
                                                 </td>
-                                                <td className="max-w-[125px] px-2.5 py-3 text-[#a6adc8] 2xl:max-w-[160px] 2xl:px-3.5 2xl:py-3.5">
+                                                <td className="max-w-[125px] px-2.5 py-3 text-[#5c5f77] 2xl:max-w-[160px] 2xl:px-3.5 2xl:py-3.5 dark:text-[#a6adc8]">
                                                     <p className="line-clamp-2">
                                                         {item.mahasiswa?.nama ?? '-'}
                                                     </p>
                                                 </td>
                                                 <td
-                                                    className="max-w-[190px] px-2.5 py-3 text-[#cdd6f4] 2xl:max-w-[260px] 2xl:px-3.5 2xl:py-3.5"
+                                                    className="max-w-[190px] px-2.5 py-3 text-[#1e1e2e] 2xl:max-w-[260px] 2xl:px-3.5 2xl:py-3.5 dark:text-[#cdd6f4]"
                                                     title={item.deskripsi_ciri || ''}
                                                 >
                                                     <p className="line-clamp-2">
@@ -321,15 +321,15 @@ export default function Index({
                                                             href={fotoUrl}
                                                             target="_blank"
                                                             rel="noopener noreferrer"
-                                                            className="inline-flex items-center rounded-md border border-[#45475a] bg-[#313244]/60 px-2 py-1 text-[11px] font-medium text-[#89b4fa] transition hover:border-[#89b4fa]/50 hover:bg-[#313244] 2xl:px-2.5 2xl:text-xs"
+                                                            className="inline-flex items-center rounded-md border border-[#ccd0da] bg-[#f8fafc] px-2 py-1 text-[11px] font-medium text-[#2563eb] transition hover:border-[#2563eb]/40 hover:bg-[#eff6ff] 2xl:px-2.5 2xl:text-xs dark:border-[#45475a] dark:bg-[#313244]/60 dark:text-[#89b4fa] dark:hover:border-[#89b4fa]/50 dark:hover:bg-[#313244]"
                                                         >
                                                             Lihat Foto
                                                         </a>
                                                     ) : (
-                                                        <span className="text-[#a6adc8]">-</span>
+                                                        <span className="text-[#5c5f77] dark:text-[#a6adc8]">-</span>
                                                     )}
                                                 </td>
-                                                <td className="whitespace-nowrap px-2.5 py-3 text-[11px] text-[#a6adc8] 2xl:px-3.5 2xl:py-3.5 2xl:text-xs">
+                                                <td className="whitespace-nowrap px-2.5 py-3 text-[11px] text-[#5c5f77] 2xl:px-3.5 2xl:py-3.5 2xl:text-xs dark:text-[#a6adc8]">
                                                     {formatTanggal(item.tanggal_klaim)}
                                                 </td>
                                                 <td className="whitespace-nowrap px-2.5 py-3 2xl:px-3.5 2xl:py-3.5">
@@ -340,7 +340,7 @@ export default function Index({
                                                     </span>
                                                 </td>
                                                 <td
-                                                    className="max-w-[155px] px-2.5 py-3 text-[11px] text-[#a6adc8] 2xl:max-w-[210px] 2xl:px-3.5 2xl:py-3.5 2xl:text-xs"
+                                                    className="max-w-[155px] px-2.5 py-3 text-[11px] text-[#5c5f77] 2xl:max-w-[210px] 2xl:px-3.5 2xl:py-3.5 2xl:text-xs dark:text-[#a6adc8]"
                                                     title={item.alasan_penolakan || ''}
                                                 >
                                                     <p className="line-clamp-2">
@@ -354,7 +354,7 @@ export default function Index({
                                                                 'admin.klaim.show',
                                                                 item.id_klaim,
                                                             )}
-                                                            className="inline-flex items-center rounded-md border border-[#45475a] bg-[#313244]/60 px-2 py-1 text-[11px] font-medium text-[#89b4fa] transition hover:border-[#89b4fa]/50 hover:bg-[#313244] 2xl:px-2.5 2xl:text-xs"
+                                                            className="inline-flex items-center rounded-md border border-[#ccd0da] bg-[#f8fafc] px-2 py-1 text-[11px] font-medium text-[#2563eb] transition hover:border-[#2563eb]/40 hover:bg-[#eff6ff] 2xl:px-2.5 2xl:text-xs dark:border-[#45475a] dark:bg-[#313244]/60 dark:text-[#89b4fa] dark:hover:border-[#89b4fa]/50 dark:hover:bg-[#313244]"
                                                         >
                                                             Detail
                                                         </Link>
@@ -368,7 +368,7 @@ export default function Index({
                                                                         klaim: item.id_klaim,
                                                                     },
                                                                 )}
-                                                                className="inline-flex items-center rounded-md border border-[#a6e3a1]/40 bg-[#a6e3a1]/15 px-2 py-1 text-[11px] font-medium text-[#a6e3a1] transition hover:border-[#a6e3a1]/70 hover:bg-[#a6e3a1]/25 2xl:px-2.5 2xl:text-xs"
+                                                                className="inline-flex items-center rounded-md border border-emerald-500/40 bg-emerald-500/10 px-2 py-1 text-[11px] font-medium text-emerald-700 transition hover:border-emerald-600/60 hover:bg-emerald-500/20 2xl:px-2.5 2xl:text-xs dark:border-[#a6e3a1]/40 dark:bg-[#a6e3a1]/15 dark:text-[#a6e3a1] dark:hover:border-[#a6e3a1]/70 dark:hover:bg-[#a6e3a1]/25"
                                                             >
                                                                 Serah Terima
                                                             </Link>
@@ -379,7 +379,7 @@ export default function Index({
                                                                     item.serah_terima
                                                                         .id_serah_terima,
                                                                 )}
-                                                                className="inline-flex items-center rounded-md border border-[#cba6f7]/40 bg-[#cba6f7]/15 px-2 py-1 text-[11px] font-medium text-[#cba6f7] transition hover:border-[#cba6f7]/70 hover:bg-[#cba6f7]/25 2xl:px-2.5 2xl:text-xs"
+                                                                className="inline-flex items-center rounded-md border border-[#1e66f5]/30 bg-[#eff6ff] px-2 py-1 text-[11px] font-medium text-[#1d4ed8] transition hover:border-[#1e66f5]/60 hover:bg-[#dbeafe] 2xl:px-2.5 2xl:text-xs dark:border-[#89b4fa]/40 dark:bg-[#89b4fa]/15 dark:text-[#89b4fa] dark:hover:border-[#89b4fa]/70 dark:hover:bg-[#89b4fa]/25"
                                                             >
                                                                 Lihat Bukti
                                                             </Link>
@@ -396,13 +396,13 @@ export default function Index({
 
                     {/* Empty State: selalu terpusat di layar (tidak tergeser keluar area scroll) */}
                     {items.length === 0 && (
-                        <div className="border-t border-[#313244]/80 px-6 py-14 text-center text-sm text-[#a6adc8]">
-                            <p className="font-medium text-[#cdd6f4]">
+                        <div className="border-t border-[#e6e9ef] px-6 py-14 text-center text-sm text-[#5c5f77] dark:border-[#313244]/80 dark:text-[#a6adc8]">
+                            <p className="font-medium text-[#1e1e2e] dark:text-[#cdd6f4]">
                                 {activeStatus
                                     ? `Belum ada data klaim dengan status "${activeStatus}".`
                                     : 'Belum ada data klaim di database.'}
                             </p>
-                            <p className="mt-1 text-xs text-[#a6adc8]">
+                            <p className="mt-1 text-xs text-[#5c5f77] dark:text-[#a6adc8]">
                                 {activeStatus
                                     ? 'Coba ganti filter status untuk melihat data lainnya.'
                                     : 'Data klaim yang masuk akan ditampilkan di tabel ini.'}
@@ -411,7 +411,7 @@ export default function Index({
                                 <button
                                     type="button"
                                     onClick={() => handleFilterStatus(null)}
-                                    className="mt-4 rounded-lg border border-[#45475a] px-3.5 py-1.5 text-xs font-medium text-[#cdd6f4] transition hover:bg-[#313244]"
+                                    className="mt-4 rounded-lg border border-[#ccd0da] px-3.5 py-1.5 text-xs font-medium text-[#1e1e2e] transition hover:bg-[#e6e9ef] dark:border-[#45475a] dark:text-[#cdd6f4] dark:hover:bg-[#313244]"
                                 >
                                     Tampilkan Semua
                                 </button>
@@ -421,25 +421,25 @@ export default function Index({
 
                     {/* Petunjuk geser tabel di layar di bawah xl saat ada data */}
                     {items.length > 0 && (
-                        <div className="border-t border-[#313244]/60 px-4 py-2 text-center text-[11px] text-[#6c7086] xl:hidden">
+                        <div className="border-t border-[#e6e9ef] px-4 py-2 text-center text-[11px] text-[#8c8fa1] xl:hidden dark:border-[#313244]/60 dark:text-[#6c7086]">
                             Geser tabel ke samping untuk melihat seluruh kolom.
                         </div>
                     )}
 
                     {/* Footer Paginasi */}
                     {klaim?.last_page > 1 && links.length > 0 && (
-                        <div className="flex flex-col items-center justify-between gap-3 border-t border-[#313244] bg-[#11111b]/40 px-4 py-3 sm:flex-row">
-                            <p className="text-xs text-[#a6adc8]">
+                        <div className="flex flex-col items-center justify-between gap-3 border-t border-[#ccd0da] bg-[#f8fafc] px-4 py-3 sm:flex-row dark:border-[#313244] dark:bg-[#11111b]/40">
+                            <p className="text-xs text-[#5c5f77] dark:text-[#a6adc8]">
                                 Menampilkan{' '}
-                                <span className="font-medium text-[#cdd6f4]">
+                                <span className="font-medium text-[#1e1e2e] dark:text-[#cdd6f4]">
                                     {klaim.from ?? 0}
                                 </span>{' '}
                                 sampai{' '}
-                                <span className="font-medium text-[#cdd6f4]">
+                                <span className="font-medium text-[#1e1e2e] dark:text-[#cdd6f4]">
                                     {klaim.to ?? 0}
                                 </span>{' '}
                                 dari{' '}
-                                <span className="font-medium text-[#cdd6f4]">
+                                <span className="font-medium text-[#1e1e2e] dark:text-[#cdd6f4]">
                                     {total}
                                 </span>{' '}
                                 data
@@ -453,7 +453,7 @@ export default function Index({
                                         return (
                                             <span
                                                 key={`${label}-${idx}`}
-                                                className="cursor-not-allowed rounded-lg border border-[#313244] px-3 py-1.5 text-xs text-[#6c7086]"
+                                                className="cursor-not-allowed rounded-lg border border-[#e6e9ef] px-3 py-1.5 text-xs text-[#9ca0b0] dark:border-[#313244] dark:text-[#6c7086]"
                                             >
                                                 {label}
                                             </span>
@@ -467,8 +467,8 @@ export default function Index({
                                             preserveScroll
                                             className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
                                                 link.active
-                                                    ? 'border-[#cba6f7] bg-[#cba6f7] text-[#11111b]'
-                                                    : 'border-[#313244] bg-[#181825] text-[#cdd6f4] hover:border-[#45475a] hover:bg-[#313244]'
+                                                    ? 'border-[#1e66f5] bg-[#1e66f5] text-white dark:border-[#89b4fa] dark:bg-[#89b4fa] dark:text-[#11111b]'
+                                                    : 'border-[#ccd0da] bg-white text-[#1e1e2e] hover:border-[#bcc0cc] hover:bg-[#e6e9ef] dark:border-[#313244] dark:bg-[#181825] dark:text-[#cdd6f4] dark:hover:border-[#45475a] dark:hover:bg-[#313244]'
                                             }`}
                                         >
                                             {label}
