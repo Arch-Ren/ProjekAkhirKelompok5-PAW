@@ -14,7 +14,8 @@ function formatTanggal(value) {
         return '-';
     }
 
-    const parsed = new Date(value);
+    // Laravel kirim ISO UTC ("...Z") padahal nilai DB = jam lokal; buang zona agar tidak geser +7 jam
+    const parsed = new Date(String(value).slice(0, 19));
     if (Number.isNaN(parsed.getTime())) {
         return value;
     }
@@ -31,7 +32,8 @@ function formatWaktu(value) {
         return '-';
     }
 
-    const parsed = new Date(value);
+    // Laravel kirim ISO UTC ("...Z") padahal nilai DB = jam lokal; buang zona agar tidak geser +7 jam
+    const parsed = new Date(String(value).slice(0, 19));
     if (Number.isNaN(parsed.getTime())) {
         return value;
     }
