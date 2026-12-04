@@ -1,4 +1,3 @@
-import ApplicationLogo from '@/Components/ApplicationLogo';
 import InputError from '@/Components/InputError';
 import InputLabel from '@/Components/InputLabel';
 import PasswordInput from '@/Components/PasswordInput';
@@ -30,13 +29,7 @@ export default function Register() {
     return (
         <MainLayout title="Daftarkan Akun Admin">
             <div className="mx-auto flex w-full max-w-[1600px] flex-1 flex-col items-center justify-center px-4 py-8 sm:px-6 sm:py-10 lg:px-8 xl:px-6 2xl:px-8">
-                <div>
-                    <Link href={route('dashboard')}>
-                        <ApplicationLogo className="h-20 w-20 fill-current text-[#e11d48] dark:text-[#f38ba8]" />
-                    </Link>
-                </div>
-
-                <div className="glass-surface mt-6 w-full max-w-md overflow-hidden rounded-2xl border px-6 py-5 transition-colors duration-200">
+                <div className="glass-surface w-full max-w-md overflow-hidden rounded-2xl border px-6 py-5 transition-colors duration-200">
                     <form onSubmit={submit}>
                         <div>
                             <InputLabel

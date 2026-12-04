@@ -101,7 +101,7 @@ export default function Navbar() {
             {/* Overlay klik di luar untuk menutup dropdown mobile */}
             {mobileMenuOpen && (
                 <div
-                    className="fixed inset-0 z-20 bg-slate-900/25 lg:hidden dark:bg-[#090909]/40"
+                    className="fixed inset-0 z-20 bg-slate-900/25 backdrop-blur-sm lg:hidden dark:bg-black/45"
                     onClick={closeMobileMenu}
                     aria-hidden="true"
                 />
@@ -230,83 +230,83 @@ export default function Navbar() {
                         </button>
                     </div>
                 </nav>
+            </header>
 
-                {/* Dropdown Hamburger mengambang (overlay, tidak mendorong konten halaman) */}
-                <Transition
-                    show={mobileMenuOpen}
-                    enter="transition ease-out duration-150"
-                    enterFrom="opacity-0 -translate-y-2"
-                    enterTo="opacity-100 translate-y-0"
-                    leave="transition ease-in duration-100"
-                    leaveFrom="opacity-100 translate-y-0"
-                    leaveTo="opacity-0 -translate-y-2"
-                >
-                    <div className="glass-modal absolute inset-x-0 top-full z-30 border-b px-4 pb-4 pt-3 lg:hidden">
-                        {/* Bagian Atas: daftar menu navigasi */}
-                        <div className="flex flex-col gap-1">
-                            {navItems.map((item) => (
+            {/* Dropdown Hamburger mengambang (sibling di luar <header> agar backdrop-filter blur aktif penuh di Chromium) */}
+            <Transition
+                show={mobileMenuOpen}
+                enter="transition ease-out duration-150"
+                enterFrom="opacity-0 -translate-y-2"
+                enterTo="opacity-100 translate-y-0"
+                leave="transition ease-in duration-100"
+                leaveFrom="opacity-100 translate-y-0"
+                leaveTo="opacity-0 -translate-y-2"
+            >
+                <div className="glass-dropdown fixed inset-x-0 top-16 z-30 border-b px-4 pb-4 pt-3 lg:hidden print:hidden">
+                    {/* Bagian Atas: daftar menu navigasi */}
+                    <div className="flex flex-col gap-1">
+                        {navItems.map((item) => (
+                            <Link
+                                key={item.label}
+                                href={item.href}
+                                onClick={closeMobileMenu}
+                                className={`block w-full text-left ${navButtonClass(item.active)}`}
+                            >
+                                {item.label}
+                            </Link>
+                        ))}
+                    </div>
+
+                    {/* Bagian Bawah Kanan: aksi autentikasi */}
+                    <div className="mt-3 flex flex-wrap items-center justify-end gap-2 border-t border-slate-900/[0.08] pt-3 dark:border-white/[0.09]">
+                        {isLoggedIn ? (
+                            <>
                                 <Link
-                                    key={item.label}
-                                    href={item.href}
+                                    href={route('profile.edit')}
                                     onClick={closeMobileMenu}
-                                    className={`block w-full text-left ${navButtonClass(item.active)}`}
+                                    className={`rounded-lg px-3.5 py-2 text-sm font-medium transition ${
+                                        isProfile
+                                            ? 'bg-[#1e66f5]/[0.12] text-[#1d4ed8] dark:bg-white/[0.10] dark:text-[#ff9e64]'
+                                            : 'text-[#4c4f69] hover:bg-slate-900/[0.06] hover:text-[#1d4ed8] dark:text-[#f5f5f5] dark:hover:bg-white/[0.07] dark:hover:text-[#ffb48a]'
+                                    }`}
                                 >
-                                    {item.label}
+                                    Profil
                                 </Link>
-                            ))}
-                        </div>
-
-                        {/* Bagian Bawah Kanan: aksi autentikasi */}
-                        <div className="mt-3 flex flex-wrap items-center justify-end gap-2 border-t border-slate-900/[0.08] pt-3 dark:border-white/[0.09]">
-                            {isLoggedIn ? (
-                                <>
-                                    <Link
-                                        href={route('profile.edit')}
-                                        onClick={closeMobileMenu}
-                                        className={`rounded-lg px-3.5 py-2 text-sm font-medium transition ${
-                                            isProfile
-                                                ? 'bg-[#1e66f5]/[0.12] text-[#1d4ed8] dark:bg-white/[0.10] dark:text-[#ff9e64]'
-                                                : 'text-[#4c4f69] hover:bg-slate-900/[0.06] hover:text-[#1d4ed8] dark:text-[#f5f5f5] dark:hover:bg-white/[0.07] dark:hover:text-[#ffb48a]'
-                                        }`}
-                                    >
-                                        Profil
-                                    </Link>
-                                    <Link
-                                        href={route('register')}
-                                        onClick={closeMobileMenu}
-                                        className={`rounded-lg px-4 py-2 text-sm font-semibold transition ${
-                                            isRegister
-                                                ? 'bg-[#1d4ed8] text-white dark:bg-[#ffb48a] dark:text-[#090909]'
-                                                : 'bg-[#1e66f5] text-white hover:bg-[#1d4ed8] dark:bg-[#ff9e64] dark:text-[#090909] dark:hover:bg-[#ffb48a]'
-                                        }`}
-                                    >
-                                        Register
-                                    </Link>
-                                    <button
-                                        type="button"
-                                        onClick={openLogoutModal}
-                                        className="rounded-lg border border-[#ccd0da]/80 bg-white/55 px-3.5 py-2 text-sm font-medium text-[#e11d48] transition hover:border-[#e11d48]/40 hover:bg-[#ffe4e6]/75 dark:border-white/[0.12] dark:bg-white/[0.04] dark:text-[#f38ba8] dark:hover:border-[#f38ba8]/40 dark:hover:bg-[#f38ba8]/10"
-                                    >
-                                        Log out
-                                    </button>
-                                </>
-                            ) : (
                                 <Link
-                                    href={route('login')}
+                                    href={route('register')}
                                     onClick={closeMobileMenu}
                                     className={`rounded-lg px-4 py-2 text-sm font-semibold transition ${
-                                        isLogin
+                                        isRegister
                                             ? 'bg-[#1d4ed8] text-white dark:bg-[#ffb48a] dark:text-[#090909]'
                                             : 'bg-[#1e66f5] text-white hover:bg-[#1d4ed8] dark:bg-[#ff9e64] dark:text-[#090909] dark:hover:bg-[#ffb48a]'
                                     }`}
                                 >
-                                    Log in
+                                    Register
                                 </Link>
-                            )}
-                        </div>
+                                <button
+                                    type="button"
+                                    onClick={openLogoutModal}
+                                    className="rounded-lg border border-[#ccd0da]/80 bg-white/55 px-3.5 py-2 text-sm font-medium text-[#e11d48] transition hover:border-[#e11d48]/40 hover:bg-[#ffe4e6]/75 dark:border-white/[0.12] dark:bg-white/[0.04] dark:text-[#f38ba8] dark:hover:border-[#f38ba8]/40 dark:hover:bg-[#f38ba8]/10"
+                                >
+                                    Log out
+                                </button>
+                            </>
+                        ) : (
+                            <Link
+                                href={route('login')}
+                                onClick={closeMobileMenu}
+                                className={`rounded-lg px-4 py-2 text-sm font-semibold transition ${
+                                    isLogin
+                                        ? 'bg-[#1d4ed8] text-white dark:bg-[#ffb48a] dark:text-[#090909]'
+                                        : 'bg-[#1e66f5] text-white hover:bg-[#1d4ed8] dark:bg-[#ff9e64] dark:text-[#090909] dark:hover:bg-[#ffb48a]'
+                                }`}
+                            >
+                                Log in
+                            </Link>
+                        )}
                     </div>
-                </Transition>
-            </header>
+                </div>
+            </Transition>
 
             {/* Modal Konfirmasi Log Out */}
             <Transition show={showLogoutModal} as={Fragment}>

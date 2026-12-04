@@ -1,4 +1,3 @@
-import ApplicationLogo from '@/Components/ApplicationLogo';
 import Checkbox from '@/Components/Checkbox';
 import InputError from '@/Components/InputError';
 import InputLabel from '@/Components/InputLabel';
@@ -6,9 +5,9 @@ import PasswordInput from '@/Components/PasswordInput';
 import PrimaryButton from '@/Components/PrimaryButton';
 import TextInput from '@/Components/TextInput';
 import ThemeToggle from '@/Components/ThemeToggle';
-import { Head, Link, useForm } from '@inertiajs/react';
+import { Head, useForm } from '@inertiajs/react';
 
-export default function Login({ status, canResetPassword }) {
+export default function Login({ status }) {
     const { data, setData, post, processing, errors, reset } = useForm({
         username: '',
         password: '',
@@ -39,13 +38,7 @@ export default function Login({ status, canResetPassword }) {
                 <ThemeToggle />
             </div>
 
-            <div>
-                <Link href="/">
-                    <ApplicationLogo className="h-20 w-20 fill-current text-[#e11d48] dark:text-[#f38ba8]" />
-                </Link>
-            </div>
-
-            <div className="glass-surface mt-6 w-full max-w-md overflow-hidden rounded-2xl border px-6 py-5 transition-colors duration-200">
+            <div className="glass-surface w-full max-w-md overflow-hidden rounded-2xl border px-6 py-5 transition-colors duration-200">
                 {status && (
                     <div className="mb-4 text-sm font-medium text-emerald-600 dark:text-[#a6e3a1]">
                         {status}
@@ -120,17 +113,8 @@ export default function Login({ status, canResetPassword }) {
                     </div>
 
                     <div className="mt-4 flex items-center justify-end">
-                        {canResetPassword && (
-                            <Link
-                                href={route('password.request')}
-                                className="rounded-md text-sm text-[#5c5f77] underline hover:text-[#1e1e2e] focus:outline-none focus:ring-2 focus:ring-[#1e66f5] focus:ring-offset-2 focus:ring-offset-white dark:text-[#a3a3a3] dark:hover:text-[#f5f5f5] dark:focus:ring-[#ff9e64] dark:focus:ring-offset-[#1b1b1b]"
-                            >
-                                Forgot password?
-                            </Link>
-                        )}
-
                         <PrimaryButton
-                            className="ms-4 !bg-[#1e66f5] !text-white hover:!bg-[#1d4ed8] focus:!bg-[#1d4ed8] focus:!ring-[#1e66f5] focus:!ring-offset-white active:!bg-[#1e40af] dark:!bg-[#ff9e64] dark:!text-[#090909] dark:hover:!bg-[#ffb48a] dark:focus:!bg-[#ffb48a] dark:focus:!ring-[#ff9e64] dark:focus:!ring-offset-[#1b1b1b] dark:active:!bg-[#ffb48a]"
+                            className="!bg-[#1e66f5] !text-white hover:!bg-[#1d4ed8] focus:!bg-[#1d4ed8] focus:!ring-[#1e66f5] focus:!ring-offset-white active:!bg-[#1e40af] dark:!bg-[#ff9e64] dark:!text-[#090909] dark:hover:!bg-[#ffb48a] dark:focus:!bg-[#ffb48a] dark:focus:!ring-[#ff9e64] dark:focus:!ring-offset-[#1b1b1b] dark:active:!bg-[#ffb48a]"
                             disabled={processing}
                         >
                             Log in
