@@ -43,6 +43,8 @@ class HandleInertiaRequests extends Middleware
             'flash' => [
                 'success' => fn() => $request->session()->get('success'),
                 'error' => fn() => $request->session()->get('error'),
+                'bukti_penyerahan' => fn() => $request->session()->get('bukti_penyerahan'),
+                'bukti_serah_terima' => fn() => $request->session()->get('bukti_serah_terima'),
             ],
             'imageConfig' => [
                 'quality' => (int) config('lostfound.image.quality', 82),

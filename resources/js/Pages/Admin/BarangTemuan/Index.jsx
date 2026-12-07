@@ -1,5 +1,5 @@
-import { Fragment, useState } from 'react';
-import { Link, router } from '@inertiajs/react';
+import { Fragment, useEffect, useState } from 'react';
+import { Link, router, usePage } from '@inertiajs/react';
 import {
     Dialog,
     DialogPanel,
@@ -11,6 +11,8 @@ import {
     Transition,
     TransitionChild,
 } from '@headlessui/react';
+import BuktiPenyerahanModal from '@/Components/BuktiPenyerahanModal';
+import FormBarangTemuan from '@/Components/FormBarangTemuan';
 import MainLayout from '@/Layouts/MainLayout';
 import { formatWaktu } from '@/utils/dateTime';
 
@@ -98,11 +100,24 @@ export default function Index({
     },
     filters = { q: '', status: '', lokasi: '' },
     statusList = [],
+    statusPenemuList = ['Cleaning Service', 'Mahasiswa'],
     lokasiList = [],
 }) {
+    const { flash } = usePage().props;
     const [search, setSearch] = useState(filters?.q ?? '');
     const [deleteTarget, setDeleteTarget] = useState(null);
     const [deleting, setDeleting] = useState(false);
+    const [activeTab, setActiveTab] = useState('daftar');
+    const [buktiPenyerahan, setBuktiPenyerahan] = useState(
+        flash?.bukti_penyerahan ?? null,
+    );
+
+    useEffect(() => {
+        if (flash?.bukti_penyerahan) {
+            setBuktiPenyerahan(flash.bukti_penyerahan);
+            setActiveTab('daftar');
+        }
+    }, [flash?.bukti_penyerahan]);
 
     const items = Array.isArray(barang) ? barang : (barang?.data ?? []);
     const links = Array.isArray(barang?.links) ? barang.links : [];
@@ -206,14 +221,64 @@ export default function Index({
                             </span>{' '}
                             barang
                         </p>
-                        <Link
-                            href={route('admin.barang-temuan.create')}
+                        <button
+                            type="button"
+                            onClick={() =>
+                                setActiveTab((prev) =>
+                                    prev === 'form' ? 'daftar' : 'form',
+                                )
+                            }
                             className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-[#1e66f5] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1d4ed8] dark:bg-[#ff9e64] dark:text-[#090909] dark:hover:bg-[#ffb48a]"
                         >
-                            <span>+ Catat Barang</span>
-                        </Link>
+                            <span>
+                                {activeTab === 'form'
+                                    ? '← Lihat Daftar Barang'
+                                    : '+ Catat Barang Temuan'}
+                            </span>
+                        </button>
                     </div>
                 </div>
+
+                {/* Tab Navigasi Layar 1: Daftar Barang vs Form Pencatatan Barang Temuan */}
+                <div className="flex flex-wrap items-center gap-2 border-b border-slate-900/[0.08] pb-3 dark:border-white/[0.08]">
+                    <button
+                        type="button"
+                        onClick={() => setActiveTab('daftar')}
+                        className={`rounded-lg px-3.5 py-2 text-sm font-medium transition ${
+                            activeTab === 'daftar'
+                                ? 'bg-[#1e66f5] text-white shadow-sm dark:bg-[#ff9e64] dark:text-[#090909]'
+                                : 'glass-control border text-[#4c4f69] hover:text-[#1e1e2e] dark:text-[#a3a3a3] dark:hover:text-[#f5f5f5]'
+                        }`}
+                    >
+                        Daftar Barang Temuan ({total})
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => setActiveTab('form')}
+                        className={`rounded-lg px-3.5 py-2 text-sm font-medium transition ${
+                            activeTab === 'form'
+                                ? 'bg-[#1e66f5] text-white shadow-sm dark:bg-[#ff9e64] dark:text-[#090909]'
+                                : 'glass-control border text-[#4c4f69] hover:text-[#1e1e2e] dark:text-[#a3a3a3] dark:hover:text-[#f5f5f5]'
+                        }`}
+                    >
+                        Form Pencatatan Barang Temuan
+                    </button>
+                </div>
+
+                {activeTab === 'form' && (
+                    <div className="flex w-full justify-center">
+                        <div className="w-full max-w-4xl">
+                            <FormBarangTemuan
+                                statusPenemuList={statusPenemuList}
+                                lokasiList={lokasiList}
+                                onSuccess={() => setActiveTab('daftar')}
+                            />
+                        </div>
+                    </div>
+                )}
+
+                {activeTab === 'daftar' && (
+                <>
 
                 {/* Toolbar: Pencarian & Filter */}
                 <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
@@ -481,6 +546,35 @@ export default function Index({
                                             </td>
                                             <td className="whitespace-nowrap px-3 py-3 text-right sm:px-4 sm:py-3.5">
                                                 <div className="inline-flex items-center justify-end gap-1.5">
+                                                    <button
+                                                        type="button"
+                                                        onClick={() =>
+                                                            setBuktiPenyerahan({
+                                                                id_barang:
+                                                                    item.id_barang,
+                                                                deskripsi_singkat:
+                                                                    item.deskripsi_singkat,
+                                                                lokasi_ditemukan:
+                                                                    item.lokasi_ditemukan,
+                                                                nama_penemu:
+                                                                    item.penemu
+                                                                        ?.nama_penemu ??
+                                                                    '-',
+                                                                status_penemu:
+                                                                    item.penemu
+                                                                        ?.status_penemu ??
+                                                                    '-',
+                                                                waktu_penyerahan:
+                                                                    item.created_at ??
+                                                                    item.waktu_ditemukan,
+                                                                status_barang:
+                                                                    item.status_barang,
+                                                            })
+                                                        }
+                                                        className="inline-flex items-center rounded-md border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-700 transition hover:border-emerald-600/60 hover:bg-emerald-500/20 dark:border-[#a6e3a1]/40 dark:bg-[#a6e3a1]/15 dark:text-[#a6e3a1] dark:hover:border-[#a6e3a1]/70"
+                                                    >
+                                                        Bukti
+                                                    </button>
                                                     <Link
                                                         href={route(
                                                             'admin.barang-temuan.show',
@@ -609,6 +703,8 @@ export default function Index({
                         </div>
                     )}
                 </div>
+                </>
+                )}
             </div>
 
             {/* Modal Konfirmasi Hapus Barang */}
@@ -706,6 +802,11 @@ export default function Index({
                     </div>
                 </Dialog>
             </Transition>
+            {/* Modal Bukti Penyerahan Barang Temuan (SDD v1.0) */}
+            <BuktiPenyerahanModal
+                bukti={buktiPenyerahan}
+                onClose={() => setBuktiPenyerahan(null)}
+            />
         </MainLayout>
     );
 }

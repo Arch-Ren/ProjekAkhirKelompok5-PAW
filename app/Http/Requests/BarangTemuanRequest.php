@@ -25,6 +25,7 @@ class BarangTemuanRequest extends FormRequest
         return [
             'foto_barang' => ImageUploadService::validationRules(required: $isCreate),
             'deskripsi_singkat' => ['required', 'string', 'max:500'],
+            'kategori' => ['nullable', 'string', Rule::in(['Elektronik', 'Dompet/Kartu', 'Dokumen', 'Kunci', 'Aksesoris', 'Lainnya'])],
             'ciri_khusus' => ['nullable', 'string', 'max:1000'],
             'lokasi_ditemukan' => ['required', 'string', 'max:150'],
             'waktu_ditemukan' => ['required', 'date', 'before_or_equal:now'],

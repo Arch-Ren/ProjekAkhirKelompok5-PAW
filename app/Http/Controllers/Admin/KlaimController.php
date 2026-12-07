@@ -31,7 +31,7 @@ class KlaimController extends Controller
 
         $query = Klaim::query()
             ->with([
-                'barangTemuan:id_barang,deskripsi_singkat,lokasi_ditemukan,status_barang',
+                'barangTemuan:id_barang,foto_barang,deskripsi_singkat,ciri_khusus,lokasi_ditemukan,waktu_ditemukan,status_barang',
                 'mahasiswa:nim,nama,email,prodi',
                 'serahTerima:id_serah_terima,id_klaim,nim_pengambil,metode_validasi,waktu_serah_terima',
             ])
@@ -108,14 +108,20 @@ class KlaimController extends Controller
     public function setujui(Request $request, Klaim $klaim): JsonResponse|RedirectResponse
     {
         if ($klaim->status_klaim !== Klaim::STATUS_DIAJUKAN) {
-            $pesan = 'Hanya klaim berstatus Diajukan yang dapat disetujui.';
+            $statusCode = $klaim->status_klaim === Klaim::STATUS_DIKEMBALIKAN ? 409 : 422;
+            $pesan = $klaim->status_klaim === Klaim::STATUS_DIKEMBALIKAN
+                ? '409 Conflict: Klaim sudah berstatus Dikembalikan dan tidak dapat diverifikasi ulang.'
+                : 'Hanya klaim berstatus Diajukan yang dapat disetujui.';
 
             if ($request->wantsJson() && ! $request->header('X-Inertia')) {
-                return response()->json(['message' => $pesan], 422);
+                return response()->json(['message' => $pesan], $statusCode);
             }
 
-            return redirect()
-                ->route('admin.klaim.show', $klaim)
+            $targetRoute = $request->boolean('from_index')
+                ? route('admin.klaim.index')
+                : route('admin.klaim.show', $klaim);
+
+            return redirect($targetRoute)
                 ->with('error', $pesan);
         }
 
@@ -179,11 +185,14 @@ class KlaimController extends Controller
             $pesan = 'Barang temuan ini sudah memiliki klaim yang disetujui atau telah dikembalikan.';
 
             if ($request->wantsJson() && ! $request->header('X-Inertia')) {
-                return response()->json(['message' => $pesan], 422);
+                return response()->json(['message' => $pesan], 409);
             }
 
-            return redirect()
-                ->route('admin.klaim.show', $klaim)
+            $targetRoute = $request->boolean('from_index')
+                ? route('admin.klaim.index')
+                : route('admin.klaim.show', $klaim);
+
+            return redirect($targetRoute)
                 ->with('error', $pesan);
         }
 
@@ -206,8 +215,11 @@ class KlaimController extends Controller
             ]);
         }
 
-        return redirect()
-            ->route('admin.klaim.show', $klaim)
+        $targetRoute = $request->boolean('from_index')
+            ? route('admin.klaim.index')
+            : route('admin.klaim.show', $klaim);
+
+        return redirect($targetRoute)
             ->with('success', $pesanSukses);
     }
 
@@ -217,14 +229,20 @@ class KlaimController extends Controller
     public function tolak(TolakKlaimRequest $request, Klaim $klaim): JsonResponse|RedirectResponse
     {
         if ($klaim->status_klaim !== Klaim::STATUS_DIAJUKAN) {
-            $pesan = 'Hanya klaim berstatus Diajukan yang dapat ditolak.';
+            $statusCode = $klaim->status_klaim === Klaim::STATUS_DIKEMBALIKAN ? 409 : 422;
+            $pesan = $klaim->status_klaim === Klaim::STATUS_DIKEMBALIKAN
+                ? '409 Conflict: Klaim sudah berstatus Dikembalikan dan tidak dapat ditolak.'
+                : 'Hanya klaim berstatus Diajukan yang dapat ditolak.';
 
             if ($request->wantsJson() && ! $request->header('X-Inertia')) {
-                return response()->json(['message' => $pesan], 422);
+                return response()->json(['message' => $pesan], $statusCode);
             }
 
-            return redirect()
-                ->route('admin.klaim.show', $klaim)
+            $targetRoute = $request->boolean('from_index')
+                ? route('admin.klaim.index')
+                : route('admin.klaim.show', $klaim);
+
+            return redirect($targetRoute)
                 ->with('error', $pesan);
         }
 
@@ -247,8 +265,11 @@ class KlaimController extends Controller
             ]);
         }
 
-        return redirect()
-            ->route('admin.klaim.show', $klaim)
+        $targetRoute = $request->boolean('from_index')
+            ? route('admin.klaim.index')
+            : route('admin.klaim.show', $klaim);
+
+        return redirect($targetRoute)
             ->with('success', $pesanSukses);
     }
 

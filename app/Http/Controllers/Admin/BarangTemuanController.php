@@ -52,6 +52,7 @@ class BarangTemuanController extends Controller
                 'lokasi' => $filters['lokasi'] ?? '',
             ],
             'statusList' => BarangTemuan::STATUS,
+            'statusPenemuList' => Penemu::STATUS,
             'lokasiList' => array_values(config('lostfound.lokasi', [])),
         ]);
     }
@@ -71,7 +72,7 @@ class BarangTemuanController extends Controller
             'barang-temuan',
         );
 
-        BarangTemuan::create([
+        $barang = BarangTemuan::create([
             'id_penemu' => $penemu->id_penemu,
             'foto_barang' => $path,
             'deskripsi_singkat' => $data['deskripsi_singkat'],
@@ -83,7 +84,17 @@ class BarangTemuanController extends Controller
 
         return redirect()
             ->route('admin.barang-temuan.index')
-            ->with('success', 'Barang temuan berhasil dicatat.');
+            ->with('success', 'Barang temuan berhasil dicatat.')
+            ->with('bukti_penyerahan', [
+                'id_barang' => $barang->id_barang,
+                'deskripsi_singkat' => $barang->deskripsi_singkat,
+                'kategori' => $data['kategori'] ?? null,
+                'lokasi_ditemukan' => $barang->lokasi_ditemukan,
+                'nama_penemu' => $penemu->nama_penemu,
+                'status_penemu' => $penemu->status_penemu,
+                'waktu_penyerahan' => now()->toIso8601String(),
+                'status_barang' => $barang->status_barang,
+            ]);
     }
 
     /**

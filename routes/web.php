@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\BarangTemuanController as AdminBarangTemuanController;
 use App\Http\Controllers\Admin\KlaimController as AdminKlaimController;
 use App\Http\Controllers\Admin\LaporanKehilanganController as AdminLaporanKehilanganController;
+use App\Http\Controllers\Admin\PengembalianController as AdminPengembalianController;
 use App\Http\Controllers\Admin\SerahTerimaController as AdminSerahTerimaController;
 use App\Http\Controllers\AkunAdminController;
 use App\Http\Controllers\DashboardController;
@@ -40,6 +41,10 @@ Route::middleware('auth')->group(function () {
 
         Route::resource('barang-temuan', AdminBarangTemuanController::class)
             ->parameters(['barang-temuan' => 'barangTemuan']);
+
+        Route::get('/pengembalian', [AdminPengembalianController::class, 'index'])->name('pengembalian.index');
+        Route::post('/pengembalian/validasi', [AdminPengembalianController::class, 'validasiPengambil'])->name('pengembalian.validasi');
+        Route::post('/pengembalian', [AdminPengembalianController::class, 'catatSerahTerima'])->name('pengembalian.store');
 
         Route::resource('serah-terima', AdminSerahTerimaController::class)->only(['index', 'create', 'store', 'show']);
     });

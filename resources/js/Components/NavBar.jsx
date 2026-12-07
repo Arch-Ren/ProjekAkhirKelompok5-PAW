@@ -26,14 +26,13 @@ export default function Navbar() {
     const isBarangTemuan =
         url.startsWith('/barang-temuan') ||
         url.startsWith('/admin/barang-temuan');
-    const isSerahTerima =
+    const isPengembalian =
+        url.startsWith('/admin/pengembalian') ||
         url.startsWith('/serah-terima') ||
         url.startsWith('/admin/serah-terima');
     const isLogin = url.startsWith('/login');
-    const isRegister = url.startsWith('/register');
-    const isProfile = url.startsWith('/profile');
 
-    // Daftar menu utama saat sudah login (mudah ditambah untuk fitur berikutnya)
+    // Daftar 5 menu utama admin sesuai SDD v1.0
     const adminNavItems = [
         { label: 'Dashboard', href: route('dashboard'), active: isDashboard },
         { label: 'Klaim', href: '/admin/klaim', active: isKlaim },
@@ -48,9 +47,9 @@ export default function Navbar() {
             active: isBarangTemuan,
         },
         {
-            label: 'Serah Terima',
-            href: '/admin/serah-terima',
-            active: isSerahTerima,
+            label: 'Pengembalian',
+            href: '/admin/pengembalian',
+            active: isPengembalian,
         },
     ];
 
@@ -114,8 +113,8 @@ export default function Navbar() {
                         <Link
                             href="/"
                             onClick={closeMobileMenu}
-                            className="flex shrink-0 items-center transition hover:opacity-85"
-                            aria-label="Beranda FILKOM UB"
+                            className="flex shrink-0 items-center gap-2.5 transition hover:opacity-85"
+                            aria-label="Lost & Found FILKOM"
                         >
                             <img
                                 src="/logo_filkom.webp"
@@ -143,35 +142,13 @@ export default function Navbar() {
                     <div className="hidden items-center gap-3 lg:flex">
                         <ThemeToggle />
                         {isLoggedIn ? (
-                            <>
-                                <Link
-                                    href={route('profile.edit')}
-                                    className={`whitespace-nowrap rounded-lg px-3.5 py-2 text-sm font-medium transition ${
-                                        isProfile
-                                            ? 'bg-[#1e66f5]/[0.12] text-[#1d4ed8] dark:bg-white/[0.10] dark:text-[#ff9e64]'
-                                            : 'text-[#4c4f69] hover:bg-slate-900/[0.06] hover:text-[#1d4ed8] dark:text-[#f5f5f5] dark:hover:bg-white/[0.07] dark:hover:text-[#ffb48a]'
-                                    }`}
-                                >
-                                    Profil
-                                </Link>
-                                <Link
-                                    href={route('register')}
-                                    className={`whitespace-nowrap rounded-lg px-4 py-2 text-sm font-semibold transition ${
-                                        isRegister
-                                            ? 'bg-[#1d4ed8] text-white dark:bg-[#ffb48a] dark:text-[#090909]'
-                                            : 'bg-[#1e66f5] text-white hover:bg-[#1d4ed8] dark:bg-[#ff9e64] dark:text-[#090909] dark:hover:bg-[#ffb48a]'
-                                    }`}
-                                >
-                                    Register
-                                </Link>
-                                <button
-                                    type="button"
-                                    onClick={openLogoutModal}
-                                    className="whitespace-nowrap rounded-lg border border-[#ccd0da]/80 bg-white/55 px-3.5 py-2 text-sm font-medium text-[#e11d48] transition hover:border-[#e11d48]/40 hover:bg-[#ffe4e6]/75 dark:border-white/[0.12] dark:bg-white/[0.04] dark:text-[#f38ba8] dark:hover:border-[#f38ba8]/40 dark:hover:bg-[#f38ba8]/10"
-                                >
-                                    Log out
-                                </button>
-                            </>
+                            <button
+                                type="button"
+                                onClick={openLogoutModal}
+                                className="whitespace-nowrap rounded-lg border border-[#ccd0da]/80 bg-white/55 px-3.5 py-2 text-sm font-medium text-[#e11d48] transition hover:border-[#e11d48]/40 hover:bg-[#ffe4e6]/75 dark:border-white/[0.12] dark:bg-white/[0.04] dark:text-[#f38ba8] dark:hover:border-[#f38ba8]/40 dark:hover:bg-[#f38ba8]/10"
+                            >
+                                Log out
+                            </button>
                         ) : (
                             <Link
                                 href={route('login')}
@@ -260,37 +237,13 @@ export default function Navbar() {
                     {/* Bagian Bawah Kanan: aksi autentikasi */}
                     <div className="mt-3 flex flex-wrap items-center justify-end gap-2 border-t border-slate-900/[0.08] pt-3 dark:border-white/[0.09]">
                         {isLoggedIn ? (
-                            <>
-                                <Link
-                                    href={route('profile.edit')}
-                                    onClick={closeMobileMenu}
-                                    className={`rounded-lg px-3.5 py-2 text-sm font-medium transition ${
-                                        isProfile
-                                            ? 'bg-[#1e66f5]/[0.12] text-[#1d4ed8] dark:bg-white/[0.10] dark:text-[#ff9e64]'
-                                            : 'text-[#4c4f69] hover:bg-slate-900/[0.06] hover:text-[#1d4ed8] dark:text-[#f5f5f5] dark:hover:bg-white/[0.07] dark:hover:text-[#ffb48a]'
-                                    }`}
-                                >
-                                    Profil
-                                </Link>
-                                <Link
-                                    href={route('register')}
-                                    onClick={closeMobileMenu}
-                                    className={`rounded-lg px-4 py-2 text-sm font-semibold transition ${
-                                        isRegister
-                                            ? 'bg-[#1d4ed8] text-white dark:bg-[#ffb48a] dark:text-[#090909]'
-                                            : 'bg-[#1e66f5] text-white hover:bg-[#1d4ed8] dark:bg-[#ff9e64] dark:text-[#090909] dark:hover:bg-[#ffb48a]'
-                                    }`}
-                                >
-                                    Register
-                                </Link>
-                                <button
-                                    type="button"
-                                    onClick={openLogoutModal}
-                                    className="rounded-lg border border-[#ccd0da]/80 bg-white/55 px-3.5 py-2 text-sm font-medium text-[#e11d48] transition hover:border-[#e11d48]/40 hover:bg-[#ffe4e6]/75 dark:border-white/[0.12] dark:bg-white/[0.04] dark:text-[#f38ba8] dark:hover:border-[#f38ba8]/40 dark:hover:bg-[#f38ba8]/10"
-                                >
-                                    Log out
-                                </button>
-                            </>
+                            <button
+                                type="button"
+                                onClick={openLogoutModal}
+                                className="rounded-lg border border-[#ccd0da]/80 bg-white/55 px-3.5 py-2 text-sm font-medium text-[#e11d48] transition hover:border-[#e11d48]/40 hover:bg-[#ffe4e6]/75 dark:border-white/[0.12] dark:bg-white/[0.04] dark:text-[#f38ba8] dark:hover:border-[#f38ba8]/40 dark:hover:bg-[#f38ba8]/10"
+                            >
+                                Log out
+                            </button>
                         ) : (
                             <Link
                                 href={route('login')}

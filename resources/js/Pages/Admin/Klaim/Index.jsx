@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link, router } from '@inertiajs/react';
 import {
     Listbox,
@@ -5,6 +6,7 @@ import {
     ListboxOption,
     ListboxOptions,
 } from '@headlessui/react';
+import VerifikasiKlaimModal from '@/Components/VerifikasiKlaimModal';
 import MainLayout from '@/Layouts/MainLayout';
 import { formatTanggal } from '@/utils/dateTime';
 
@@ -37,6 +39,9 @@ export default function Index({
     filters = { status: null },
     statusKlaim = {},
 }) {
+    const [selectedKlaim, setSelectedKlaim] = useState(null);
+    const [hasilProses, setHasilProses] = useState(null);
+
     const items = Array.isArray(klaim) ? klaim : (klaim?.data ?? []);
     const links = Array.isArray(klaim?.links) ? klaim.links : [];
     const total = klaim?.total ?? items.length;
@@ -212,6 +217,27 @@ export default function Index({
                     </Link>
                 </div>
 
+                {/* Banner Umpan Balik HasilProses lokal bila ada konflik/galat */}
+                {hasilProses && (
+                    <div
+                        role="status"
+                        className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-3 text-sm ${
+                            hasilProses.type === 'error'
+                                ? 'border-rose-500/35 bg-rose-500/10 text-[#be123c] dark:border-[#f38ba8]/35 dark:bg-[#f38ba8]/10 dark:text-[#f38ba8]'
+                                : 'border-emerald-500/35 bg-emerald-500/10 text-emerald-800 dark:border-[#a6e3a1]/35 dark:bg-[#a6e3a1]/10 dark:text-[#a6e3a1]'
+                        }`}
+                    >
+                        <span>{hasilProses.message}</span>
+                        <button
+                            type="button"
+                            onClick={() => setHasilProses(null)}
+                            className="text-xs font-semibold underline"
+                        >
+                            Tutup
+                        </button>
+                    </div>
+                )}
+
                 {/* Tabel Data Klaim */}
                 <div className="glass-surface min-w-0 overflow-hidden rounded-2xl border transition-colors duration-200">
                     <div className="overflow-x-auto">
@@ -336,28 +362,30 @@ export default function Index({
                                                 </td>
                                                 <td className="whitespace-nowrap px-2.5 py-3 text-center 2xl:px-3.5 2xl:py-3.5">
                                                     <div className="inline-flex items-center justify-center gap-1 2xl:gap-1.5">
-                                                        <Link
-                                                            href={route(
-                                                                'admin.klaim.show',
-                                                                item.id_klaim,
-                                                            )}
-                                                            className="inline-flex items-center rounded-md border border-[#ccd0da] bg-[#f8fafc] px-2 py-1 text-[11px] font-medium text-[#2563eb] transition hover:border-[#2563eb]/40 hover:bg-[#eff6ff] 2xl:px-2.5 2xl:text-xs dark:border-[#3f3f3f] dark:bg-[#2a2a2a]/60 dark:text-[#ff9e64] dark:hover:border-[#ff9e64]/50 dark:hover:bg-[#2a2a2a]"
+                                                        <button
+                                                            type="button"
+                                                            onClick={() =>
+                                                                setSelectedKlaim(
+                                                                    item,
+                                                                )
+                                                            }
+                                                            className="inline-flex items-center rounded-md border border-[#1e66f5]/40 bg-[#eff6ff] px-2.5 py-1 text-[11px] font-semibold text-[#1d4ed8] transition hover:border-[#1e66f5] hover:bg-[#dbeafe] 2xl:px-3 2xl:text-xs dark:border-[#ff9e64]/45 dark:bg-[#ff9e64]/15 dark:text-[#ff9e64] dark:hover:border-[#ff9e64] dark:hover:bg-[#ff9e64]/25"
                                                         >
-                                                            Detail
-                                                        </Link>
+                                                            Detail / Verifikasi
+                                                        </button>
                                                         {item.status_klaim ===
                                                             statusKlaim.DISETUJUI &&
                                                         !item.serah_terima ? (
                                                             <Link
                                                                 href={route(
-                                                                    'admin.serah-terima.create',
+                                                                    'admin.pengembalian.index',
                                                                     {
                                                                         klaim: item.id_klaim,
                                                                     },
                                                                 )}
                                                                 className="inline-flex items-center rounded-md border border-emerald-500/40 bg-emerald-500/10 px-2 py-1 text-[11px] font-medium text-emerald-700 transition hover:border-emerald-600/60 hover:bg-emerald-500/20 2xl:px-2.5 2xl:text-xs dark:border-[#a6e3a1]/40 dark:bg-[#a6e3a1]/15 dark:text-[#a6e3a1] dark:hover:border-[#a6e3a1]/70 dark:hover:bg-[#a6e3a1]/25"
                                                             >
-                                                                Serah Terima
+                                                                Pengembalian
                                                             </Link>
                                                         ) : item.serah_terima ? (
                                                             <Link
@@ -467,6 +495,13 @@ export default function Index({
                     )}
                 </div>
             </div>
+            {/* Modal Detail & Keputusan Verifikasi 3-Panel (SDD v1.0) */}
+            <VerifikasiKlaimModal
+                klaim={selectedKlaim}
+                statusKlaim={statusKlaim}
+                onClose={() => setSelectedKlaim(null)}
+                onFeedback={setHasilProses}
+            />
         </MainLayout>
     );
 }
